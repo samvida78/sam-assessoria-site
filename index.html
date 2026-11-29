@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>SAM Assessoria e Treinamentos · Executive Suite 6.0</title>
+  <title>SAM Assessoria e Treinamentos · Executive Suite 6.1</title>
   <meta name="description" content="SAM Assessoria e Treinamentos — Plataforma executiva de gestão de rede, agências, corbans, indicadores e relatórios." />
   <meta name="theme-color" content="#090c13" />
   <link rel="canonical" href="https://www.samassessoria.com.br/" />
@@ -4396,6 +4396,158 @@ tr.corban-row-tier-10p > td:first-child {
   .ceo-pulse-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 11px; }
 }
 
+/* ==================== SAM v6.1 · REGISTROS PHOTO CAPTURE & 26-CARD CATEGORY PICKER ==================== */
+.ops-photo-box {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--mol-surface-2);
+  border: 1px dashed var(--mol-border-strong);
+}
+.ops-photo-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.ops-photo-thumb-btn, .ops-draft-photo-wrap {
+  position: relative;
+  display: inline-flex;
+  padding: 0;
+  border: 1.5px solid var(--mol-border-strong);
+  border-radius: 8px;
+  overflow: hidden;
+  background: #090c13;
+  cursor: pointer;
+}
+.ops-photo-thumb {
+  width: 44px;
+  height: 44px;
+  object-fit: cover;
+  display: block;
+}
+.ops-photo-thumb.lg {
+  width: 68px;
+  height: 68px;
+}
+.ops-draft-remove-btn {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  border: 0;
+  background: rgba(15, 23, 42, 0.85);
+  color: #fff;
+  font-size: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.ops-photo-count-pill {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--mol-gold-soft);
+  color: var(--mol-gold-dark);
+  font-family: var(--mol-font-mono);
+  font-size: 11px;
+  font-weight: 800;
+}
+.ops-photo-add-mini {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px dashed var(--mol-border-strong);
+  background: var(--mol-surface);
+  color: var(--mol-ink-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.ops-photo-add-mini:hover {
+  border-color: var(--mol-gold);
+  color: var(--mol-ink);
+}
+.ops-camera-overlay, .ops-lightbox-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(7, 9, 13, 0.84);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.ops-camera-card, .ops-lightbox-card {
+  width: 100%;
+  max-width: 640px;
+  background: #0f141e;
+  color: #f8fafc;
+  border: 1px solid rgba(226, 192, 110, 0.35);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+}
+.ops-camera-viewport, .ops-lightbox-img-wrap {
+  width: 100%;
+  max-height: 62vh;
+  background: #000;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ops-camera-viewport video, .ops-lightbox-img-wrap img {
+  max-width: 100%;
+  max-height: 62vh;
+  object-fit: contain;
+  display: block;
+}
+
+.card-studio-catbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.card-cat-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 8px;
+}
+.card-cat-chip {
+  border: 1px solid var(--mol-border);
+  background: var(--mol-surface);
+  color: var(--mol-ink-muted);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+.card-cat-chip:hover {
+  border-color: var(--mol-gold);
+  color: var(--mol-ink);
+}
+.card-cat-chip.active {
+  background: linear-gradient(135deg, #090c13, #172034);
+  color: #f3d078;
+  border-color: var(--mol-gold);
+}
+.card-tpl-pills {
+  max-height: 152px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
 </style>
 <style data-inline="mobile">
 /* ==========================================================================
@@ -4847,6 +4999,13 @@ html, body {
     padding: 6px 10px;
     font-size: 11px;
   }
+  .ops-camera-card, .ops-lightbox-card {
+    padding: 12px;
+    border-radius: 12px;
+  }
+  .card-tpl-pills {
+    max-height: 185px;
+  }
 }
 
 </style>
@@ -4870,20 +5029,20 @@ html, body {
         </svg>
 
         <div class="auth-hero-content">
-          <div class="auth-ceo-kicker"><i class="fa-solid fa-crown"></i>COMANDO EXECUTIVO C-SUITE · SAM 6.0</div>
+          <div class="auth-ceo-kicker"><i class="fa-solid fa-crown"></i>COMANDO EXECUTIVO C-SUITE · SAM 6.1</div>
           <div class="auth-brand-row">
             <div class="sam-logo-pill-hero">
               <img data-sam-logo="full" alt="SAM Assessoria e Treinamento" />
             </div>
             <div>
-              <div class="auth-brand-title">EXECUTIVE SUITE <span class="brand-exec-pill ms-1">Web 6.0</span></div>
+              <div class="auth-brand-title">EXECUTIVE SUITE <span class="brand-exec-pill ms-1">Web 6.1</span></div>
               <div class="auth-brand-sub">Presidência &amp; Gestão de Rede Expresso · www.samassessoria.com.br</div>
             </div>
           </div>
 
           <h1 class="auth-hero-headline">Comando estratégico de <em>rede e corbans</em> no navegador e no celular.</h1>
           <p class="auth-hero-desc">
-            Acompanhe agências, pontuação encarteirada, agenda com Expressos, check-ins, sugestões, planilhas e relatórios com armazenamento offline seguro no navegador (IndexedDB).
+            Acompanhe agências, pontuação encarteirada, agenda com Expressos, registros fotográficos, sugestões, planilhas e relatórios com armazenamento offline seguro no navegador (IndexedDB).
           </p>
 
           <div class="auth-ceo-metrics">
@@ -4929,7 +5088,7 @@ html, body {
         <div class="mb-3">
           <img data-sam-logo="full" class="sam-logo-pill-form" alt="SAM Assessoria e Treinamento" />
           <div class="auth-vault-badge"><i class="fa-solid fa-shield-halved"></i>ACESSO EXECUTIVO PROTEGIDO</div>
-          <h4 class="fw-bold mb-1" style="color:var(--mol-ink);letter-spacing:-.025em;">Portal Executivo SAM 6.0</h4>
+          <h4 class="fw-bold mb-1" style="color:var(--mol-ink);letter-spacing:-.025em;">Portal Executivo SAM 6.1</h4>
           <p class="small mb-0" style="color:var(--mol-ink-muted);">Informe seu e-mail, login ou credencial de convidado para entrar.</p>
         </div>
 
@@ -5053,7 +5212,7 @@ html, body {
             <div class="sam-logo-pill-hero sm"><img data-sam-logo="full" alt="SAM Assessoria e Treinamento" /></div>
             <div>
               <div class="auth-brand-title">RECUPERAÇÃO SEGURA</div>
-              <div class="auth-brand-sub">Validação Cadastral Obrigatória · SAM 6.0</div>
+              <div class="auth-brand-sub">Validação Cadastral Obrigatória · SAM 6.1</div>
             </div>
           </div>
           <h2 class="auth-hero-headline" style="font-size:21px;">Valide sua <em>identidade</em> para redefinir.</h2>
@@ -5130,7 +5289,7 @@ html, body {
         <div class="mol-sidebar-top">
           <div class="mol-brand-inline">
             <div class="sam-logo-pill-sidebar"><img data-sam-logo="full" alt="SAM Assessoria e Treinamento" /></div>
-            <span class="brand-exec-pill">6.0</span>
+            <span class="brand-exec-pill">6.1</span>
           </div>
           <button class="btn btn-sm text-white-50 border-0 p-1" onclick="toggleSidebar()" title="Recolher menu"><i class="fa-solid fa-angles-left"></i></button>
         </div>
@@ -5185,7 +5344,7 @@ html, body {
             <span class="mol-nav-left"><i class="fa-solid fa-users-gear"></i><span>Usuários e Acessos</span></span>
           </button>
           <button class="mol-nav-link" data-page="checkin_op" onclick="navigate('checkin_op')">
-            <span class="mol-nav-left"><i class="fa-solid fa-location-crosshairs"></i><span>Check-in</span></span>
+            <span class="mol-nav-left"><i class="fa-solid fa-camera-retro"></i><span>Registros</span></span>
             <span id="navCheckinOpCount" class="nav-badge-pill">0</span>
           </button>
           <button class="mol-nav-link" data-page="sugestoes" onclick="navigate('sugestoes')">
@@ -5213,7 +5372,7 @@ html, body {
         </button>
         <div class="sidebar-status-line">
           <span><span class="status-live-dot me-1"></span>Base Local Ativa</span>
-          <span style="font-family:var(--mol-font-mono);font-size:10px;">SAM v6.0</span>
+          <span style="font-family:var(--mol-font-mono);font-size:10px;">SAM v6.1</span>
         </div>
       </div>
     </aside>
@@ -5346,15 +5505,15 @@ html, body {
     <div class="mol-sheet-handle"></div>
     <div class="d-flex justify-content-between align-items-center mb-3">
       <div>
-        <div class="dash-eyebrow mb-0">Menu Completo · SAM 6.0</div>
+        <div class="dash-eyebrow mb-0">Menu Completo · SAM 6.1</div>
         <h6 class="fw-bold mb-0">Operações &amp; Ferramentas</h6>
       </div>
       <button class="btn btn-sm btn-outline-secondary" onclick="closeMobileSheets()"><i class="fa-solid fa-xmark"></i></button>
     </div>
     <div class="sheet-action-grid">
       <button class="sheet-action-tile" onclick="closeMobileSheets();navigate('checkin_op')">
-        <span class="sheet-tile-icon"><i class="fa-solid fa-location-crosshairs"></i></span>
-        <div><div class="fw-bold small">Check-in (<span id="sheetCheckinOpCount">0</span>)</div><div style="font-size:10.5px;color:var(--mol-ink-muted);">Visitas &amp; campo</div></div>
+        <span class="sheet-tile-icon"><i class="fa-solid fa-camera-retro"></i></span>
+        <div><div class="fw-bold small">Registros (<span id="sheetCheckinOpCount">0</span>)</div><div style="font-size:10.5px;color:var(--mol-ink-muted);">Fotos &amp; visitas</div></div>
       </button>
       <button class="sheet-action-tile" onclick="closeMobileSheets();navigate('sugestoes')">
         <span class="sheet-tile-icon text-warning" style="background:var(--mol-amber-soft);"><i class="fa-solid fa-lightbulb"></i></span>
@@ -5875,7 +6034,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     async getAppInfo() {
       const isFile = typeof window !== 'undefined' && window.location?.protocol === 'file:';
       return {
-        version: '6.0.0',
+        version: '6.1.0',
         platform: 'web',
         domain: 'www.samassessoria.com.br',
         userDataPath: isFile
@@ -6892,16 +7051,158 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     ]
   };
 
+  const CARD_CATEGORIES = [
+    { id: 'todos', label: 'Todos (26)', icon: 'fa-layer-group' },
+    { id: 'meta', label: 'Meta & Mix', icon: 'fa-bullseye' },
+    { id: 'contas', label: 'Contas & Fidelização', icon: 'fa-user-plus' },
+    { id: 'credito', label: 'Crédito & Consignados', icon: 'fa-hand-holding-dollar' },
+    { id: 'cartoes', label: 'Cartões', icon: 'fa-credit-card' },
+    { id: 'seguros', label: 'Seguros & Sorte', icon: 'fa-shield-heart' },
+    { id: 'consorcio', label: 'Consórcios', icon: 'fa-trophy' },
+    { id: 'inovacao', label: 'Novos Negócios', icon: 'fa-bolt' },
+    { id: 'gestao', label: 'Empresário & Treinos', icon: 'fa-crown' }
+  ];
+
   const CARD_TEMPLATES = [
     {
       id: 'pontuacao',
+      cat: 'meta',
       label: 'Pontuação & Meta (Faixa)',
       short: 'Meta do Mês',
       icon: 'fa-bullseye',
       desc: 'Adapta automaticamente cor e incentivo à pontuação atual (0, 1–5, 6–9 alerta ou 10+).'
     },
     {
+      id: 'leque_negocios',
+      cat: 'meta',
+      label: 'Leque: Consignado + Consórcio',
+      short: 'Mix Lucrativo',
+      icon: 'fa-briefcase',
+      desc: 'Combo de alta rentabilidade: Consignado (3,5% a 5%) + Consórcio + Conta c/ Cesta (10 pts).'
+    },
+    {
+      id: 'abertura_conta_crescimento',
+      cat: 'contas',
+      label: 'Abertura de Conta · Crescimento',
+      short: 'Abrir Contas',
+      icon: 'fa-user-plus',
+      desc: 'Motor #1 de rentabilidade: +7 pts c/ Depósito + +3 pts Cesta = 10 pts e até R$ 145 por conta.'
+    },
+    {
+      id: 'conta_facil_invest',
+      cat: 'contas',
+      label: 'Conta-Fácil + Invest-Fácil',
+      short: 'Conta-Fácil',
+      icon: 'fa-piggy-bank',
+      desc: 'Conta Corrente + Poupança + Invest-Fácil (18+ anos), Individual ou Conjunta OU até 3 titulares.'
+    },
+    {
+      id: 'cesta_servicos_mix',
+      cat: 'contas',
+      label: 'Cesta de Serviços (+3 pts)',
+      short: 'Cesta +3 pts',
+      icon: 'fa-box-open',
+      desc: 'Soma +3 pontos diretos na abertura ou relacionamento com transparência de serviços essenciais.'
+    },
+    {
+      id: 'pos_abertura_mtoken',
+      cat: 'contas',
+      label: 'Pós-Abertura · App & M-Token',
+      short: 'Chave & App',
+      icon: 'fa-key',
+      desc: 'Melhore a ativação: oriente App Bradesco, M-Token (ag. sem dígito, conta c/ dígito) e volta à loja.'
+    },
+    {
+      id: 'lime_credito_rapido',
+      cat: 'credito',
+      label: 'LIME · Crédito Rápido (1 pt/100)',
+      short: 'LIME Rápido',
+      icon: 'fa-bolt',
+      desc: 'Limite pré-aprovado na hora no balcão: solução imediata para o cliente com 1 pt a cada R$ 100.'
+    },
+    {
+      id: 'consignado_privado_clt',
+      cat: 'credito',
+      label: 'Consignado Privado CLT · 5%',
+      short: 'CLT · 5%',
+      icon: 'fa-id-card-clip',
+      desc: 'Sem convênio nem folha no Bradesco: comissão de 5%, até 72m, 35% margem líquida (alerta Dataprev).'
+    },
+    {
+      id: 'consignado_inss',
+      cat: 'credito',
+      label: 'Consignado INSS · Até 108x',
+      short: 'Consig. INSS',
+      icon: 'fa-person-cane',
+      desc: 'Aposentados e pensionistas (18–83a), até 40% margem, taxa até 1,85% a.m., 3,5% comissão + 1 pt/1.000.'
+    },
+    {
+      id: 'consignado_publico',
+      cat: 'credito',
+      label: 'Consignado Público · Até 144x',
+      short: 'Consig. Público',
+      icon: 'fa-landmark',
+      desc: 'Servidores federais, estaduais, municipais e militares (18–79a), até 35% margem e 3,5% comissão.'
+    },
+    {
+      id: 'credito_parcelado',
+      cat: 'credito',
+      label: 'Crédito Parcelado (1 pt/500)',
+      short: 'Créd. Parcelado',
+      icon: 'fa-coins',
+      desc: 'Empréstimo parcelado no ponto para giro do correntista sem precisar ir à agência bancária.'
+    },
+    {
+      id: 'microcredito_produtivo',
+      cat: 'credito',
+      label: 'Microcrédito Produtivo (+1 pt)',
+      short: 'Microcrédito MEI',
+      icon: 'fa-store',
+      desc: 'Foco em MEIs, autônomos e comerciantes do bairro para alavancar negócios locais e carteira.'
+    },
+    {
+      id: 'cartao_credito_oportunidade',
+      cat: 'cartoes',
+      label: 'Cartão de Crédito · Oportunidade',
+      short: 'Cartão Crédito',
+      icon: 'fa-credit-card',
+      desc: 'Oferta pós-conta e no balcão: +1 pt por emissão, fideliza o cliente e abre venda de seguro.'
+    },
+    {
+      id: 'sorte_expressa_cap',
+      cat: 'seguros',
+      label: 'Sorte Expressa · 1 pt / R$ 50',
+      short: 'Sorte Expressa',
+      icon: 'fa-ticket',
+      desc: 'Título de capitalização acessível com sorteios: cada R$ 50 já garante +1 ponto direto no mês.'
+    },
+    {
+      id: 'microsseguro_viva_vida',
+      cat: 'seguros',
+      label: 'Microsseguro & Viva Vida (+2 pts)',
+      short: 'Viva Vida +2 pts',
+      icon: 'fa-heart-pulse',
+      desc: 'Proteção familiar simples e acessível no balcão que rende +2 pontos por contratação.'
+    },
+    {
+      id: 'seguro_residencial_odonto',
+      cat: 'seguros',
+      label: 'Seguro Residencial & Odonto',
+      short: 'Resid. & Odonto',
+      icon: 'fa-house-medical',
+      desc: 'Combo de proteção recorrente (+2 pts cada): ticket leve para encarteirar e gerar receita contínua.'
+    },
+    {
+      id: 'seguro_cartao_debito',
+      cat: 'seguros',
+      label: 'Seguro Cartão de Débito (+1 pt)',
+      short: 'Seg. Cartão',
+      icon: 'fa-shield-halved',
+      desc: 'Oferta natural no saque ou desbloqueio: proteção do dia a dia com conversão rápida (+1 pt).'
+    },
+    {
       id: 'consorcio_ganhos',
+      cat: 'consorcio',
       label: 'Consórcio · Ganhos & Leque',
       short: 'Consórcio Ganhos',
       icon: 'fa-trophy',
@@ -6909,19 +7210,89 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     },
     {
       id: 'consorcio_venda',
+      cat: 'consorcio',
       label: 'Consórcio · Como Vender',
       short: 'Portal Vendas',
       icon: 'fa-laptop-file',
       desc: 'Guia rápido do Portal de Vendas Balcão, biometria facial, NCWI e canais de apoio.'
     },
     {
-      id: 'leque_negocios',
-      label: 'Leque: Consignado + Consórcio',
-      short: 'Mix Lucrativo',
-      icon: 'fa-briefcase',
-      desc: 'Combo de alta rentabilidade: Consignado (3,5% a 5%) + Consórcio + Conta c/ Cesta (10 pts).'
+      id: 'consorcio_imoveis_reforma',
+      cat: 'consorcio',
+      label: 'Consórcio Imóvel, Reforma & FGTS',
+      short: 'Reforma & Imóvel',
+      icon: 'fa-building',
+      desc: 'Reforma até R$ 500 mil sem vistoria, FGTS (DAMP 1/2/3) e +10% p/ documentação ou móveis.'
+    },
+    {
+      id: 'consorcio_agro_pesados',
+      cat: 'consorcio',
+      label: 'Consórcio Agro, Pesados & Sócio',
+      short: 'Agro & Sócio↔PJ',
+      icon: 'fa-tractor',
+      desc: 'Tratores, Linha Amarela, Drones, Caminhões e aquisição oficial entre sócio e empresa.'
+    },
+    {
+      id: 'adquirencia_pos_lojista',
+      cat: 'inovacao',
+      label: 'Adquirência POS & Portal Lojista',
+      short: 'Adquirência POS',
+      icon: 'fa-cash-register',
+      desc: 'Uso duplo do terminal V200/VX520, Portal Lojista MobiSafe, antecipação até 14h e simulador.'
+    },
+    {
+      id: 'serena_energia_desconto',
+      cat: 'inovacao',
+      label: 'Serena Energia · Até 14% Off',
+      short: 'Serena Luz',
+      icon: 'fa-solar-panel',
+      desc: 'Desconto na conta de luz sem placas (GD >= R$ 200 ou Livre >= R$ 7.500), Fatura Única e atendimento 24h.'
+    },
+    {
+      id: 'orgao_pagador_inss',
+      cat: 'inovacao',
+      label: 'Órgão Pagador & Prova de Vida',
+      short: 'INSS & Prova Vida',
+      icon: 'fa-user-check',
+      desc: 'Os 7 serviços INSS + Prova de Vida facial em 4 passos atraindo movimento qualificado para vendas.'
+    },
+    {
+      id: 'visao_empresario_pade',
+      cat: 'gestao',
+      label: 'Visão de Empresário · Meta PADE',
+      short: 'Dono do Negócio',
+      icon: 'fa-chess-king',
+      desc: 'Não existe atendimento neutro! Transforme fluxo de balcão em carteira rentável e lucrativa.'
+    },
+    {
+      id: 'capacitacao_universeg_tablet',
+      cat: 'gestao',
+      label: 'Universeg, Tablet & Limites',
+      short: 'Capacitação & Lim.',
+      icon: 'fa-graduation-cap',
+      desc: '+650 aulas grátis na Universeg, Novo Layout Tablet, Saque s/ Cartão e Majoração até R$ 108 mil.'
     }
   ];
+
+  const studioCategoryState = { hub: 'todos', detail: 'todos', modal: 'todos' };
+
+  function setCategoryFilter(mode, catId) {
+    const valid = CARD_CATEGORIES.some((c) => c.id === catId) ? catId : 'todos';
+    studioCategoryState[mode || 'hub'] = valid;
+  }
+
+  function getCategoryFilter(mode) {
+    return studioCategoryState[mode || 'hub'] || 'todos';
+  }
+
+  function getDailySuggestedTemplateId() {
+    const customPool = CARD_TEMPLATES.filter((t) => t.id !== 'pontuacao');
+    if (!customPool.length) return 'pontuacao';
+    const now = new Date();
+    const start = new Date(now.getFullYear(), 0, 0);
+    const dayOfYear = Math.max(0, Math.floor((now - start) / 86400000));
+    return customPool[dayOfYear % customPool.length].id;
+  }
 
   const CARD_GROUP_SPECS = [
     { tier: '0', num: 1, title: 'Grupo 1 · 0 Pontos', shortLabel: '0 pts', slug: 'Grupo-1-Sem-Pontuacao-0pts', desc: 'Sem pontuação no mês', btnCls: 'group-0', pillIcon: 'fa-eye' },
@@ -7202,6 +7573,573 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       : `https://wa.me/?text=${encoded}`;
   }
 
+  const PALETTES = {
+    crimson: { gradStart: '#2e0713', gradMid: '#7f1d1d', gradEnd: '#b91c1c', footStart: '#200610', footEnd: '#4f0d1b', footAccent: '#f5d37a', accent: '#fde68a', bannerBg: '#fef2f2', bannerBorder: '#f87171', bannerColor: '#991b1b' },
+    emerald: { gradStart: '#022c22', gradMid: '#065f46', gradEnd: '#0d9488', footStart: '#03221b', footEnd: '#074537', footAccent: '#f3d078', accent: '#f3d078', bannerBg: '#ecfdf5', bannerBorder: '#10b981', bannerColor: '#065f46' },
+    cobalt:  { gradStart: '#09132e', gradMid: '#162d66', gradEnd: '#1d4ed8', footStart: '#09132e', footEnd: '#142654', footAccent: '#e7c268', accent: '#f5d37a', bannerBg: '#eff6ff', bannerBorder: '#3b82f6', bannerColor: '#1e3a8a' },
+    amber:   { gradStart: '#451a03', gradMid: '#9a3412', gradEnd: '#d97706', footStart: '#2c1104', footEnd: '#632508', footAccent: '#f4c768', accent: '#fef08a', bannerBg: '#fffbeb', bannerBorder: '#f59e0b', bannerColor: '#92400e' },
+    obsidian:{ gradStart: '#090c13', gradMid: '#1e293b', gradEnd: '#334155', footStart: '#090c13', footEnd: '#1b263b', footAccent: '#f3d078', accent: '#f3d078', bannerBg: '#f8fafc', bannerBorder: '#cbd5e1', bannerColor: '#0f172a' },
+    teal:    { gradStart: '#042f2e', gradMid: '#115e59', gradEnd: '#0284c7', footStart: '#042426', footEnd: '#0e3c4f', footAccent: '#f5d37a', accent: '#fde68a', bannerBg: '#f0fdfa', bannerBorder: '#14b8a6', bannerColor: '#115e59' }
+  };
+
+  function getEntrepreneurSpec(templateId, c, agObj, refDateStr) {
+    const pts = Number(c?.pts) || 0;
+    const ptsStr = Number.isInteger(pts) ? String(pts) : pts.toFixed(1).replace('.', ',');
+    const trx = Number(c?.trx) || 0;
+    const meta = getScoreTierMeta(pts);
+    const countdown = getMonthCountdown(refDateStr);
+    const nome = String(c?.nome || 'CORRESPONDENTE EXPRESSO').trim();
+    const chave = String(c?.chave || '--').trim();
+    const agCod = String(c?.ag || '--').trim();
+    const agNome = agObj?.nome ? String(agObj.nome).trim() : '';
+
+    const CATALOG = {
+      abertura_conta_crescimento: {
+        pal: 'emerald',
+        tag: `CRESCIMENTO DE CARTEIRA · MOTOR #1 DO CORRESPONDENTE`,
+        headline: 'Abertura de Conta: a base que multiplica todos os seus negócios!',
+        kpis: [
+          { lbl: 'CONTA C/ DEPÓSITO', val: '+7 pts', color: '#059669' },
+          { lbl: 'CESTA SERVIÇOS', val: '+3 pts', color: '#1d4ed8' },
+          { lbl: 'COMBO COMPLETO', val: 'Até R$ 145', color: '#b45309' }
+        ],
+        bannerTitle: '1 Conta c/ Depósito (+7) + 1 Cesta (+3) = 10 PONTOS na hora!',
+        bannerBody: `Seu cliente sai bancarizado e você ganha uma carteira ativa para vender Cartão, Seguros, LIME, Consignado e Consórcio (${countdown.phrase}).`,
+        bulletsTitle: 'POR QUE A ABERTURA DE CONTA FAZ O CORRESPONDENTE CRESCER',
+        bullets: [
+          { title: 'Remuneração & Meta Imediata:', text: 'Conta com Depósito Inicial rende +7 pts (s/ Depósito +3 pts) e, com Cesta (+3 pts) e produtos, pode alcançar até R$ 145 por conta.' },
+          { title: 'Porta de Entrada p/ Crédito:', text: 'Quem abre Conta-Fácil no seu ponto torna-se correntista habilitado para LIME, Consignado Privado CLT, Parcelado e Cartão.' },
+          { title: 'Oferta Natural no Balcão:', text: 'Trabalhador CLT, aposentado ou autônomo pagando boleto hoje? Pergunte se já tem conta Bradesco gratuita de abertura no balcão.' },
+          { title: 'Ativação Pós-Abertura = Ganho:', text: 'Oriente o cliente a baixar o App Bradesco, ativar a Chave de Segurança (M-Token) e retornar para desbloquear o cartão na loja!' }
+        ],
+        waLines: [
+          `🚀 *Abertura de Conta = Crescimento Real para ${nome}!* (Chave ${chave})`,
+          `Cada *Conta com Depósito* soma *+7 pontos* e com *Cesta (+3 pontos)* já fecha *10 pontos* (remuneração de até *R$ 145* com mix de produtos)!`,
+          `Além da comissão imediata, você constrói sua própria base para ofertar *LIME, Consignado CLT (5%), Cartões, Seguros e Consórcio*.`,
+          `Vamos acelerar as aberturas ainda neste mês (${countdown.phrase})?`
+        ]
+      },
+      conta_facil_invest: {
+        pal: 'cobalt',
+        tag: 'CONTA-FÁCIL & INVEST-FÁCIL · SOLUÇÃO COMPLETA 18+ ANOS',
+        headline: 'Conta Corrente, Poupança e Investimento automático em 1 cadastro',
+        kpis: [
+          { lbl: 'TITULARIDADE', val: '1 a 3 pess.', color: '#1d4ed8' },
+          { lbl: 'RENTABILIDADE', val: 'Invest-Fácil', color: '#059669' },
+          { lbl: 'ACESSO CRÉDITO', val: 'LIME / Cartão', color: '#b45309' }
+        ],
+        bannerTitle: 'Individual ou Conjunta "OU" (até 3 titulares) com tudo integrado!',
+        bannerBody: 'Cliente 18+ anos movimenta Conta Corrente, Poupança e aplicação automática Invest-Fácil direto pelo celular e no seu Expresso.',
+        bulletsTitle: 'ARGUMENTOS PRONTOS PARA ENCANTAR O CLIENTE NA LOJA',
+        bullets: [
+          { title: '3 Soluções em Uma Só Conta:', text: 'Conta Corrente para o dia a dia + Poupança + Invest-Fácil com rendimento automático do saldo disponível em C/C.' },
+          { title: 'Flexibilidade p/ Família & Sócios:', text: 'Permite abertura Individual (1 titular) ou Conta Conjunta solidária ("OU") com 2 ou até 3 titulares de movimentação livre.' },
+          { title: 'Benefícios Sob Análise:', text: 'Habilita Cartão de Débito, Cartão de Crédito*, Seguros de Cartões, Limite Pessoal* e Cheque Especial* (*sujeito à análise).' },
+          { title: 'Fluxo Guiado e Seguro:', text: 'Abertura simplificada no balcão em poucos minutos com biometria e documentação padrão oficial.' }
+        ],
+        waLines: [
+          `🏦 *Conta-Fácil + Invest-Fácil para alavancar ${nome}!* (Chave ${chave})`,
+          `Ofereça aos clientes de 18+ anos *Conta Corrente + Poupança + Invest-Fácil* em um único pacote (Individual ou Conjunta "OU" com até 3 titulares).`,
+          `É o caminho mais sólido para encarteirar e abrir futuras vendas de *Cartão, LIME e Consignados* no seu ponto!`
+        ]
+      },
+      cesta_servicos_mix: {
+        pal: 'amber',
+        tag: 'RELACIONAMENTO & PONTUAÇÃO · +3 PONTOS DIRETOS',
+        headline: 'Cesta de Serviços: +3 pontos na hora com venda transparente',
+        kpis: [
+          { lbl: 'PONTUAÇÃO DIRETA', val: '+3 pts', color: '#b45309' },
+          { lbl: 'JUNTO C/ CONTA DEP.', val: '10 pts ★', color: '#059669' },
+          { lbl: 'SUA META ATUAL', val: `${ptsStr} pts`, color: meta.color }
+        ],
+        bannerTitle: 'Complete sua abertura de conta com Cesta de Serviços e feche 10 pts!',
+        bannerBody: 'Apresente sempre com clareza os pacotes de serviços (inclusive a opção gratuita de serviços essenciais quando aplicável).',
+        bulletsTitle: 'COMO OFERTAR CESTA DE SERVIÇOS COM ÉTICA E RESULTADO',
+        bullets: [
+          { title: '+3 Pontos por Adesão Qualificada:', text: 'Cada Cesta de Serviços contratada adiciona +3 pontos diretos para levar seu Expresso ao grupo 10+ pontos.' },
+          { title: 'Combo Perfeito na Abertura:', text: 'Conta com Depósito (+7 pts) + Cesta de Serviços (+3 pts) = meta mensal de 10 pontos resolvida em 1 atendimento!' },
+          { title: 'Transparência Total (PADE):', text: 'Explique os benefícios do pacote para quem faz Pix/saques frequentes e informe sempre a opção de serviços essenciais gratuitos.' },
+          { title: 'Fidelização de Longo Prazo:', text: 'Cliente satisfeito com pacote adequado ao perfil mantém a conta ativa e retorna ao seu balcão todo mês.' }
+        ],
+        waLines: [
+          `📦 *Estratégia +3 Pontos com Cesta de Serviços · ${nome}* (Chave ${chave})`,
+          `Você está com *${ptsStr} pts*! Lembre que cada *Cesta de Serviços* soma *+3 pts* e, somada à Conta c/ Depósito (+7 pts), garante os *10 pontos* do mês.`,
+          `Apresente os benefícios com transparência (informando serviços essenciais gratuitos quando aplicável) e aumente o ganho por cliente!`
+        ]
+      },
+      pos_abertura_mtoken: {
+        pal: 'teal',
+        tag: 'PÓS-ABERTURA & CHAVE DE SEGURANÇA · TREINAMENTO OFICIAL',
+        headline: 'Ativação completa: App, M-Token e cliente voltando à sua loja',
+        kpis: [
+          { lbl: 'APP OFICIAL', val: 'Chat BIA 24h', color: '#0284c7' },
+          { lbl: 'LIMITE PIN', val: 'Máx. 3 erros', color: '#b91c1c' },
+          { lbl: 'SEGURANÇA', val: 'ATM / Token', color: '#059669' }
+        ],
+        bannerTitle: 'Cliente que ativa App e Chave de Segurança volta ao balcão para comprar mais!',
+        bannerBody: 'Oriente Agência SEM dígito, Conta COM dígito, Titularidade correta e evite travamento antes da biometria no passo 7.',
+        bulletsTitle: 'CHECKLIST PRÁTICO DO CORRESPONDENTE CAMPEÃO',
+        bullets: [
+          { title: '1. App Bradesco + Chat BIA 24h:', text: 'Ajude a baixar o App Bradesco e mostre Serviços > Perfil e ajuda > Chat/BIA para atendimento digital rápido.' },
+          { title: '2. Desbloqueio do Cartão na Loja:', text: 'Convide o cliente: "Assim que o cartão chegar pelos Correios, passe aqui na loja para desbloquear e habilitar tudo".' },
+          { title: '3. M-Token Sem Travar:', text: 'Agência SEM dígito, Conta COM dígito, Titularidade e senha 4 dígitos (nunca errar 3x). Travou? Crie nova senha no App.' },
+          { title: '4. Segurança Antimalícia no ATM:', text: 'Avise sempre: o Bradesco NUNCA pede Códigos 1 e 2 por telefone — em suspeita de golpe, toque em SAIR ou ANULA.' }
+        ],
+        waLines: [
+          `🔐 *Dica de Ouro Pós-Abertura · ${nome}* (Chave ${chave})`,
+          `Ao abrir conta, oriente 3 passos ao cliente: baixar o *App Bradesco*, configurar a *Chave de Segurança (Agência SEM dígito / Conta COM dígito)* e *voltar na sua loja para desbloquear o cartão*!`,
+          `Esse pós-venda simples reduz bloqueios de M-Token e traz o cliente de volta para *Cartões, LIME e Seguros*.`
+        ]
+      },
+      lime_credito_rapido: {
+        pal: 'amber',
+        tag: 'CRÉDITO LIME · GIRO RÁPIDO · 1 PONTO A CADA R$ 100',
+        headline: 'LIME no Balcão: dinheiro rápido p/ o cliente e pontos rápidos p/ você!',
+        kpis: [
+          { lbl: 'PONTUAÇÃO LIME', val: '1 pt / R$ 100', color: '#b45309' },
+          { lbl: 'EX.: R$ 1.000', val: '= 10 pts ★', color: '#059669' },
+          { lbl: 'SEU VOLUME TRX', val: `${trx} trx`, color: '#1d4ed8' }
+        ],
+        bannerTitle: 'Um único LIME de R$ 1.000 no balcão já vale 10 PONTOS completos!',
+        bannerBody: 'Aproveite o limite pré-aprovado do correntista que já passa no seu ponto para pagar contas ou sacar — oferta consultiva em segundos.',
+        bulletsTitle: 'POR QUE O LIME É UMA MINA DE OURO NO SEU EXPRESSO',
+        bullets: [
+          { title: 'Regra de Pontuação Poderosa:', text: 'O LIME pontua 1 ponto a cada R$ 100 liberados — é uma das alavancas mais rápidas para sair do zero ou superar 10 pontos.' },
+          { title: 'Solução Para Aperto Imediato:', text: 'Cliente veio pagar boleto ou fazer saque sem saldo suficiente? Consulte na hora se há limite LIME disponível na tela.' },
+          { title: 'Sem Burocracia Demorada:', text: 'Contratado direto no ponto em poucos cliques com crédito em conta na hora para quem tem margem pré-aprovada.' },
+          { title: 'Combine com Proteção:', text: 'Após liberar o LIME, aproveite o relacionamento para ofertar Cesta de Serviços (+3 pts) ou Seguro Viva Vida (+2 pts).' }
+        ],
+        waLines: [
+          `⚡ *Oportunidade LIME no Balcão · ${nome}* (Chave ${chave})`,
+          `Você sabia que no *LIME (Limite de Crédito Imediato)* cada *R$ 100* liberados valem *1 ponto*? Um único LIME de R$ 1.000 já entrega *10 pontos* na sua meta!`,
+          `Consulte os correntistas que passam na sua loja hoje (${trx} transações no mês) e ajude quem precisa de dinheiro rápido na hora!`
+        ]
+      },
+      consignado_privado_clt: {
+        pal: 'emerald',
+        tag: 'MARATONA DO SABER · CONSIGNADO PRIVADO CLT · 5% DE COMISSÃO',
+        headline: 'Consignado CLT: 5% de comissão sem precisar de convênio com a empresa!',
+        kpis: [
+          { lbl: 'COMISSÃO TOP', val: '5,0%', color: '#059669' },
+          { lbl: 'MARGEM LÍQUIDA', val: 'Até 35%', color: '#1d4ed8' },
+          { lbl: 'PRAZO MÁXIMO', val: 'Até 72m', color: '#0f172a' }
+        ],
+        bannerTitle: 'R$ 10 mil no Consignado Privado CLT = R$ 500 de comissão + 10 PONTOS!',
+        bannerBody: 'Correntista Bradesco CLT (18–80 anos, 6+ meses de vínculo) contrata sem convênio e sem receber salário no Bradesco. Cancelamento em até 7 dias.',
+        bulletsTitle: 'REGRAS OFICIAIS DO TREINAMENTO CLT PARA FECHAR SEM ERRO',
+        bullets: [
+          { title: 'Público Gigante na Sua Cidade:', text: 'Qualquer trabalhador CLT correntista Bradesco (mín. R$ 100, parcelas de R$ 5 a R$ 5.000, carência 15 a 60 dias). Não precisa convênio!' },
+          { title: 'Trava Dataprev (Dias 20 a 23):', text: 'Sistema indisponível do dia 20 às 22h até dia 23 às 6h (Brasília). Programe os clientes CLT antes ou logo após a janela!' },
+          { title: 'Alerta CPV na Digitação:', text: 'Passo 10/11: valide SEMPRE o e-mail e o endereço completo do cliente na ficha antes de concluir para zero recusa.' },
+          { title: 'Não é correntista ainda?', text: 'Abra primeiro a Conta-Fácil no botão "Abrir conta" (+3 ou +7 pts) e prepare o cliente para os negócios!' }
+        ],
+        waLines: [
+          `💼 *Consignado Privado CLT (5% de Comissão!) · ${nome}* (Chave ${chave})`,
+          `Com *5% de comissão* + *1 pt por R$ 1.000*, um único contrato CLT de *R$ 10 mil rende R$ 500 no seu caixa + 10 pontos*!`,
+          `Regras-chave: correntista Bradesco, 18 a 80 anos, 6+ meses CLT, até 72m (não precisa convênio nem salário no Bradesco — atenção apenas à janela Dataprev dias 20–23).`,
+          `Qual trabalhador CLT da sua região você pode abordar hoje?`
+        ]
+      },
+      consignado_inss: {
+        pal: 'cobalt',
+        tag: 'OPORTUNIDADE DE CARTEIRA · CONSIGNADO INSS · ATÉ 108 MESES',
+        headline: 'Consignado INSS: 3,5% de comissão e margem até 40% p/ aposentados',
+        kpis: [
+          { lbl: 'COMISSÃO INSS', val: '3,5%', color: '#059669' },
+          { lbl: 'MARGEM INSS', val: 'Até 40%', color: '#1d4ed8' },
+          { lbl: 'PRAZO & TAXA', val: '108m · 1,85%', color: '#b45309' }
+        ],
+        bannerTitle: 'R$ 10 mil no Consignado INSS = R$ 350 de receita + 10 pontos diretos!',
+        bannerBody: 'Aposentados e pensionistas (18 a 83 anos, benefício ativo há > 90 dias, carência 30–90 dias) confirmam rápido pelo aplicativo Meu INSS.',
+        bulletsTitle: 'ROTEIRO DE ABORDAGEM PARA APOSENTADOS & PENSIONISTAS',
+        bullets: [
+          { title: 'Melhores Condições do Mercado:', text: 'Prazo estendido de até 108 meses, taxa teto até 1,85% a.m. e margem de até 40% do benefício.' },
+          { title: 'Passo Obrigatório Meu INSS:', text: 'Oriente o cliente a confirmar a liberação de margem no aplicativo Meu INSS para aprovação ágil sem sair da sua loja.' },
+          { title: 'Atendimento em Órgão Pagador:', text: 'Quem saca benefício ou faz Prova de Vida facial com você é seu cliente nº 1 — pergunte com respeito se precisa organizar contas!' },
+          { title: 'Cross-sell Natural:', text: 'Junto com o atendimento, avalie Conta-Fácil, Seguro Viva Vida (+2 pts) e Cartão.' }
+        ],
+        waLines: [
+          `🛡️ *Consignado INSS em Destaque · ${nome}* (Chave ${chave})`,
+          `Todo aposentado e pensionista (18–83 anos, >90d de benefício) que entra na loja pode contratar com *até 40% de margem, 108 meses e taxa até 1,85% a.m.*!`,
+          `Você ganha *3,5% de comissão* (R$ 350 a cada R$ 10 mil) + *1 pt/R$ 1.000*. Lembre apenas da confirmação no app *Meu INSS*.`
+        ]
+      },
+      consignado_publico: {
+        pal: 'obsidian',
+        tag: 'SERVIDORES & MILITARES · CONSIGNADO PÚBLICO · ATÉ 144 MESES',
+        headline: 'Consignado Público: prazos de até 144m para servidores da sua cidade',
+        kpis: [
+          { lbl: 'COMISSÃO', val: '3,5%', color: '#059669' },
+          { lbl: 'PRAZO ESTENDIDO', val: 'Até 144m', color: '#1d4ed8' },
+          { lbl: 'MARGEM PÚB.', val: 'Até 35%', color: '#b45309' }
+        ],
+        bannerTitle: 'Atenda servidores federais, estaduais, municipais e militares com 3,5%!',
+        bannerBody: 'Idade de 18 a 79 anos, carência de 30 a 180 dias para 1º desconto e parcelas que cabem confortavelmente no orçamento.',
+        bulletsTitle: 'COMO PROSPECTAR SERVIDORES NA REGIÃO DO SEU EXPRESSO',
+        bullets: [
+          { title: 'Rede Ampla de Convênios:', text: 'Professores, profissionais de saúde, servidores municipais, estaduais, federais e militares das Forças Armadas.' },
+          { title: 'Prazo Imbatível (144 meses):', text: 'Prazo longo reduz o valor da parcela mensal e viabiliza projetos familiares, quitação de dívidas caras ou reformas.' },
+          { title: 'Cheque Sempre o Órgão:', text: 'Consulte na plataforma se o convênio da prefeitura, estado ou órgão federal está habilitado para correntistas Bradesco.' },
+          { title: 'Alavanca de Empresário:', text: 'Combine Consignado Público para valores imediatos e Consórcio Imóvel/Auto para planejamento patrimonial sem juros.' }
+        ],
+        waLines: [
+          `🏛️ *Consignado Público para Servidores · ${nome}* (Chave ${chave})`,
+          `Professores, servidores da prefeitura/estado/União e militares (18–79a) podem contratar com *até 144 meses, 35% de margem e 3,5% de comissão* para o seu ponto!`,
+          `Consulte os convênios da sua cidade na plataforma e feche contratos de alto ticket.`
+        ]
+      },
+      credito_parcelado: {
+        pal: 'teal',
+        tag: 'CRÉDITO PARCELADO EXPRESSO · 1 PONTO A CADA R$ 500',
+        headline: 'Crédito Parcelado: alternativa ágil no balcão (1 pt a cada R$ 500)',
+        kpis: [
+          { lbl: 'PONTUAÇÃO', val: '1 pt / R$ 500', color: '#0284c7' },
+          { lbl: 'R$ 5.000 LIB.', val: '= 10 pts ★', color: '#059669' },
+          { lbl: 'PÚBLICO', val: 'Correntistas', color: '#0f172a' }
+        ],
+        bannerTitle: 'Cliente não tem margem de Consignado? Verifique o Crédito Parcelado!',
+        bannerBody: 'Um contrato de R$ 5.000 no Crédito Parcelado entrega 10 pontos completos e resolve imprevistos do cliente sem fila de agência.',
+        bulletsTitle: 'QUANDO OFERTAR O CRÉDITO PARCELADO NO PONTO',
+        bullets: [
+          { title: 'Alternativa Inteligente:', text: 'Se o cliente precisa de prazo maior que o LIME ou não se enquadrou no Consignado, o Crédito Parcelado fecha a venda.' },
+          { title: '1 Ponto a Cada R$ 500:', text: 'Pontuação forte para bater metas mensais de 10+ pontos atendendo correntistas ativos da sua região.' },
+          { title: 'Atendimento Humanizado (PADE):', text: 'Ouça o motivo da visita, compare parcelas no simulador e apresente a opção que cabe no fluxo mensal do cliente.' },
+          { title: 'Fideliza o Bairro Inteiro:', text: 'Quem consegue crédito fácil perto de casa vira promotor espontâneo do seu Bradesco Expresso.' }
+        ],
+        waLines: [
+          `💰 *Crédito Parcelado no Ponto · ${nome}* (Chave ${chave})`,
+          `Lembre-se do *Crédito Parcelado*: cada *R$ 500* soma *1 ponto* direto (R$ 5.000 = 10 pontos)! É a alternativa perfeita quando o cliente precisa de dinheiro sem fila de agência.`,
+          `Use a consulta "Melhor Oferta" em todo atendimento!`
+        ]
+      },
+      microcredito_produtivo: {
+        pal: 'amber',
+        tag: 'EMPREENDEDORISMO LOCAL · MICROCRÉDITO PRODUTIVO (+1 PT)',
+        headline: 'Microcrédito Produtivo: apoie MEIs e autônomos e ganhe com o bairro!',
+        kpis: [
+          { lbl: 'PONTUAÇÃO', val: '+1 pt / op.', color: '#b45309' },
+          { lbl: 'FOCO DE REDE', val: 'MEI & Comércio', color: '#059669' },
+          { lbl: 'SUA CARTEIRA', val: 'Fidelizada', color: '#1d4ed8' }
+        ],
+        bannerTitle: 'Cada comerciante vizinho ou autônomo precisa de capital de giro e conta!',
+        bannerBody: 'Use o Microcrédito (+1 pt) como ponte para relacionar empreendedores locais, abrir contas, vender POS Adquirente e Consórcios.',
+        bulletsTitle: 'OLHAR DE EMPRESÁRIO COM OUTROS EMPRESÁRIOS DA REGIÃO',
+        bullets: [
+          { title: 'Cliente Recorrente de Alto Valor:', text: 'Autônomos, ambulantes, salões, oficinas e MEIs movimentam dinheiro semanalmente no seu Expresso.' },
+          { title: 'Combo Produtivo do Empreendedor:', text: 'Microcrédito (+1 pt) + Conta-Fácil + Adquirência MobiSafe (V200/VX520) + Seguro de Cartão/Vida.' },
+          { title: 'Ponte p/ Consórcio Sócio ↔ Empresa:', text: 'Comerciante cresceu? Apresente Consórcio de Auto, Imóvel Comercial ou compra oficial entre sócio e PJ!' },
+          { title: 'Ganha-Ganha Sustentável:', text: 'Quando o comércio ao redor prospera com seu apoio, suas transações e rentabilidade disparam juntos.' }
+        ],
+        waLines: [
+          `🏪 *Microcrédito p/ Empreendedores · ${nome}* (Chave ${chave})`,
+          `Olhe para os MEIs e autônomos que passam no seu ponto: o *Microcrédito (+1 pt)* resolve estoque e giro rápido e ainda abre portas p/ *Conta-Fácil, Adquirência e Consórcio*!`,
+          `Seja o parceiro financeiro nº 1 do comércio do seu bairro.`
+        ]
+      },
+      cartao_credito_oportunidade: {
+        pal: 'crimson',
+        tag: 'CARTÃO DE CRÉDITO BRADESCO · +1 PT POR EMISSÃO & FIDELIZAÇÃO',
+        headline: 'Cartão de Crédito: o melhor amigo da recorrência e do faturamento!',
+        kpis: [
+          { lbl: 'CARTÃO EMITIDO', val: '+1 pt', color: '#b91c1c' },
+          { lbl: 'SEG. DÉB./CARTÃO', val: '+1 pt', color: '#1d4ed8' },
+          { lbl: 'SINERGIA', val: 'Conta + Mix', color: '#059669' }
+        ],
+        bannerTitle: 'Todo novo correntista quer limite e cartão ativo — aproveite essa demanda!',
+        bannerBody: 'Cada Cartão Emitido soma +1 ponto e abre oportunidade natural de Seguro de Cartão (+1 pt) além de trazer cliente para pagamento de fatura.',
+        bulletsTitle: 'COMO TRANSFORMAR CARTÕES EM MOTOR CONSTANTE DE PONTOS',
+        bullets: [
+          { title: 'Ciclo Completo de Negócios:', text: 'Você abre a conta (+7/+3 pts) -> emite o cartão (+1 pt) -> ativa no retorno à loja -> oferta proteção de cartão (+1 pt).' },
+          { title: 'Fluxo Mensal Garantido:', text: 'Cliente usando o cartão volta todo mês ao seu Expresso para consultar, sacar ou quitar a fatura com praticidade.' },
+          { title: 'Desbloqueio Presencial Estratégico:', text: 'Chame sempre o cliente para validar o cartão na sua loja — momento perfeito para consultar "Melhor Oferta" na tela.' },
+          { title: 'Proteção Contra Riscos:', text: 'Associe a conversa ao Seguro de Cartão de Débito/Crédito para blindar o cliente contra perdas e somar +1 pt.' }
+        ],
+        waLines: [
+          `💳 *Cartão de Crédito & Recorrência · ${nome}* (Chave ${chave})`,
+          `Cada *Cartão Emitido* soma *+1 pt* (e com *Seguro de Cartão* vai a *+2 pts*!). Além disso, quem tem cartão retorna todos os meses ao seu balcão.`,
+          `Oferte no atendimento pós-conta e confira pré-aprovados na "Melhor Oferta"!`
+        ]
+      },
+      sorte_expressa_cap: {
+        pal: 'amber',
+        tag: 'SORTE EXPRESSA · CAPITALIZAÇÃO COM SORTEIOS · 1 PT / R$ 50',
+        headline: 'Sorte Expressa: ticket baixo no balcão com 1 ponto a cada R$ 50!',
+        kpis: [
+          { lbl: 'REGRA OFICIAL', val: '1 pt / R$ 50', color: '#b45309' },
+          { lbl: 'CONVERSÃO RÁPIDA', val: 'Entrada Leve', color: '#059669' },
+          { lbl: 'PONTOS ATUAIS', val: `${ptsStr} pts`, color: meta.color }
+        ],
+        bannerTitle: 'Precisando de 1 ou 2 pontos rápidos hoje? Sorte Expressa resolve!',
+        bannerBody: 'Produto simples de explicar na boca do caixa: cliente concorre a prêmios em sorteios e você pontua 1 pt a cada R$ 50.',
+        bulletsTitle: 'POR QUE TODO EXPRESSO DEVE OFERTAR SORTE EXPRESSA DIARIAMENTE',
+        bullets: [
+          { title: 'Custo Acessível ao Público Geral:', text: 'Mesmo quem foi apenas pagar uma conta ou sacar dinheiro aceita facilmente participar por valores a partir de R$ 50.' },
+          { title: 'Pontuação Instantânea (1 pt/R$ 50):', text: 'Faltam 1, 2 ou 3 pontos para bater 10 pontos antes do fechamento do mês? Sorte Expressa é tiro certo!' },
+          { title: 'Fidelidade Emocional:', text: 'O cliente acompanha os sorteios e associa seu Bradesco Expresso a boas oportunidades e confiança.' },
+          { title: 'Combine c/ Seguros de R$ +2 pts:', text: 'Alterne Sorte Expressa com Seguro Viva Vida e Odonto no fechamento diário do balcão.' }
+        ],
+        waLines: [
+          `🎟️ *Sorte Expressa no Caixa · ${nome}* (Chave ${chave})`,
+          `Dica prática p/ pontuação diária: na *Sorte Expressa*, cada *R$ 50* vale *1 ponto* direto! É a oferta de menor barreira para o cliente que está no balcão e já ajuda a fechar os *10 pts mínimos* com folga.`
+        ]
+      },
+      microsseguro_viva_vida: {
+        pal: 'crimson',
+        tag: 'MICROSSEGURO & VIVA VIDA · +2 PONTOS · PROTEÇÃO ACESSÍVEL',
+        headline: 'Microsseguro & Viva Vida: proteção familiar que vale +2 pontos!',
+        kpis: [
+          { lbl: 'PONTUAÇÃO', val: '+2 pts / seg.', color: '#b91c1c' },
+          { lbl: '5 VENDAS NO MÊS', val: '= 10 pts ★', color: '#059669' },
+          { lbl: 'TICKET', val: 'Acessível', color: '#1d4ed8' }
+        ],
+        bannerTitle: 'Com apenas 5 seguros Viva Vida (+2 pts) você já garante 10 pontos!',
+        bannerBody: 'Microsseguro cabe no bolso de qualquer trabalhador e protege a família nos momentos difíceis — receita recorrente e propósito.',
+        bulletsTitle: 'ARGUMENTOS QUE VENDEM VIVA VIDA EM 30 SEGUNDOS NO BALCÃO',
+        bullets: [
+          { title: 'Alto Retorno por Esforço (+2 pts):', text: 'Cada adesão de Seguro Viva Vida entrega +2 pontos na matriz do Expresso, valendo o dobro de uma operação simples de +1 pt.' },
+          { title: 'Proteção de Quem Sustenta o Lar:', text: 'Ideal para autônomos, pais e mães de família, motoristas e trabalhadores CLT que visitam o seu ponto todo mês.' },
+          { title: 'Oferta Associada ao Crédito:', text: 'Na contratação de Consignado, LIME ou abertura de Conta-Fácil, pergunte como o cliente garante proteção para a família.' },
+          { title: 'Capacitação Universeg + Galeria:', text: 'Use os vídeos curtos da plataforma Universeg para treinar sua equipe e somar pontos na Galeria Universeg!' }
+        ],
+        waLines: [
+          `❤️ *Microsseguro & Viva Vida (+2 pts cada!) · ${nome}* (Chave ${chave})`,
+          `Cada *Seguro Viva Vida* contratado rende *+2 pontos*! São produtos de valor acessível que protegem as famílias do bairro e aceleram seu ponto para a faixa *10+ pontos*.`,
+          `Inclua uma frase simples de proteção em cada atendimento de conta e empréstimo!`
+        ]
+      },
+      seguro_residencial_odonto: {
+        pal: 'emerald',
+        tag: 'PROTEÇÃO RECORRENTE · RESIDENCIAL (+2 PTS) & ODONTO (+2 PTS)',
+        headline: 'Seguro Residencial & Plano Odonto: receita recorrente sem esforço',
+        kpis: [
+          { lbl: 'SEG. RESIDENCIAL', val: '+2 pts', color: '#059669' },
+          { lbl: 'PLANO ODONTO', val: '+2 pts', color: '#0284c7' },
+          { lbl: 'COMBO DUPLO', val: '+4 pts/cli.', color: '#b45309' }
+        ],
+        bannerTitle: 'Um único cliente fechando Residencial + Odonto entrega +4 PONTOS!',
+        bannerBody: 'Proteção do lar + saúde bucal Bradesco: marcas fortes que o cliente confia e indica para familiares e vizinhos.',
+        bulletsTitle: 'COMO ENCAIXAR RESIDENCIAL E ODONTO NO DIA A DIA DA LOJA',
+        bullets: [
+          { title: 'Seguro Residencial (Casa Segura):', text: 'Assistências úteis (eletricista, encanador, chaveiro) tornam fácil justificar a contratação imediata para qualquer morador.' },
+          { title: 'Plano Odonto Bradesco:', text: 'Prevenção e urgências odontológicas com mensalidade competitiva e excelente aceitação para trabalhadores e filhos.' },
+          { title: 'Alavanca de +2 pts em Dobro:', text: 'Oferte para correntistas que já pagam boletos de luz/água ou compram Consórcio Imobiliário!' },
+          { title: 'Estudo Rápido na Universeg:', text: 'Acesse os guias de seguros pelo Portal de Negócios e App Bradesco Seguros Corretor.' }
+        ],
+        waLines: [
+          `🏡 *Seguros Residencial & Odonto (+2 pts cada!) · ${nome}* (Chave ${chave})`,
+          `Combine *Seguro Residencial (+2 pts)* e *Plano Odonto (+2 pts)* no atendimento de quem já paga contas ou fecha Consórcio/Crédito com você — *+4 pontos* em um único cliente!`
+        ]
+      },
+      seguro_cartao_debito: {
+        pal: 'cobalt',
+        tag: 'BLINDAGEM NO USO DIÁRIO · SEGURO CARTÃO DE DÉBITO (+1 PT)',
+        headline: 'Seguro Cartão de Débito: proteção instantânea no saque e compras',
+        kpis: [
+          { lbl: 'PONTUAÇÃO', val: '+1 pt / vda', color: '#1d4ed8' },
+          { lbl: 'MOMENTO IDEAL', val: 'No Saque', color: '#059669' },
+          { lbl: 'IMPACTO', val: 'Fecha Meta', color: '#b45309' }
+        ],
+        bannerTitle: 'O cliente acabou de sacar dinheiro no balcão? Proteja o cartão na hora!',
+        bannerBody: 'Conversão natural para proteger contra transações indevidas e garantir +1 ponto extra por cliente atendido.',
+        bulletsTitle: 'PASSO A PASSO DE OFERTA NO BALCÃO DO EXPRESSO',
+        bullets: [
+          { title: 'Gatilho Direto no Atendimento:', text: 'Enquanto entrega o comprovante do saque ou pagamento com cartão, apresente em 15 segundos a cobertura contra fraudes/imprevistos.' },
+          { title: 'Percepção Imediata de Valor:', text: 'Segurança é uma das maiores preocupações de aposentados e correntistas no dia do pagamento.' },
+          { title: 'Pontuação Rápida (+1 pt):', text: 'Ótimo produto de fechamento de meta diária quando falta pouco para completar o objetivo mensal.' },
+          { title: 'Integração Pós-Abertura:', text: 'No retorno do cliente para desbloquear o cartão novo, já ofereça a proteção junto.' }
+        ],
+        waLines: [
+          `🛡️ *Seguro Cartão de Débito (+1 pt) · ${nome}* (Chave ${chave})`,
+          `Todo cliente que saca ou desbloqueia cartão com você busca segurança! Ofertar o *Seguro Cartão (+1 pt)* na entrega do recibo gera proteção p/ o cliente e ponto rápido p/ o seu Expresso.`
+        ]
+      },
+      consorcio_imoveis_reforma: {
+        pal: 'crimson',
+        tag: 'BRADESCO CONSÓRCIOS IMÓVEIS · REFORMA ATÉ R$ 500 MIL & FGTS',
+        headline: 'Consórcio de Imóveis & Reformas: até R$ 500 mil sem vistoria da obra!',
+        kpis: [
+          { lbl: 'REFORMA S/ VIST.', val: 'R$ 500 mil', color: '#b91c1c' },
+          { lbl: 'EXTRAS NA CARTA', val: '+10% Doc/Móv', color: '#1d4ed8' },
+          { lbl: 'FGTS PERMITIDO', val: 'DAMP 1, 2 e 3', color: '#059669' }
+        ],
+        bannerTitle: 'Sem juros de financiamento, atualizado pelo INCC e 34% TOP5 contempla!',
+        bannerBody: 'Casa, apartamento, terreno, imóvel comercial/rural, quitação de financiamento e até 10% extras para ITBI/cartório ou móveis planejados.',
+        bulletsTitle: 'ARGUMENTOS MATADORES DO TREINAMENTO DE CONSÓRCIO IMOBILIÁRIO',
+        bullets: [
+          { title: 'Novidade · Reforma Simplificada:', text: 'Crédito de até R$ 500 mil (limite 40% do valor do imóvel) SEM vistoria de engenharia e 100% em conta após alienação.' },
+          { title: 'FGTS na Casa Própria (DAMP 1/2/3):', text: 'Permite lance/complemento (DAMP1), quitar/amortizar a cada 2 anos (DAMP2) ou abater até 80% de 12 parcelas (DAMP3).' },
+          { title: 'Quitação de Financiamento Caro:', text: 'Contemplou? O cliente usa a carta para quitar financiamento bancário pesado e sair dos juros altos.' },
+          { title: 'Suporte DPO Funchal Imóvel:', text: 'Venda pelo Portal Balcão e conte com pós-venda dedicado: (11) 3508-3083 · WhatsApp (11) 97337-3780.' }
+        ],
+        waLines: [
+          `🏠 *Consórcio Imóveis & Reformas Sem Juros · ${nome}* (Chave ${chave})`,
+          `Novidade oficial: *Consórcio de Reformas até R$ 500 mil SEM vistoria da obra* (até 40% do imóvel)! Além de imóveis residenciais/rurais, *quitação de financiamento*, *uso do FGTS (DAMP 1/2/3)* e *+10% p/ móveis/ITBI*!`,
+          `Venda em minutos no Portal: ${CONSORCIO_KB.supportContact.salesPortal}`
+        ]
+      },
+      consorcio_agro_pesados: {
+        pal: 'emerald',
+        tag: 'BRADESCO CONSÓRCIOS · AGRO, PESADOS & COMPRA SÓCIO ↔ EMPRESA',
+        headline: 'Agro, Linha Amarela, Pesados e aquisição oficial Sócio ↔ Empresa!',
+        kpis: [
+          { lbl: 'PESADOS / AUTO', val: 'Até 10 anos', color: '#059669' },
+          { lbl: 'AGRO & DRONES', val: '0 km / Novos', color: '#1d4ed8' },
+          { lbl: 'COMPRA SÓCIO', val: 'Auto & Imóvel', color: '#b45309' }
+        ],
+        bannerTitle: 'Novidade: Sócio pode comprar bem da própria PJ ou a PJ comprar do sócio!',
+        bannerBody: 'Tratores Linha Verde, Linha Amarela, Drones agrícolas e Caminhões sem juros, sem IOF e sem TAC — só Tx. Adm. diluída.',
+        bulletsTitle: 'DIFERENCIAIS EXCLUSIVOS PARA PRODUTORES E EMPRESÁRIOS',
+        bullets: [
+          { title: 'Agro & Maquinário Completo:', text: 'Tratores, colheitadeiras, Linha Amarela, implementos e drones agrícolas novos (John Deere, Massey, Valtra, Stara, Case, Jacto).' },
+          { title: 'Caminhões, Vans e Autos (10a):', text: 'Frota leve ou pesada com até 10 anos de fabricação e motos 0km/seminovas sem pagar 2 veículos em juros.' },
+          { title: 'Novidade Sócio ↔ Empresa (PJ):', text: 'Sócio compra Auto/Imóvel da própria PJ ou PJ compra do sócio (exceto EI/MEI; vedado cônjuges) — ótima solução de capitalização!' },
+          { title: '1,7 MM Cotas & BPO Auto:', text: 'Administradora líder com 43% contemplações Auto · Apoio Funchal Auto (11) 3508-4790 e Central Parceiro 4084-6170 (Op. 2).' }
+        ],
+        waLines: [
+          `🚜 *Consórcio Agro, Pesados & Sócio↔PJ · ${nome}* (Chave ${chave})`,
+          `Atenda empresários e produtores rurais da região sem juros e sem IOF: *Tratores, Linha Amarela, Drones, Caminhões até 10 anos* e a grande novidade: *aquisição entre Sócio e Empresa*!`,
+          `Simule hoje no Portal Balcão (${CONSORCIO_KB.supportContact.salesPortal}).`
+        ]
+      },
+      adquirencia_pos_lojista: {
+        pal: 'cobalt',
+        tag: 'TREINAMENTO ADQUIRÊNCIA · POS V200/VX520 & PORTAL LOJISTA',
+        headline: 'Adquirência no Expresso: venda no cartão no mesmo terminal e antecipe!',
+        kpis: [
+          { lbl: 'TERMINAL DUPLO', val: 'Corban + POS', color: '#1d4ed8' },
+          { lbl: 'ANTECIPAÇÃO', val: 'Até 14h00', color: '#059669' },
+          { lbl: 'GESTÃO WEB', val: 'MobiSafe/CERC', color: '#b45309' }
+        ],
+        bannerTitle: 'Portal Lojista MobiSafe: Vendas, Antecipação até 14h e Simulador de Taxas!',
+        bannerBody: 'Transforme o fluxo do estabelecimento em vendas no débito e crédito parcelado alternando com 1 comando entre Corban e Adquirente.',
+        bulletsTitle: 'COMANDOS OFICIAIS & ROTINA DE OURO NA ADQUIRÊNCIA',
+        bullets: [
+          { title: 'Alternância Rápida V200 / VX520:', text: 'No V200: tecla – (Direita) -> ENTER alterna Corban/Adquirente. No VX520: 7 -> 8 -> ENTER (volta: ENTER -> 9 -> ENTER).' },
+          { title: 'Portal Lojista (portal.mobisafe.com.br):', text: 'Monitore vendas aprovadas, valide vendas em status "Prz.Venci" e solicite antecipação até 14h00 para receber mais rápido.' },
+          { title: 'Simulador Quero Receber / Cobrar:', text: 'Calcule com precisão quanto cobrar do cliente para que o valor líquido desejado caia limpo no caixa do seu negócio.' },
+          { title: 'Domicílio & CERC (Agenda UR):', text: 'Acompanhe recebíveis em Tempo Real e evite travas de agenda bancária controlando suas taxas.' }
+        ],
+        waLines: [
+          `💳 *Dica Adquirência & Portal Lojista · ${nome}* (Chave ${chave})`,
+          `Use todo o potencial do seu terminal *V200/VX520* em Modo Adquirente! No *portal.mobisafe.com.br* você acompanha vendas ("Prz.Venci"), antecipa até as *14h00* e usa o simulador *Quero Receber / Quero Cobrar*.`,
+          `Precisando de reciclagem nas teclas de alternância ou CERC, me chame!`
+        ]
+      },
+      serena_energia_desconto: {
+        pal: 'emerald',
+        tag: 'SERENA ENERGIA + EXPRESSO · DESCONTO REAL NA CONTA DE LUZ',
+        headline: 'Serena Energia: até 14% de economia mensal na luz sem instalar placas!',
+        kpis: [
+          { lbl: 'ECONOMIA MÊS', val: 'Até 14% off', color: '#059669' },
+          { lbl: 'GERAÇÃO DISTR.', val: 'R$ 200 / 250kWh', color: '#1d4ed8' },
+          { lbl: 'MERCADO LIVRE', val: 'R$ 7.500+', color: '#b45309' }
+        ],
+        bannerTitle: 'Cliente economiza até 14% na luz (1º mês grátis* no 5 anos) com Fatura Única!',
+        bannerBody: 'Energia limpa solar e eólica, ZERO investimento em obra e livre de bandeiras tarifárias — válido para casas, comércios e empresas.',
+        bulletsTitle: 'CHECKLIST RÁPIDO PARA INDICAR E FECHAR NA SUA LOJA',
+        bullets: [
+          { title: 'Economia sem Obra nem Bandeiras:', text: 'Planos 5 anos (14% + 1º mês grátis*), 3 anos (14%) ou Cancelamento Grátis (12%). Cliente paga só a Fatura Única Serena.' },
+          { title: 'Critérios Geração Distribuída (Grupo B):', text: 'Fatura >= R$ 200 ou 250 kWh nos últimos 3 meses. Sem placa solar, sem Baixa Renda/Tarifa Social, sem Tarifa Branca e max 3 faturas abertas.' },
+          { title: 'Mercado Livre (Grupo A · >= R$ 7.500):', text: 'Supermercados, padarias, clínicas e lojas grandes da sua região podem economizar milhares de reais por ano!' },
+          { title: 'Indicação com Fatura + Login (24h):', text: 'Peça foto legível da última conta e o login/senha da distribuidora (Enel, Coelba, Cemig, CPFL etc.) para retorno em até 24h.' }
+        ],
+        waLines: [
+          `☀️ *Oportunidade Serena Energia · ${nome}* (Chave ${chave})`,
+          `Comece a lucrar indicando *Desconto de até 14% na Conta de Luz* para comércios e residências (GD >= R$ 200 ou Grupo A >= R$ 7.500) — *sem placas e sem bandeira tarifária*!`,
+          `Pegue apenas a *última fatura legível* + *login da distribuidora* que a Serena atende em até *24h*!`
+        ]
+      },
+      orgao_pagador_inss: {
+        pal: 'cobalt',
+        tag: 'ÓRGÃOS PAGADORES & PROVA DE VIDA · ATENDIMENTO QUALIFICADO',
+        headline: 'Órgão Pagador & Prova de Vida: fluxo fiel todo mês p/ gerar vendas!',
+        kpis: [
+          { lbl: 'SERVIÇOS INSS', val: '7 Oficiais', color: '#1d4ed8' },
+          { lbl: 'ENVIO PROVA VIDA', val: 'Até 1 dia útil', color: '#059669' },
+          { lbl: 'SUBSTITUIÇÃO', val: 'Até 3 KM', color: '#b45309' }
+        ],
+        bannerTitle: 'Use os 7 serviços INSS + Prova de Vida facial para criar fila de oportunidades!',
+        bannerBody: 'Receber beneficiários todo mês transforma seu Expresso em referência do bairro — aproveite para ofertar Consignado INSS, Conta e Seguros.',
+        bulletsTitle: 'OS PILARES DO ATENDIMENTO PREVIDENCIÁRIO NO EXPRESSO',
+        bullets: [
+          { title: '7 Serviços Estratégicos INSS:', text: 'PVBE (Prova de Vida), RE50, RR50, VC23, PECA, HOBI e CPBI mantendo movimento constante de aposentados no balcão.' },
+          { title: 'Prova de Vida Facial em 4 Passos:', text: 'Comprovação biométrica enviada ao INSS em até 1 dia útil com confirmação visível no aplicativo Meu INSS.' },
+          { title: 'Transforme Movimento em Negócio:', text: 'Lembre que saques/extratos simples não sustentam operação sozinhos — ofereça Conta-Fácil, Consignado INSS (3,5%) e Viva Vida!' },
+          { title: 'Regras de Substituição (3 KM):', text: 'Substituição de Órgão Pagador exige mesma praça, mesma agência e raio máximo de 3 KM a pé do ponto original.' }
+        ],
+        waLines: [
+          `🧓 *Estratégia Órgão Pagador & Prova de Vida · ${nome}* (Chave ${chave})`,
+          `Beneficiários do INSS que vêm fazer *Prova de Vida (envio em 1 dia útil)* e usar os *7 serviços INSS* são clientes ouro para *Consignado INSS (3,5% / até 108m)*, *Conta-Fácil* e *Seguro Viva Vida (+2 pts)*!`,
+          `Converta movimento recorrente em rentabilidade!`
+        ]
+      },
+      visao_empresario_pade: {
+        pal: 'obsidian',
+        tag: 'VISÃO DE EMPRESÁRIO 2T26 & FIGITAL · ESTRATÉGIA PADE',
+        headline: 'Mentalidade PADE: não existe atendimento neutro — todo cliente é negócio!',
+        kpis: [
+          { lbl: 'SUA PONTUAÇÃO', val: `${ptsStr} pts`, color: meta.color },
+          { lbl: 'SEU FLUXO/MÊS', val: `${trx} trx`, color: '#1d4ed8' },
+          { lbl: 'MÍNIMO ATIVO', val: '10+ pts', color: '#059669' }
+        ],
+        bannerTitle: 'Pare de depender de tarifa de boleto: administre seu Expresso como empresário!',
+        bannerBody: 'Desde 01/11/2026 extratos/transferências não remuneram. Equilibre Fluxo (P), Abertura (A), Crédito (D) e Seguros/Consórcio (E) no balcão!',
+        bulletsTitle: 'AS 4 DECISÕES DO CORRESPONDENTE QUE PROSPERA TODO MÊS',
+        bullets: [
+          { title: '1. Olhe a Tela "Melhor Oferta":', text: 'Todo cliente que sentar ou chegar ao caixa merece consulta de pré-aprovados (LIME, Parcelado, Consignado, Cartão).' },
+          { title: '2. Meta Diária de Abertura de Contas:', text: 'Cada nova Conta c/ Depósito + Cesta vale +10 pts imediatos e multiplica sua futura base compradora.' },
+          { title: '3. Alavancagem com Tickets Altos:', text: '1 Consignado CLT (5%) + 1 Consórcio Bradesco por semana mudam o faturamento mensal da loja.' },
+          { title: '4. Treine o Balcão Semanalmente:', text: 'Atendentes treinados em abordagem enxergam necessidade financeira e nunca deixam dinheiro passar pela porta.' }
+        ],
+        waLines: [
+          `👑 *Visão de Empresário · ${nome}* (Chave ${chave} · Ag. ${agCod}${agNome})`,
+          `Com *${trx} atendimentos* e *${ptsStr} pts* no mês, olhe seu ponto como um *negócio de alta margem*:`,
+          `Não existe atendimento neutro! Use *"Melhor Oferta"* em todo cliente, acelere *Contas (+10 pts c/ Cesta)*, explore *LIME / Consignado Privado (5%)* e inclua *Consórcios & Serena* na rotina diária.`
+        ]
+      },
+      capacitacao_universeg_tablet: {
+        pal: 'teal',
+        tag: 'UNIVERSEG (+650 AULAS) · NOVO TABLET · SAQUE & MAJORAÇÃO',
+        headline: 'Domine as ferramentas: Universeg, Novo Tablet e Majoração até R$ 108 mil!',
+        kpis: [
+          { lbl: 'CURSOS GRÁTIS', val: '+650 aulas', color: '#0284c7' },
+          { lbl: 'MAJORAÇÃO PLAT.', val: 'R$ 10k–108k', color: '#059669' },
+          { lbl: 'NOVO TABLET', val: 'Plataforma', color: '#b45309' }
+        ],
+        bannerTitle: 'Equipe treinada na Universeg + limite operacional ajustado vende 3x mais!',
+        bannerBody: 'Capacitação gratuita no App Corretor (Galeria Universeg 650 pts) + domínio do Novo Tablet e regras de Saque sem Cartão.',
+        bulletsTitle: 'DOMÍNIO OPERACIONAL DO EXPRESSO MODERNO',
+        bullets: [
+          { title: 'Universeg (+650 Conteúdos Grátis):', text: 'Acesse bradescoseguros.com.br/portaldenegocios -> Capacitação ou App Corretor p/ vídeos rápidos de vendas.' },
+          { title: 'De → Para do Novo Layout Tablet:', text: 'Corban Web -> Plataforma | BEM -> POS Digital | TDS View -> Suporte TDS + Carrossel e "Material de comunicação e apoio".' },
+          { title: 'Majoração de Limite (< R$ 120 mil):', text: 'Escolha um dos 11 valores (R$ 10 mil a R$ 108 mil) na Plataforma; acima de R$ 120 mil acione Agência/Multiplicador.' },
+          { title: 'Saque Sem Cartão (4-4-1 Pinpad):', text: 'Válido p/ Conta Individual, Conjunta Solidária (E/OU) e INSS (INSS s/ senha via Quiz Serasa máx. 3x/24h).' }
+        ],
+        waLines: [
+          `🎓 *Capacitação & Ferramentas do Ponto · ${nome}* (Chave ${chave})`,
+          `Equipe preparada fecha muito mais vendas! Dicas-chave: +650 conteúdos grátis na *Universeg*, *Novo Layout do Tablet* (Plataforma / POS Digital / Suporte TDS) e *Majoração de Limite* na Plataforma (R$ 10 mil a R$ 108 mil).`,
+          `Qualquer dúvida no Saque sem Cartão ou Pinpad (4-4-1), conte conosco!`
+        ]
+      }
+    };
+
+    const item = CATALOG[templateId];
+    if (!item) return null;
+    const p = PALETTES[item.pal] || PALETTES.obsidian;
+    return {
+      ...p,
+      tag: item.tag,
+      headline: item.headline,
+      subline: `${nome} · Chave ${chave} · Ag. ${agCod}${agNome ? ' (' + agNome + ')' : ''}`,
+      kpis: item.kpis,
+      bannerTitle: item.bannerTitle,
+      bannerBody: item.bannerBody,
+      bulletsTitle: item.bulletsTitle,
+      bullets: item.bullets,
+      waLines: [...item.waLines, `Pontos atuais no mês: *${ptsStr} pts* (${trx} atendimentos).`]
+    };
+  }
+
   function buildWhatsAppMessage(c, agObj, templateId, refDateStr, senderContact) {
     const nome = String(c?.nome || 'Parceiro Expresso').trim();
     const chave = String(c?.chave || '--').trim();
@@ -7216,6 +8154,11 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     const quickTip = getQuickPathTo10(c);
     const cleanContact = String(senderContact ?? getSenderContact()).trim();
     const contactLine = cleanContact ? `\n📞 Contato: ${cleanContact}` : '';
+
+    const entSpec = getEntrepreneurSpec(templateId, c, agObj, refDateStr);
+    if (entSpec?.waLines?.length) {
+      return entSpec.waLines.join('\n') + contactLine;
+    }
 
     if (templateId === 'consorcio_ganhos') {
       return [
@@ -7347,6 +8290,9 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     const chave = String(c?.chave || '--').trim();
     const agCod = String(c?.ag || '--').trim();
     const agNome = agObj?.nome ? String(agObj.nome).trim() : '';
+
+    const entSpec = getEntrepreneurSpec(templateId, c, agObj, refDateStr);
+    if (entSpec) return entSpec;
 
     if (templateId === 'consorcio_ganhos') {
       return {
@@ -8118,13 +9064,34 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
         </div>
 
         <div class="mol-panel-body">
-          <div class="card-tpl-pills no-print">
-            ${CARD_TEMPLATES.map((t) => `
-              <button type="button" class="card-tpl-btn ${tplId === t.id ? 'active' : ''}" onclick="selectCardTpl('${mode}','${t.id}')" title="${escHtml(t.desc)}">
-                <i class="fa-solid ${t.icon}"></i><span>${escHtml(t.label)}</span>
-              </button>
-            `).join('')}
-          </div>
+          ${(() => {
+            const activeCat = getCategoryFilter(mode);
+            const dailyId = getDailySuggestedTemplateId();
+            const dailyTpl = CARD_TEMPLATES.find((t) => t.id === dailyId) || CARD_TEMPLATES[0];
+            const visibleTpls = activeCat === 'todos' ? CARD_TEMPLATES : CARD_TEMPLATES.filter((t) => t.cat === activeCat || t.id === tplId);
+            return `
+              <div class="card-studio-catbar no-print">
+                <div class="small fw-bold" style="color:var(--mol-ink);"><i class="fa-solid fa-layer-group me-1" style="color:var(--mol-gold-dark);"></i>Catálogo Empresarial (${CARD_TEMPLATES.length} modelos · 13 Treinamentos)</div>
+                <button type="button" id="btnDailySuggestedCard_${mode}" class="btn btn-sm btn-outline-warning text-dark fw-bold py-0 px-2" style="font-size:11px;" onclick="selectCardTpl('${mode}','${escHtml(dailyTpl.id)}')" title="${escHtml(dailyTpl.desc)}">
+                  <i class="fa-solid fa-wand-magic-sparkles me-1"></i>Sugestão do Dia: ${escHtml(dailyTpl.short)}
+                </button>
+              </div>
+              <div class="card-cat-pills no-print">
+                ${CARD_CATEGORIES.map((cat) => `
+                  <button type="button" class="card-cat-chip ${activeCat === cat.id ? 'active' : ''}" onclick="selectCardCategory('${mode}','${cat.id}')">
+                    <i class="fa-solid ${cat.icon} me-1"></i>${escHtml(cat.label)}
+                  </button>
+                `).join('')}
+              </div>
+              <div class="card-tpl-pills no-print">
+                ${visibleTpls.map((t) => `
+                  <button type="button" class="card-tpl-btn ${tplId === t.id ? 'active' : ''}" onclick="selectCardTpl('${mode}','${t.id}')" title="${escHtml(t.desc)}">
+                    <i class="fa-solid ${t.icon}"></i><span>${escHtml(t.label)}</span>
+                  </button>
+                `).join('')}
+              </div>
+            `;
+          })()}
 
           <div class="card-studio-grid">
             <div class="text-center">
@@ -8212,7 +9179,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     return `
       <div class="mol-panel mt-3">
         <div class="mol-panel-head flex-wrap gap-2">
-          <span><i class="fa-solid fa-graduation-cap me-2" style="color:var(--mol-gold-dark);"></i>Base Oficial Estudada: Treinamento Bradesco Consórcios (54 slides) &amp; Regras Expresso</span>
+          <span><i class="fa-solid fa-graduation-cap me-2" style="color:var(--mol-gold-dark);"></i>Base Oficial Estudada: 13 Treinamentos SAM, Consórcios (54 slides) &amp; 26 Cards Empresariais</span>
           <span class="badge bg-success-subtle text-success-emphasis">Aplicada nos Cards &amp; Mensagens</span>
         </div>
         <div class="mol-panel-body">
@@ -8269,8 +9236,12 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     applyBrandLogos,
     SCORE_RULES,
     CONSORCIO_KB,
+    CARD_CATEGORIES,
     CARD_TEMPLATES,
     CARD_GROUP_SPECS,
+    setCategoryFilter,
+    getCategoryFilter,
+    getDailySuggestedTemplateId,
     getSenderContact,
     setSenderContact,
     parseSenderContactParts,
@@ -13775,8 +14746,14 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     ckopFilterMod: '',
     ckopFilterStatus: '',
     ckopFilterDate: '',
+    ckopFilterOnlyPhotos: false,
     ckopEditingId: null,
     ckopSelectedChave: '',
+    ckopAutoSavePhoto: true,
+    ckopDraftPhotos: [],
+    ckopCameraFacing: 'environment',
+    ckopCameraStream: null,
+    ckopLightbox: null,
 
     sugFilterQ: '',
     sugFilterCat: '',
@@ -13796,9 +14773,9 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   };
 
   const pickerState = {
-    ckop: { q: '', ag: '', chave: '' },
-    sug: { q: '', ag: '', chave: '' },
-    trt: { q: '', ag: '', chave: '' }
+    ckop: { q: '', ag: '', tipo: '', chave: '' },
+    sug: { q: '', ag: '', tipo: '', chave: '' },
+    trt: { q: '', ag: '', tipo: '', chave: '' }
   };
 
   function getVis() {
@@ -13971,14 +14948,16 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   function getCounts(vis) {
     const d = getDb();
     const v = vis || getVis();
-    if (!d) return { checkinsOp: 0, checkinsPend: 0, sugestoes: 0, sugestoesAbertas: 0, tratamentos: 0, feedbacksPendentes: 0 };
+    if (!d) return { checkinsOp: 0, checkinsPend: 0, registrosFotos: 0, sugestoes: 0, sugestoesAbertas: 0, tratamentos: 0, feedbacksPendentes: 0 };
     const visKeys = v?.isScoped ? new Set((v.corbans || []).map((c) => String(c.chave))) : null;
     const ckList = (d.checkinLogs || []).filter((x) => !visKeys || !x.chave || visKeys.has(String(x.chave)));
     const sugList = (d.sugestoes || []).filter((x) => !visKeys || !x.chave || visKeys.has(String(x.chave)));
     const trtList = (d.tratamentosExpressos || []).filter((x) => !visKeys || !x.chave || visKeys.has(String(x.chave)));
+    const registrosFotos = ckList.reduce((acc, x) => acc + (Array.isArray(x.photos) ? x.photos.length : 0), 0);
     return {
       checkinsOp: ckList.length,
       checkinsPend: ckList.filter((x) => x.status !== 'Realizado').length,
+      registrosFotos,
       sugestoes: sugList.length,
       sugestoesAbertas: sugList.filter((x) => x.status === 'Nova' || x.status === 'Em Análise').length,
       tratamentos: trtList.length,
@@ -13994,14 +14973,16 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   }
 
   function filterPickerCorbans(prefix) {
-    const ps = pickerState[prefix] || { q: '', ag: '' };
+    const ps = pickerState[prefix] || { q: '', ag: '', tipo: '' };
     const qTok = norm(ps.q);
     const agTok = String(ps.ag || '').trim();
+    const tipoTok = String(ps.tipo || '').trim();
     const list = getSortedCorbans();
     return list.filter((c) => {
       if (agTok && String(c.ag || '') !== agTok) return false;
+      if (tipoTok && String(c.tipo || '').toUpperCase() !== tipoTok) return false;
       if (!qTok) return true;
-      const hay = norm(`${c.chave} ${c.nome} ${c.ag} ${c.cidade} ${c.uf} ${c.cons} ${c.pacb}`);
+      const hay = norm(`${c.chave} ${c.nome} ${c.ag} ${c.cidade} ${c.uf} ${c.cons} ${c.pacb} ${c.tipo === 'E' ? 'encarteirado' : 'transacional'}`);
       return qTok.split(/\s+/).every((w) => hay.includes(w));
     });
   }
@@ -14039,11 +15020,13 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   }
 
   function renderExpressoPicker(prefix, selectedChave, required = true, labelText = 'Selecionar Expresso da Base') {
-    if (!pickerState[prefix]) pickerState[prefix] = { q: '', ag: '', chave: selectedChave || '' };
+    if (!pickerState[prefix]) pickerState[prefix] = { q: '', ag: '', tipo: '', chave: selectedChave || '' };
     if (selectedChave !== undefined) pickerState[prefix].chave = String(selectedChave || '');
     const ps = pickerState[prefix];
     const allSorted = getSortedCorbans();
     const filtered = filterPickerCorbans(prefix);
+    const cntE = allSorted.filter((c) => String(c.tipo || '').toUpperCase() === 'E').length;
+    const cntT = allSorted.filter((c) => String(c.tipo || '').toUpperCase() === 'T').length;
     const agList = [...new Set(allSorted.map((c) => String(c.ag || '')).filter((x) => x && x !== '---'))]
       .sort((a, b) => Number(a) - Number(b) || a.localeCompare(b));
 
@@ -14055,12 +15038,12 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
         </div>
 
         <div class="row g-2 mb-2">
-          <div class="col-12 col-md-8 position-relative">
+          <div class="col-12 col-md-5 position-relative">
             <div class="input-group input-group-sm">
               <span class="input-group-text"><i class="fa-solid fa-magnifying-glass" style="color:var(--mol-gold-dark);"></i></span>
               <input id="${prefix}ExpressoSearch" type="text" class="form-control" autocomplete="off"
                 value="${esc(ps.q)}"
-                placeholder="Buscar por chave, nome do expresso, agência, cidade ou consultor..."
+                placeholder="Buscar chave, expresso, agência, cidade ou consultor..."
                 oninput="SamOps.onPickerSearch('${prefix}', this.value)"
                 onfocus="SamOps.openPickerDropdown('${prefix}')" />
               ${ps.q ? `<button type="button" class="btn btn-outline-secondary" onclick="SamOps.clearPickerSearch('${prefix}')" title="Limpar busca"><i class="fa-solid fa-xmark"></i></button>` : ''}
@@ -14068,7 +15051,15 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
             <div id="${prefix}ExpressoDropdown" class="ops-picker-dropdown d-none"></div>
           </div>
 
-          <div class="col-12 col-md-4">
+          <div class="col-6 col-md-3">
+            <select id="${prefix}TipoFilter" class="form-select form-select-sm" onchange="SamOps.onPickerTipoChange('${prefix}', this.value)" title="Modelo de Expresso">
+              <option value="" ${!ps.tipo ? 'selected' : ''}>Todos Modelos (${allSorted.length})</option>
+              <option value="E" ${ps.tipo === 'E' ? 'selected' : ''}>Encarteirado (E · ${cntE})</option>
+              <option value="T" ${ps.tipo === 'T' ? 'selected' : ''}>Transacional (T · ${cntT})</option>
+            </select>
+          </div>
+
+          <div class="col-6 col-md-4">
             <select id="${prefix}AgFilter" class="form-select form-select-sm" onchange="SamOps.onPickerAgChange('${prefix}', this.value)">
               <option value="">Todas as Agências (${agList.length})</option>
               ${agList.map((ag) => `<option value="${esc(ag)}" ${ps.ag === ag ? 'selected' : ''}>Agência ${esc(ag)}</option>`).join('')}
@@ -14157,13 +15148,19 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   }
 
   function onPickerAgChange(prefix, agVal) {
-    if (!pickerState[prefix]) pickerState[prefix] = { q: '', ag: '', chave: '' };
+    if (!pickerState[prefix]) pickerState[prefix] = { q: '', ag: '', tipo: '', chave: '' };
     pickerState[prefix].ag = agVal || '';
     refreshPickerDom(prefix);
   }
 
+  function onPickerTipoChange(prefix, tipoVal) {
+    if (!pickerState[prefix]) pickerState[prefix] = { q: '', ag: '', tipo: '', chave: '' };
+    pickerState[prefix].tipo = String(tipoVal || '').toUpperCase();
+    refreshPickerDom(prefix);
+  }
+
   function onPickerSelectChange(prefix, chave) {
-    if (!pickerState[prefix]) pickerState[prefix] = { q: '', ag: '', chave: '' };
+    if (!pickerState[prefix]) pickerState[prefix] = { q: '', ag: '', tipo: '', chave: '' };
     pickerState[prefix].chave = String(chave || '');
     document.getElementById(`${prefix}ExpressoDropdown`)?.classList.add('d-none');
     const prev = document.getElementById(`${prefix}SelectedPreview`);
@@ -14171,7 +15168,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   }
 
   function pickExpresso(prefix, chave) {
-    if (!pickerState[prefix]) pickerState[prefix] = { q: '', ag: '', chave: '' };
+    if (!pickerState[prefix]) pickerState[prefix] = { q: '', ag: '', tipo: '', chave: '' };
     pickerState[prefix].chave = String(chave || '');
     const sel = document.getElementById(`${prefix}ExpressoSelect`);
     if (sel) sel.value = String(chave || '');
@@ -14189,7 +15186,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     });
   }
 
-  // ==================== 1. CHECK-IN (OPERAÇÃO & CONTROLE) ====================
+  // ==================== 1. REGISTROS & FOTOS DE EXPRESSOS (OPERAÇÃO & CONTROLE) ====================
   function getFilteredCheckinLogs() {
     const d = getDb();
     const v = getVis();
@@ -14201,6 +15198,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       if (state.ckopFilterMod && item.modalidade !== state.ckopFilterMod) return false;
       if (state.ckopFilterStatus && item.status !== state.ckopFilterStatus) return false;
       if (state.ckopFilterDate && item.data !== state.ckopFilterDate) return false;
+      if (state.ckopFilterOnlyPhotos && !(Array.isArray(item.photos) && item.photos.length > 0)) return false;
       if (qTok) {
         const hay = norm(`${item.chave} ${item.corbanNome} ${item.ag} ${item.cidade} ${item.responsavel} ${item.observacoes}`);
         if (!qTok.split(/\s+/).every((w) => hay.includes(w))) return false;
@@ -14209,10 +15207,34 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     }).sort((a, b) => `${b.data} ${b.horario}`.localeCompare(`${a.data} ${a.horario}`));
   }
 
+  function renderRecordPhotosStrip(it) {
+    const photos = Array.isArray(it.photos) ? it.photos : [];
+    if (!photos.length) {
+      return `
+        <button type="button" class="btn btn-sm btn-outline-secondary py-0 px-2" style="font-size:10.5px;" onclick="SamOps.quickAddPhotoToRecord('${esc(it.id)}')" title="Adicionar foto a este registro">
+          <i class="fa-solid fa-camera me-1"></i>Anexar foto
+        </button>
+      `;
+    }
+    const thumbs = photos.slice(0, 3).map((ph, idx) => `
+      <button type="button" class="ops-photo-thumb-btn" onclick="SamOps.openPhotoLightbox('${esc(it.id)}', ${idx})" title="Visualizar foto ${idx + 1}">
+        <img src="${esc(ph.dataUrl)}" alt="Foto ${idx + 1}" class="ops-photo-thumb" />
+      </button>
+    `).join('');
+    const extra = photos.length > 3 ? `<span class="ops-photo-count-pill">+${photos.length - 3}</span>` : '';
+    return `
+      <div class="ops-photo-strip">
+        ${thumbs}
+        ${extra}
+        <button type="button" class="ops-photo-add-mini" onclick="SamOps.quickAddPhotoToRecord('${esc(it.id)}')" title="Adicionar outra foto"><i class="fa-solid fa-plus"></i></button>
+      </div>
+    `;
+  }
+
   function renderCheckinOpListHtml() {
     const list = getFilteredCheckinLogs();
     if (list.length === 0) {
-      return '<div class="p-4 text-center small text-muted">Nenhum check-in encontrado para os filtros aplicados.</div>';
+      return '<div class="p-4 text-center small text-muted">Nenhum registro encontrado para os filtros aplicados.</div>';
     }
     return `
       <div class="table-responsive d-none d-md-block">
@@ -14222,6 +15244,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
               <th>Data / Hora</th>
               <th>Chave</th>
               <th>Expresso / Corban</th>
+              <th>Fotos</th>
               <th>Modalidade</th>
               <th>Observações</th>
               <th>Responsável</th>
@@ -14238,8 +15261,9 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
                   <a href="#" class="mol-link text-decoration-none fw-semibold" onclick="event.preventDefault();openCorban('${esc(it.chave)}')">${esc(it.corbanNome)}</a>
                   <div class="text-muted" style="font-size:10.5px;">Ag. ${esc(it.ag || '--')} · ${esc(it.cidade || '--')}/${esc(it.uf || '--')}</div>
                 </td>
+                <td>${renderRecordPhotosStrip(it)}</td>
                 <td><span class="badge bg-light text-dark border">${esc(it.modalidade)}</span></td>
-                <td class="small" style="max-width:280px;min-width:190px;white-space:normal;word-break:break-word;">${esc(it.observacoes || '—')}</td>
+                <td class="small" style="max-width:260px;min-width:170px;white-space:normal;word-break:break-word;">${esc(it.observacoes || '—')}</td>
                 <td class="small text-nowrap">${esc(it.responsavel || '—')}</td>
                 <td>
                   <button type="button" class="btn btn-sm py-0 px-2 ${it.status === 'Realizado' ? 'btn-success' : it.status === 'Agendado' ? 'btn-primary' : 'btn-warning text-dark'}" onclick="SamOps.toggleCheckinOpStatus('${esc(it.id)}')">
@@ -14266,7 +15290,8 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
               <button type="button" class="btn btn-sm py-0 px-2 ${it.status === 'Realizado' ? 'btn-success' : it.status === 'Agendado' ? 'btn-primary' : 'btn-warning text-dark'}" onclick="SamOps.toggleCheckinOpStatus('${esc(it.id)}')">${esc(it.status)}</button>
             </div>
             <div class="fw-bold mt-2">${esc(it.chave)} · ${esc(it.corbanNome)}</div>
-            <div class="small text-muted">${esc(it.observacoes || 'Sem observações registradas.')}</div>
+            <div class="small text-muted mb-2">${esc(it.observacoes || 'Sem observações registradas.')}</div>
+            <div class="mb-2">${renderRecordPhotosStrip(it)}</div>
             <div class="d-flex justify-content-between align-items-center mt-2 pt-2 border-top small">
               <span class="text-muted">${esc(it.responsavel || '')}</span>
               <div class="d-flex gap-1">
@@ -14289,18 +15314,20 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     const visKeys = v?.isScoped ? new Set((v.corbans || []).map((c) => String(c.chave))) : null;
     const scopedLogs = allLogs.filter((x) => !visKeys || !x.chave || visKeys.has(String(x.chave)));
     const doneCnt = scopedLogs.filter((x) => x.status === 'Realizado').length;
-    const pendCnt = scopedLogs.filter((x) => x.status !== 'Realizado').length;
     const presCnt = scopedLogs.filter((x) => x.modalidade === 'Presencial').length;
+    const withPhotosCnt = scopedLogs.filter((x) => Array.isArray(x.photos) && x.photos.length > 0).length;
+    const totalPhotosCnt = scopedLogs.reduce((acc, x) => acc + (Array.isArray(x.photos) ? x.photos.length : 0), 0);
     const defDate = editing?.data || todayIso();
     const defTime = editing?.horario || '09:30';
     const selectedChave = editing?.chave || state.ckopSelectedChave || '';
+    const activePhotos = editing ? (Array.isArray(editing.photos) ? editing.photos : []) : state.ckopDraftPhotos;
 
     return `
       <div class="exec-page-head">
         <div>
-          <div class="dash-eyebrow">Operação &amp; Controle · Campo</div>
-          <h2 class="dash-title">Check-in Operacional</h2>
-          <div class="dash-subtitle">Registre visitas presenciais, acompanhamentos remotos, horários e observações em cada Expresso da rede.</div>
+          <div class="dash-eyebrow">Operação &amp; Controle · Campo &amp; Evidências</div>
+          <h2 class="dash-title">Registros</h2>
+          <div class="dash-subtitle">Selecione qualquer Expresso da base (Encarteirado ou Transacional), tire foto na hora e grave automaticamente o histórico em Registros.</div>
         </div>
         <div class="d-flex flex-wrap gap-2 no-print">
           <button type="button" class="btn btn-sm btn-outline-primary" onclick="navigate('checkin')"><i class="fa-solid fa-clipboard-check me-1"></i>Lote de Prioritários</button>
@@ -14311,24 +15338,56 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       </div>
 
       <div class="row g-3 mb-3">
-        <div class="col-6 col-md-3"><div class="mini-stat-card"><div class="mini-stat-val">${scopedLogs.length}</div><div class="mini-stat-lbl">Check-ins Registrados</div></div></div>
+        <div class="col-6 col-md-3"><div class="mini-stat-card"><div class="mini-stat-val">${scopedLogs.length}</div><div class="mini-stat-lbl">Registros Salvos</div></div></div>
+        <div class="col-6 col-md-3"><div class="mini-stat-card"><div class="mini-stat-val" style="color:var(--mol-gold-dark);">${totalPhotosCnt}</div><div class="mini-stat-lbl">Fotos (${withPhotosCnt} reg.)</div></div></div>
         <div class="col-6 col-md-3"><div class="mini-stat-card"><div class="mini-stat-val text-success">${doneCnt}</div><div class="mini-stat-lbl">Realizados</div></div></div>
-        <div class="col-6 col-md-3"><div class="mini-stat-card"><div class="mini-stat-val text-warning">${pendCnt}</div><div class="mini-stat-lbl">Agendados / Pendentes</div></div></div>
         <div class="col-6 col-md-3"><div class="mini-stat-card"><div class="mini-stat-val" style="color:var(--mol-cobalt);">${presCnt}</div><div class="mini-stat-lbl">Visitas Presenciais</div></div></div>
       </div>
 
       <form id="checkinOpForm" class="mol-panel mb-3 no-print" onsubmit="SamOps.saveCheckinOp(event)">
         <div class="mol-panel-head">
-          <span><i class="fa-solid fa-location-crosshairs me-2 text-primary"></i>${editing ? 'Editar Check-in Selecionado' : 'Novo Registro de Check-in'}</span>
+          <span><i class="fa-solid fa-camera-retro me-2 text-primary"></i>${editing ? 'Editar Registro Selecionado' : 'Novo Registro de Visita / Foto do Expresso'}</span>
           ${editing ? `<button type="button" class="btn btn-sm btn-outline-secondary py-0 px-2" onclick="SamOps.cancelCheckinOpEdit()">Cancelar Edição</button>` : ''}
         </div>
         <div class="mol-panel-body small">
           <div class="mb-3">
-            ${renderExpressoPicker('ckop', selectedChave, true, 'Expresso / Corban atendido')}
+            ${renderExpressoPicker('ckop', selectedChave, true, '1. Selecionar Expresso da Base (Todos os Modelos)')}
           </div>
+
+          <div id="ckopPhotoBox" class="ops-photo-box mb-3">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+              <div>
+                <div class="fw-bold"><i class="fa-solid fa-camera me-1" style="color:var(--mol-gold-dark);"></i>2. Foto do Expresso &amp; Salvamento Direto em Registros</div>
+                <div class="text-muted" style="font-size:11px;">Selecione o Expresso acima, capture a foto e o registro vai direto para esta aba com data, hora e responsável.</div>
+              </div>
+              <div class="form-check form-switch mb-0">
+                <input class="form-check-input" type="checkbox" id="ckopAutoSavePhoto" ${state.ckopAutoSavePhoto ? 'checked' : ''} onchange="SamOps.toggleAutoSavePhoto(this.checked)" />
+                <label class="form-check-label fw-semibold" for="ckopAutoSavePhoto" style="font-size:11px;">Salvar automaticamente ao capturar</label>
+              </div>
+            </div>
+            <div class="d-flex flex-wrap gap-2 align-items-center">
+              <button type="button" id="btnCkopCamera" class="btn btn-sm btn-primary fw-bold" onclick="SamOps.openCameraCapture()">
+                <i class="fa-solid fa-camera me-1"></i>Tirar Foto (Câmera)
+              </button>
+              <button type="button" id="btnCkopGallery" class="btn btn-sm btn-outline-primary fw-semibold" onclick="document.getElementById('ckopGalleryInput')?.click()">
+                <i class="fa-solid fa-images me-1"></i>Escolher Foto / Galeria
+              </button>
+              <input id="ckopGalleryInput" type="file" accept="image/*" multiple class="d-none" onchange="SamOps.handlePhotoFiles(this.files, 'galeria'); this.value='';" />
+              <input id="ckopCameraFallbackInput" type="file" accept="image/*" capture="environment" class="d-none" onchange="SamOps.handlePhotoFiles(this.files, 'camera'); this.value='';" />
+            </div>
+            <div id="ckopDraftPhotos" class="ops-photo-strip mt-2">
+              ${activePhotos.length ? activePhotos.map((ph, idx) => `
+                <div class="ops-draft-photo-wrap">
+                  <img src="${esc(ph.dataUrl)}" alt="Prévia ${idx + 1}" class="ops-photo-thumb lg" />
+                  <button type="button" class="ops-draft-remove-btn" onclick="SamOps.removeDraftPhoto('${esc(ph.id)}')" title="Remover foto"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+              `).join('') : '<span class="text-muted" style="font-size:11px;">Nenhuma foto anexada no rascunho atual.</span>'}
+            </div>
+          </div>
+
           <div class="row g-3 mb-3">
             <div class="col-6 col-md-3">
-              <label class="fw-bold mb-1">Data do Check-in *</label>
+              <label class="fw-bold mb-1">Data do Registro *</label>
               <input id="ckopData" type="date" required class="form-control form-control-sm" value="${esc(defDate)}" />
             </div>
             <div class="col-6 col-md-3">
@@ -14356,11 +15415,11 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
           </div>
           <div class="mb-3">
             <label class="fw-bold mb-1">Observações / Resultado da Visita</label>
-            <textarea id="ckopObs" rows="2" class="form-control form-control-sm" placeholder="Descreva os pontos avaliados, pendências resolvidas e próximos passos...">${esc(editing?.observacoes || '')}</textarea>
+            <textarea id="ckopObs" rows="2" class="form-control form-control-sm" placeholder="Descreva os pontos avaliados, fotos tiradas, pendências resolvidas e próximos passos...">${esc(editing?.observacoes || '')}</textarea>
           </div>
           <div class="d-flex justify-content-end gap-2">
             <button type="submit" class="btn btn-sm btn-primary fw-bold px-4" ${isReadOnly() ? 'title="Bloqueado no Modo Convidado"' : ''}>
-              <i class="fa-solid fa-check me-1"></i>${editing ? 'Salvar Alterações' : 'Registrar Check-in'}
+              <i class="fa-solid fa-check me-1"></i>${editing ? 'Salvar Alterações' : 'Salvar em Registros'}
             </button>
           </div>
         </div>
@@ -14368,8 +15427,12 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
 
       <div class="mol-panel mb-0">
         <div class="mol-panel-head flex-wrap gap-2">
-          <span><i class="fa-solid fa-list-check me-2 text-primary"></i>Histórico de Check-ins (<span id="ckopFilteredCount">${getFilteredCheckinLogs().length}</span>)</span>
-          <div class="d-flex flex-wrap gap-2 no-print">
+          <span><i class="fa-solid fa-photo-film me-2 text-primary"></i>Histórico de Registros &amp; Fotos (<span id="ckopFilteredCount">${getFilteredCheckinLogs().length}</span>)</span>
+          <div class="d-flex flex-wrap gap-2 align-items-center no-print">
+            <div class="form-check form-check-inline mb-0 small">
+              <input class="form-check-input" type="checkbox" id="ckopFilterOnlyPhotos" ${state.ckopFilterOnlyPhotos ? 'checked' : ''} onchange="SamOps.updateCheckinOpFilter('ckopFilterOnlyPhotos', this.checked)" />
+              <label class="form-check-label fw-semibold" for="ckopFilterOnlyPhotos">Com fotos</label>
+            </div>
             <input id="ckopFilterQ" type="text" class="form-control form-control-sm w-auto" placeholder="Buscar chave, expresso, obs..." value="${esc(state.ckopFilterQ)}" oninput="SamOps.updateCheckinOpFilter('ckopFilterQ', this.value)" />
             <select id="ckopFilterMod" class="form-select form-select-sm w-auto" onchange="SamOps.updateCheckinOpFilter('ckopFilterMod', this.value)">
               <option value="">Todas modalidades</option>
@@ -14396,8 +15459,357 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   }
 
   function updateCheckinOpFilter(key, val) {
-    state[key] = val || '';
+    state[key] = typeof val === 'boolean' ? val : (val || '');
     refreshCheckinOpListOnly();
+  }
+
+  function toggleAutoSavePhoto(checked) {
+    state.ckopAutoSavePhoto = !!checked;
+  }
+
+  function compressImageFileToDataUrl(fileOrBlob) {
+    return new Promise((resolve, reject) => {
+      try {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('Falha ao ler arquivo de imagem.'));
+        reader.onload = () => {
+          const rawUrl = String(reader.result || '');
+          const img = new Image();
+          img.onload = () => {
+            try {
+              const maxDim = 1280;
+              let w = img.naturalWidth || 960;
+              let h = img.naturalHeight || 720;
+              if (w > maxDim || h > maxDim) {
+                const ratio = Math.min(maxDim / w, maxDim / h);
+                w = Math.max(1, Math.round(w * ratio));
+                h = Math.max(1, Math.round(h * ratio));
+              }
+              const canvas = document.createElement('canvas');
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext('2d');
+              if (!ctx) { resolve(rawUrl); return; }
+              ctx.fillStyle = '#ffffff';
+              ctx.fillRect(0, 0, w, h);
+              ctx.drawImage(img, 0, 0, w, h);
+              const compressed = canvas.toDataURL('image/jpeg', 0.78);
+              resolve(compressed || rawUrl);
+            } catch {
+              resolve(rawUrl);
+            }
+          };
+          img.onerror = () => resolve(rawUrl);
+          img.src = rawUrl;
+        };
+        reader.readAsDataURL(fileOrBlob);
+      } catch (err) {
+        reject(err);
+      }
+    });
+  }
+
+  function commitPhotosToTarget(photoObjects) {
+    if (!photoObjects.length) return;
+    if (guardRo('Registrar foto do Expresso')) return;
+    const d = getDb();
+    ensureOpsCollections(d);
+    const chave = document.getElementById('ckopExpressoSelect')?.value || pickerState.ckop.chave || state.ckopSelectedChave || '';
+    const editing = state.ckopEditingId ? (d.checkinLogs || []).find((x) => x.id === state.ckopEditingId) : null;
+
+    if (state.ckopAutoSavePhoto && chave) {
+      const nowIso = new Date().toISOString();
+      const nowTime = `${String(new Date().getHours()).padStart(2, '0')}:${String(new Date().getMinutes()).padStart(2, '0')}`;
+      if (editing) {
+        if (!Array.isArray(editing.photos)) editing.photos = [];
+        editing.photos.push(...photoObjects);
+        global.saveDB?.();
+        global.showToast?.('Foto salva automaticamente em Registros', `${photoObjects.length} foto(s) anexada(s) ao Expresso ${editing.chave} · ${editing.corbanNome}.`, 'success');
+        global.render?.();
+        return;
+      }
+      const corban = (d.corbans || []).find((c) => String(c.chave) === String(chave));
+      const newEntry = {
+        id: `ckop-${Date.now()}`,
+        chave: String(chave),
+        corbanNome: corban?.nome || `Expresso ${chave}`,
+        ag: String(corban?.ag || ''),
+        cidade: corban?.cidade || '',
+        uf: corban?.uf || '',
+        data: document.getElementById('ckopData')?.value || todayIso(),
+        horario: document.getElementById('ckopHorario')?.value || nowTime,
+        modalidade: document.getElementById('ckopModalidade')?.value || 'Presencial',
+        status: document.getElementById('ckopStatus')?.value || 'Realizado',
+        responsavel: getCurrentUserObj()?.name || 'Alan Santos Borges',
+        observacoes: document.getElementById('ckopObs')?.value.trim() || 'Registro fotográfico em campo do Expresso.',
+        photos: [...photoObjects],
+        createdAt: nowIso
+      };
+      d.checkinLogs.unshift(newEntry);
+      global.saveDB?.();
+      global.showToast?.('Foto salva automaticamente em Registros', `${newEntry.chave} · ${newEntry.corbanNome} registrado com ${photoObjects.length} foto(s).`, 'success');
+      global.render?.();
+      return;
+    }
+
+    if (editing) {
+      if (!Array.isArray(editing.photos)) editing.photos = [];
+      editing.photos.push(...photoObjects);
+    } else {
+      state.ckopDraftPhotos.push(...photoObjects);
+    }
+    if (state.ckopAutoSavePhoto && !chave) {
+      global.showToast?.('Foto adicionada ao rascunho', 'Selecione o Expresso acima e clique em "Salvar em Registros" para concluir.', 'info');
+    } else {
+      global.showToast?.('Foto anexada ao rascunho', 'Clique em "Salvar em Registros" para gravar.', 'info');
+    }
+    global.render?.();
+  }
+
+  async function handlePhotoFiles(fileList, source = 'galeria') {
+    if (guardRo('Registrar foto do Expresso')) return;
+    const files = Array.from(fileList || []).filter((f) => f && (!f.type || f.type.startsWith('image/')));
+    if (!files.length) return;
+    const photos = [];
+    for (const f of files.slice(0, 6)) {
+      try {
+        const dataUrl = await compressImageFileToDataUrl(f);
+        if (dataUrl && dataUrl.startsWith('data:image')) {
+          photos.push({
+            id: `ph-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+            dataUrl,
+            caption: f.name || 'Foto de campo',
+            takenAt: new Date().toISOString(),
+            source
+          });
+        }
+      } catch {}
+    }
+    if (photos.length) commitPhotosToTarget(photos);
+  }
+
+  function removeDraftPhoto(photoId) {
+    if (guardRo('Remover foto')) return;
+    const d = getDb();
+    const editing = state.ckopEditingId ? (d?.checkinLogs || []).find((x) => x.id === state.ckopEditingId) : null;
+    if (editing && Array.isArray(editing.photos)) {
+      editing.photos = editing.photos.filter((p) => p.id !== photoId);
+    } else {
+      state.ckopDraftPhotos = state.ckopDraftPhotos.filter((p) => p.id !== photoId);
+    }
+    global.render?.();
+  }
+
+  function stopCameraStream() {
+    if (state.ckopCameraStream) {
+      try {
+        state.ckopCameraStream.getTracks().forEach((t) => { try { t.stop(); } catch {} });
+      } catch {}
+      state.ckopCameraStream = null;
+    }
+  }
+
+  function closeCameraModal() {
+    stopCameraStream();
+    document.getElementById('samCameraOverlay')?.remove();
+  }
+
+  async function openCameraCapture() {
+    if (guardRo('Tirar foto do Expresso')) return;
+    const chave = document.getElementById('ckopExpressoSelect')?.value || pickerState.ckop.chave || state.ckopSelectedChave || '';
+    if (!chave && state.ckopAutoSavePhoto) {
+      global.showToast?.('Selecione o Expresso primeiro', 'Escolha um Expresso da base (Encarteirado ou Transacional) para que a foto vá direto para ele em Registros.', 'warning');
+      return;
+    }
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      document.getElementById('ckopCameraFallbackInput')?.click();
+      return;
+    }
+    try {
+      stopCameraStream();
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: { ideal: state.ckopCameraFacing || 'environment' }, width: { ideal: 1280 }, height: { ideal: 960 } },
+        audio: false
+      });
+      state.ckopCameraStream = stream;
+      document.getElementById('samCameraOverlay')?.remove();
+      const ov = document.createElement('div');
+      ov.id = 'samCameraOverlay';
+      ov.className = 'ops-camera-overlay';
+      ov.innerHTML = `
+        <div class="ops-camera-card">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <div class="fw-bold small"><i class="fa-solid fa-camera me-2 text-warning"></i>Câmera · Registro de Expresso ${chave ? `(${esc(chave)})` : ''}</div>
+            <button type="button" class="btn btn-sm btn-outline-light py-0 px-2" onclick="SamOps.closeCameraModal()"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+          <div class="ops-camera-viewport">
+            <video id="samCameraVideo" autoplay playsinline muted></video>
+          </div>
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-3">
+            <div class="d-flex gap-2">
+              <button type="button" class="btn btn-sm btn-outline-light" onclick="SamOps.toggleCameraFacing()"><i class="fa-solid fa-camera-rotate me-1"></i>Alternar Câmera</button>
+              <button type="button" class="btn btn-sm btn-outline-secondary" onclick="SamOps.closeCameraModal();document.getElementById('ckopCameraFallbackInput')?.click();"><i class="fa-solid fa-folder-open me-1"></i>Arquivo/Câmera</button>
+            </div>
+            <button type="button" id="btnCaptureCameraFrame" class="btn btn-sm btn-warning text-dark fw-bold px-4" onclick="SamOps.captureCameraFrame()">
+              <i class="fa-solid fa-circle-dot me-1"></i>Capturar Foto
+            </button>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(ov);
+      const video = document.getElementById('samCameraVideo');
+      if (video) {
+        video.srcObject = stream;
+        await video.play().catch(() => {});
+      }
+    } catch {
+      closeCameraModal();
+      global.showToast?.('Abrindo seleção de imagem', 'Câmera ao vivo indisponível neste dispositivo — escolha ou capture pela câmera nativa.', 'info');
+      document.getElementById('ckopCameraFallbackInput')?.click();
+    }
+  }
+
+  function toggleCameraFacing() {
+    state.ckopCameraFacing = state.ckopCameraFacing === 'environment' ? 'user' : 'environment';
+    openCameraCapture();
+  }
+
+  function captureCameraFrame() {
+    const video = document.getElementById('samCameraVideo');
+    if (!video || !video.videoWidth || !video.videoHeight) {
+      global.showToast?.('Aguarde a câmera', 'Imagem da câmera ainda está carregando.', 'warning');
+      return;
+    }
+    const maxDim = 1280;
+    let w = video.videoWidth;
+    let h = video.videoHeight;
+    if (w > maxDim || h > maxDim) {
+      const r = Math.min(maxDim / w, maxDim / h);
+      w = Math.round(w * r);
+      h = Math.round(h * r);
+    }
+    const canvas = document.createElement('canvas');
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(video, 0, 0, w, h);
+    const dataUrl = canvas.toDataURL('image/jpeg', 0.8);
+    closeCameraModal();
+    commitPhotosToTarget([{
+      id: `ph-${Date.now()}`,
+      dataUrl,
+      caption: 'Captura direta pela câmera',
+      takenAt: new Date().toISOString(),
+      source: 'camera'
+    }]);
+  }
+
+  function quickAddPhotoToRecord(logId) {
+    if (guardRo('Adicionar foto ao registro')) return;
+    const d = getDb();
+    const item = (d?.checkinLogs || []).find((x) => x.id === logId);
+    if (!item) return;
+    state.ckopEditingId = item.id;
+    state.ckopSelectedChave = String(item.chave || '');
+    pickerState.ckop.chave = String(item.chave || '');
+    global.render?.();
+    global.scrollTo?.(0, 0);
+    setTimeout(() => { openCameraCapture(); }, 80);
+  }
+
+  function renderLightboxDom() {
+    document.getElementById('samLightboxOverlay')?.remove();
+    const lb = state.ckopLightbox;
+    if (!lb) return;
+    const d = getDb();
+    const item = (d?.checkinLogs || []).find((x) => x.id === lb.logId);
+    const photos = Array.isArray(item?.photos) ? item.photos : [];
+    const ph = photos[lb.idx];
+    if (!item || !ph) { state.ckopLightbox = null; return; }
+    const ov = document.createElement('div');
+    ov.id = 'samLightboxOverlay';
+    ov.className = 'ops-lightbox-overlay';
+    ov.innerHTML = `
+      <div class="ops-lightbox-card">
+        <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+          <div>
+            <div class="fw-bold small">${esc(item.chave)} · ${esc(item.corbanNome)}</div>
+            <div class="text-white-50" style="font-size:11px;">Ag. ${esc(item.ag || '--')} · ${fmtDateBr(item.data)} ${esc(item.horario || '')} · Foto ${lb.idx + 1} de ${photos.length}</div>
+          </div>
+          <button type="button" class="btn btn-sm btn-outline-light py-0 px-2" onclick="SamOps.closePhotoLightbox()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="ops-lightbox-img-wrap">
+          <img src="${esc(ph.dataUrl)}" alt="Registro fotográfico" />
+        </div>
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-3">
+          <div class="d-flex gap-1">
+            <button type="button" class="btn btn-sm btn-outline-light" ${lb.idx <= 0 ? 'disabled' : ''} onclick="SamOps.stepLightbox(-1)"><i class="fa-solid fa-chevron-left me-1"></i>Anterior</button>
+            <button type="button" class="btn btn-sm btn-outline-light" ${lb.idx >= photos.length - 1 ? 'disabled' : ''} onclick="SamOps.stepLightbox(1)">Próxima<i class="fa-solid fa-chevron-right ms-1"></i></button>
+          </div>
+          <div class="d-flex gap-2">
+            <button type="button" class="btn btn-sm btn-warning text-dark fw-bold" onclick="SamOps.downloadLightboxPhoto()"><i class="fa-solid fa-download me-1"></i>Baixar Foto</button>
+            <button type="button" class="btn btn-sm btn-outline-danger" onclick="SamOps.deleteLightboxPhoto()"><i class="fa-solid fa-trash me-1"></i>Excluir</button>
+          </div>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(ov);
+  }
+
+  function openPhotoLightbox(logId, idx = 0) {
+    state.ckopLightbox = { logId, idx: Number(idx) || 0 };
+    renderLightboxDom();
+  }
+
+  function stepLightbox(delta) {
+    if (!state.ckopLightbox) return;
+    const d = getDb();
+    const item = (d?.checkinLogs || []).find((x) => x.id === state.ckopLightbox.logId);
+    const len = Array.isArray(item?.photos) ? item.photos.length : 0;
+    const next = state.ckopLightbox.idx + (Number(delta) || 0);
+    if (next >= 0 && next < len) {
+      state.ckopLightbox.idx = next;
+      renderLightboxDom();
+    }
+  }
+
+  function downloadLightboxPhoto() {
+    const lb = state.ckopLightbox;
+    if (!lb) return;
+    const d = getDb();
+    const item = (d?.checkinLogs || []).find((x) => x.id === lb.logId);
+    const ph = item?.photos?.[lb.idx];
+    if (!ph?.dataUrl) return;
+    const a = document.createElement('a');
+    a.href = ph.dataUrl;
+    a.download = `Registro_${item.chave}_${item.data}_foto${lb.idx + 1}.jpg`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  }
+
+  function deleteLightboxPhoto() {
+    if (guardRo('Excluir foto do registro')) return;
+    const lb = state.ckopLightbox;
+    if (!lb) return;
+    const d = getDb();
+    const item = (d?.checkinLogs || []).find((x) => x.id === lb.logId);
+    if (!item || !Array.isArray(item.photos)) return;
+    item.photos.splice(lb.idx, 1);
+    global.saveDB?.();
+    if (!item.photos.length) {
+      closePhotoLightbox();
+    } else {
+      lb.idx = Math.min(lb.idx, item.photos.length - 1);
+      renderLightboxDom();
+    }
+    global.showToast?.('Foto removida', 'Imagem excluída deste registro.', 'info');
+    global.render?.();
+  }
+
+  function closePhotoLightbox() {
+    state.ckopLightbox = null;
+    document.getElementById('samLightboxOverlay')?.remove();
   }
 
   function pickTimeInput(inputId, timeStr, btnEl) {
@@ -14412,7 +15824,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
 
   function saveCheckinOp(e) {
     e.preventDefault();
-    if (guardRo('Registrar ou editar Check-in')) return;
+    if (guardRo('Salvar Registro')) return;
     const d = getDb();
     ensureOpsCollections(d);
     const chave = document.getElementById('ckopExpressoSelect')?.value || pickerState.ckop.chave || '';
@@ -14421,6 +15833,8 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       return;
     }
     const corban = (d.corbans || []).find((c) => String(c.chave) === String(chave));
+    const existing = state.ckopEditingId ? d.checkinLogs.find((x) => x.id === state.ckopEditingId) : null;
+    const existingPhotos = Array.isArray(existing?.photos) ? existing.photos : [];
     const entry = {
       id: state.ckopEditingId || `ckop-${Date.now()}`,
       chave: String(chave),
@@ -14432,9 +15846,10 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       horario: document.getElementById('ckopHorario')?.value || '09:30',
       modalidade: document.getElementById('ckopModalidade')?.value || 'Presencial',
       status: document.getElementById('ckopStatus')?.value || 'Realizado',
-      responsavel: getCurrentUserObj()?.name || 'Alan Santos Borges',
+      responsavel: existing?.responsavel || getCurrentUserObj()?.name || 'Alan Santos Borges',
       observacoes: document.getElementById('ckopObs')?.value.trim() || '',
-      createdAt: new Date().toISOString()
+      photos: existing ? existingPhotos : [...state.ckopDraftPhotos],
+      createdAt: existing?.createdAt || new Date().toISOString()
     };
     if (state.ckopEditingId) {
       const idx = d.checkinLogs.findIndex((x) => x.id === state.ckopEditingId);
@@ -14444,14 +15859,15 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       d.checkinLogs.unshift(entry);
     }
     state.ckopSelectedChave = '';
+    state.ckopDraftPhotos = [];
     pickerState.ckop.chave = '';
     global.saveDB?.();
-    global.showToast?.('Check-in salvo', `${entry.chave} · ${entry.corbanNome} (${fmtDateBr(entry.data)}) registrado.`, 'success');
+    global.showToast?.('Registro salvo', `${entry.chave} · ${entry.corbanNome} (${fmtDateBr(entry.data)}) gravado em Registros.`, 'success');
     global.render?.();
   }
 
   function editCheckinOp(id) {
-    if (guardRo('Editar Check-in')) return;
+    if (guardRo('Editar Registro')) return;
     state.ckopEditingId = id;
     global.render?.();
     global.scrollTo?.(0, 0);
@@ -14459,12 +15875,13 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
 
   function cancelCheckinOpEdit() {
     state.ckopEditingId = null;
+    state.ckopDraftPhotos = [];
     pickerState.ckop.chave = '';
     global.render?.();
   }
 
   function toggleCheckinOpStatus(id) {
-    if (guardRo('Alterar status do Check-in')) return;
+    if (guardRo('Alterar status do Registro')) return;
     const d = getDb();
     const item = (d?.checkinLogs || []).find((x) => x.id === id);
     if (!item) return;
@@ -14474,24 +15891,24 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   }
 
   function deleteCheckinOp(id) {
-    if (guardRo('Excluir Check-in')) return;
+    if (guardRo('Excluir Registro')) return;
     const d = getDb();
     d.checkinLogs = (d?.checkinLogs || []).filter((x) => x.id !== id);
     if (state.ckopEditingId === id) state.ckopEditingId = null;
     global.saveDB?.();
-    global.showToast?.('Check-in removido', 'Registro removido do histórico operacional.', 'info');
+    global.showToast?.('Registro removido', 'Item excluído do histórico de Registros.', 'info');
     global.render?.();
   }
 
   function exportCheckinOpCsv() {
     const list = getFilteredCheckinLogs();
-    const header = ['Data', 'Horario', 'Chave', 'Corban', 'Agencia', 'Cidade', 'UF', 'Modalidade', 'Status', 'Responsavel', 'Observacoes'];
+    const header = ['Data', 'Horario', 'Chave', 'Corban', 'Agencia', 'Cidade', 'UF', 'QtdFotos', 'Modalidade', 'Status', 'Responsavel', 'Observacoes'];
     const rows = list.map((x) => [
       fmtDateBr(x.data), x.horario, x.chave, `"${String(x.corbanNome || '').replace(/"/g, '""')}"`,
-      x.ag, `"${x.cidade || ''}"`, x.uf, x.modalidade, x.status, `"${x.responsavel || ''}"`,
+      x.ag, `"${x.cidade || ''}"`, x.uf, Array.isArray(x.photos) ? x.photos.length : 0, x.modalidade, x.status, `"${x.responsavel || ''}"`,
       `"${String(x.observacoes || '').replace(/"/g, '""')}"`
     ].join(';'));
-    global.downloadBlob?.([header.join(';'), ...rows].join('\n'), 'checkin-operacional-sam.csv', 'text/csv;charset=utf-8;');
+    global.downloadBlob?.([header.join(';'), ...rows].join('\n'), 'registros-expressos-sam.csv', 'text/csv;charset=utf-8;');
   }
 
   // ==================== 2. SUGESTÕES ====================
@@ -15282,6 +16699,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     clearPickerSearch,
     openPickerDropdown,
     onPickerAgChange,
+    onPickerTipoChange,
     onPickerSelectChange,
     pickExpresso,
     pickTimeInput,
@@ -15292,6 +16710,19 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     deleteCheckinOp,
     updateCheckinOpFilter,
     exportCheckinOpCsv,
+    toggleAutoSavePhoto,
+    handlePhotoFiles,
+    removeDraftPhoto,
+    openCameraCapture,
+    toggleCameraFacing,
+    captureCameraFrame,
+    closeCameraModal,
+    quickAddPhotoToRecord,
+    openPhotoLightbox,
+    stepLightbox,
+    downloadLightboxPhoto,
+    deleteLightboxPhoto,
+    closePhotoLightbox,
     saveSugestao,
     editSugestao,
     cancelSugestaoEdit,
@@ -16442,7 +17873,7 @@ function renderCommandResults(rawQ) {
     { label: 'Relatórios & Análises', hint: 'Alt+4', icon: 'fa-solid fa-file-lines', act: () => { closeCommandPalette(); navigate('relatorios'); } },
     { label: 'Upload de Planilhas & Backups', hint: 'Alt+5', icon: 'fa-solid fa-cloud-arrow-up', act: () => { closeCommandPalette(); navigate('upload'); } },
     { label: 'Check-in Prioritários', hint: 'Alt+7', icon: 'fa-solid fa-clipboard-check', act: () => { closeCommandPalette(); navigate('checkin'); } },
-    { label: 'Check-in (Operação & Controle)', hint: 'Alt+8', icon: 'fa-solid fa-location-crosshairs', act: () => { closeCommandPalette(); navigate('checkin_op'); } },
+    { label: 'Registros · Fotos & Campo (Operação & Controle)', hint: 'Alt+8', icon: 'fa-solid fa-camera-retro', act: () => { closeCommandPalette(); navigate('checkin_op'); } },
     { label: 'Sugestões', hint: 'Alt+9', icon: 'fa-solid fa-lightbulb', act: () => { closeCommandPalette(); navigate('sugestoes'); } },
     { label: 'Tratamento com Expressos (Agenda)', hint: 'Alt+0', icon: 'fa-solid fa-calendar-check', act: () => { closeCommandPalette(); navigate('tratamento'); } },
     { label: 'Material de Apoio (Treinamentos)', hint: 'Aulas', icon: 'fa-solid fa-graduation-cap', act: () => { closeCommandPalette(); navigate('apoio'); } },
@@ -16599,7 +18030,7 @@ function getPageDisplayTitle() {
     user: 'Usuários e Acessos',
     user_edit: 'Editar Usuário',
     checkin: 'Check-in Prioritários',
-    checkin_op: 'Check-in Operacional',
+    checkin_op: 'Registros',
     sugestoes: 'Sugestões',
     tratamento: 'Tratamento com Expressos',
     apoio: 'Material de Apoio',
@@ -16898,7 +18329,7 @@ function renderDashnova() {
   const greeting = hour < 12 ? 'Bom dia' : hour < 18 ? 'Boa tarde' : 'Boa noite';
   const firstName = String(currentUser?.name || '').split(' ')[0];
   const isGuest = isGuestUser(currentUser);
-  const opsCnt = window.SamOps?.getCounts?.(vis) || { checkinsOp: 0, checkinsPend: 0, sugestoes: 0, sugestoesAbertas: 0, tratamentos: 0, feedbacksPendentes: 0 };
+  const opsCnt = window.SamOps?.getCounts?.(vis) || { checkinsOp: 0, checkinsPend: 0, registrosFotos: 0, sugestoes: 0, sugestoesAbertas: 0, tratamentos: 0, feedbacksPendentes: 0 };
   const becPend = vis.bec.filter((b) => !b.treinado && !b.baixaDef).length;
   const certPend = vis.cert.filter((c) => !c.renovado).length;
   const topAgencias = [...(vis.agencias || [])]
@@ -16921,7 +18352,7 @@ function renderDashnova() {
     <div class="dash-sovereign-hero ceo-masthead">
       <div class="hero-top-row">
         <div>
-          <div class="ceo-suite-pill"><i class="fa-solid fa-crown"></i>${isGuest ? 'APRESENTAÇÃO EXECUTIVA · SOMENTE LEITURA' : 'COMANDO EXECUTIVO C-SUITE · SAM 6.0'}</div>
+          <div class="ceo-suite-pill"><i class="fa-solid fa-crown"></i>${isGuest ? 'APRESENTAÇÃO EXECUTIVA · SOMENTE LEITURA' : 'COMANDO EXECUTIVO C-SUITE · SAM 6.1'}</div>
           <div class="hero-eyebrow">${greeting}, ${esc(firstName)} · ${esc(currentUser?.role || '')}</div>
           <h2 class="hero-title">Cockpit Executivo <em>SAM Assessoria</em></h2>
           <div class="hero-sub">Governança consolidada de referência <strong>${s.referenceDate}</strong> · ${vis.agencias.length} agências · ${s.totalBase} correspondentes</div>
@@ -16935,7 +18366,7 @@ function renderDashnova() {
 
       <div class="ceo-jump-row no-print">
         <button type="button" class="ceo-jump-btn" onclick="navigate('tratamento')"><i class="fa-solid fa-calendar-check"></i>Tratamento com Expressos</button>
-        <button type="button" class="ceo-jump-btn" onclick="navigate('checkin_op')"><i class="fa-solid fa-location-crosshairs"></i>Check-in</button>
+        <button type="button" class="ceo-jump-btn" onclick="navigate('checkin_op')"><i class="fa-solid fa-camera-retro"></i>Registros</button>
         <button type="button" class="ceo-jump-btn" onclick="navigate('sugestoes')"><i class="fa-solid fa-lightbulb"></i>Sugestões</button>
         <button type="button" class="ceo-jump-btn" onclick="navigate('apoio')"><i class="fa-solid fa-graduation-cap"></i>Material de Apoio (13)</button>
         <button type="button" class="ceo-jump-btn" onclick="navigate('cards')"><i class="fa-brands fa-whatsapp"></i>Central de Cards</button>
@@ -17040,8 +18471,8 @@ function renderDashnova() {
             </button>
             <button type="button" class="ceo-pulse-tile" onclick="navigate('checkin_op')">
               <div class="ceo-pulse-val text-primary">${opsCnt.checkinsOp}</div>
-              <div class="ceo-pulse-lbl">Check-in Operacional</div>
-              <div class="ceo-pulse-sub">${opsCnt.checkinsPend} agendado(s)/pendente(s)</div>
+              <div class="ceo-pulse-lbl">Registros &amp; Fotos</div>
+              <div class="ceo-pulse-sub">${opsCnt.registrosFotos || 0} foto(s) · ${opsCnt.checkinsPend} pendente(s)</div>
             </button>
             <button type="button" class="ceo-pulse-tile" onclick="navigate('sugestoes')">
               <div class="ceo-pulse-val text-success">${opsCnt.sugestoes}</div>
@@ -18770,7 +20201,7 @@ function renderCardsHub() {
       <div>
         <div class="dash-eyebrow">Comunicação Direta &amp; Estratégica · WhatsApp</div>
         <h2 class="dash-title">Central de Cards &amp; Consórcio (${filtered.length} de ${cntAll} correspondentes)</h2>
-        <div class="dash-subtitle">Acesse qualquer correspondente da sua base, escolha a faixa de pontuação ou guia de Consórcio/Consignado e dispare o card via WhatsApp.</div>
+        <div class="dash-subtitle">Acesse qualquer correspondente da base, escolha entre 26 cards empresariais (Contas, LIME, Consignados, Cartões, Sorte Expressa, Microsseguros, Consórcio, Serena) e dispare diariamente via WhatsApp.</div>
       </div>
       <div class="d-flex flex-wrap gap-2 no-print">
         ${filtered.length > 0 ? `<button type="button" class="btn btn-sm btn-primary fw-bold" onclick="downloadSessionCardsBatch('hub')"><i class="fa-solid fa-images me-1"></i>Baixar Sessão (${filtered.length} PNGs)</button>` : ''}
@@ -18911,6 +20342,12 @@ function selectCardTpl(mode, tplId) {
   const st = getStudioRawState(mode);
   st.templateId = tplId;
   st.msg = null;
+  if (mode === 'modal') renderModalCardStudio();
+  else render();
+}
+
+function selectCardCategory(mode, catId) {
+  window.SamCards?.setCategoryFilter?.(mode, catId);
   if (mode === 'modal') renderModalCardStudio();
   else render();
 }
@@ -21157,7 +22594,7 @@ async function bootstrapApp() {
     await refreshDiskBackupsList();
     window.molDesktop.onMenuCommand(({ cmd, payload }) => {
       if (cmd === 'showAbout') {
-        alert(`SAM Assessoria e Treinamentos App v6.0.0\nSite: https://www.samassessoria.com.br\nBase atual: ${db?.summary?.referenceDate || '-'}\nPasta de dados: ${appInfo?.userDataPath || '-'}`);
+        alert(`SAM Assessoria e Treinamentos App v6.1.0\nSite: https://www.samassessoria.com.br\nBase atual: ${db?.summary?.referenceDate || '-'}\nPasta de dados: ${appInfo?.userDataPath || '-'}`);
         return;
       }
       if (cmd === 'toggleTheme') { toggleTheme(); return; }
