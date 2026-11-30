@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>SAM Assessoria e Treinamentos · Executive Suite 6.1</title>
+  <title>SAM Assessoria e Treinamentos · Executive Suite 6.2</title>
   <meta name="description" content="SAM Assessoria e Treinamentos — Plataforma executiva de gestão de rede, agências, corbans, indicadores e relatórios." />
   <meta name="theme-color" content="#090c13" />
   <link rel="canonical" href="https://www.samassessoria.com.br/" />
@@ -1392,7 +1392,21 @@ html[data-theme="dark"] .auth-form-pane {
   position: sticky;
   top: 0;
   height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+.mol-sidebar > div:first-child {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+.mol-sidebar nav {
+  flex: 1;
+  min-height: 0;
   overflow-y: auto;
+  padding-bottom: 12px;
 }
 .mol-sidebar.collapsed { margin-left: -256px; }
 
@@ -4548,6 +4562,96 @@ tr.corban-row-tier-10p > td:first-child {
   padding-right: 4px;
 }
 
+/* ==================== SAM v6.2 · MOBILE AUTH, TAB DISCOVERABILITY & OVERFLOW HARDENING ==================== */
+html, body {
+  overflow-x: clip;
+}
+.mol-right, .mol-main {
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media (max-width: 900px) {
+  .auth-overlay {
+    align-items: flex-start;
+    padding: max(16px, env(safe-area-inset-top, 0px)) 12px max(24px, env(safe-area-inset-bottom, 0px));
+    min-height: 100dvh;
+  }
+  .auth-stage,
+  .auth-stage.ceo-stage {
+    grid-template-columns: 1fr !important;
+    max-width: 460px !important;
+    width: 100% !important;
+    min-height: auto !important;
+    margin: auto 0;
+    border-radius: 18px;
+  }
+  .auth-hero-pane {
+    display: none !important;
+  }
+  .auth-form-pane,
+  .auth-form-pane.ceo-vault {
+    padding: 24px 18px !important;
+    width: 100%;
+  }
+  .sam-logo-pill-form {
+    display: block !important;
+    max-height: 48px;
+    width: auto;
+    margin: 0 auto 14px;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .cards-hub-layout,
+  .card-studio-grid,
+  .card-group-dl-grid,
+  .ceo-command-grid,
+  .ceo-split-grid,
+  .exec-2col {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .exec-page-head {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .mol-panel-head {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px 13px;
+  }
+  .mol-panel-body {
+    padding: 12px 13px;
+  }
+  .mol-panel-head input.w-auto,
+  .mol-panel-body input.w-auto {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: 1 1 100%;
+  }
+  .mol-panel-body .input-group {
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+  .nav-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .nav-tabs .nav-link { white-space: nowrap; flex-shrink: 0; }
+  .segmented-control { max-width: 100%; overflow-x: auto; }
+  .ops-picker-box, .ops-item-card, .mini-stat-card, .mobile-entity-card, .mol-panel {
+    min-width: 0;
+    max-width: 100%;
+  }
+}
+
 </style>
 <style data-inline="mobile">
 /* ==========================================================================
@@ -4557,7 +4661,7 @@ tr.corban-row-tier-10p > td:first-child {
 
 html, body {
   max-width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-tap-highlight-color: transparent;
   overscroll-behavior-y: contain;
 }
@@ -4596,10 +4700,18 @@ html, body {
   gap: 8px;
   min-width: 0;
   flex: 1;
+  overflow: hidden;
+}
+
+.mobile-menu-trigger {
+  border-color: var(--mol-gold-border) !important;
+  background: linear-gradient(135deg, rgba(226, 192, 110, 0.14), rgba(16, 22, 36, 0.06)) !important;
+  color: var(--mol-gold-dark) !important;
+  flex-shrink: 0;
 }
 
 .mobile-bar-title {
-  font-size: 14.5px;
+  font-size: 14px;
   font-weight: 800;
   color: var(--mol-ink);
   letter-spacing: -0.015em;
@@ -4614,6 +4726,26 @@ html, body {
   display: flex;
   align-items: center;
   gap: 5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 460px) {
+  #mobileGuestBadge {
+    display: none !important;
+  }
+  .mol-mobile-topbar {
+    padding: 0 8px;
+    gap: 6px;
+  }
+  .mobile-bar-left { gap: 6px; }
+  .mobile-bar-actions { gap: 4px; }
+  .mobile-icon-btn { width: 33px; height: 33px; border-radius: 9px; font-size: 13px; }
+  .mobile-avatar-btn { width: 32px; height: 32px; border-radius: 9px; font-size: 10.5px; }
+  .mobile-bar-title { font-size: 13.5px; }
+  .mobile-bar-ref { font-size: 10px; gap: 4px; }
+  .sam-logo-mark-mobile { width: 26px !important; height: 26px !important; }
 }
 
 .mobile-bar-actions {
@@ -4754,10 +4886,58 @@ html, body {
   border-top-right-radius: 22px;
   border-top: 1px solid var(--mol-border-strong);
   box-shadow: 0 -14px 44px rgba(5, 9, 20, 0.35);
-  padding: 10px 16px calc(18px + env(safe-area-inset-bottom, 0px));
-  max-height: 82vh;
+  padding: 10px 16px calc(22px + env(safe-area-inset-bottom, 0px));
+  max-height: 86dvh;
   overflow-y: auto;
   animation: molSheetUp 0.22s var(--mol-ease);
+}
+
+.sheet-section-label {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mol-gold-dark);
+  margin: 14px 0 8px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--mol-border);
+}
+
+.sheet-action-tile.is-active-tab {
+  border-color: var(--mol-gold);
+  background: var(--mol-gold-soft);
+  box-shadow: 0 0 0 1px var(--mol-gold-border);
+}
+
+/* Mobile Quick Tabs Ribbon on Dashboard */
+.mobile-quick-tabs {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 7px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 2px 1px 12px;
+  margin-bottom: 4px;
+  scrollbar-width: none;
+}
+.mobile-quick-tabs::-webkit-scrollbar { display: none; }
+.mqt-pill {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--mol-border-strong);
+  background: var(--mol-surface);
+  color: var(--mol-ink);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--mol-shadow-xs);
+}
+.mqt-pill.is-menu {
+  background: linear-gradient(135deg, #0b101b, #1a243b);
+  color: #f3d689;
+  border-color: var(--mol-gold);
 }
 
 .mol-sheet-handle {
@@ -4770,22 +4950,26 @@ html, body {
 
 .sheet-action-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
 }
 
 .sheet-action-tile {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 12px;
+  gap: 9px;
+  padding: 10px 10px;
   border-radius: 13px;
   border: 1px solid var(--mol-border);
   background: var(--mol-surface-2);
   color: var(--mol-ink);
   text-align: left;
   cursor: pointer;
+  min-width: 0;
   min-height: 54px;
+}
+.sheet-action-tile > div {
+  min-width: 0;
 }
 .sheet-action-tile:active { transform: scale(0.98); }
 .sheet-tile-icon {
@@ -4873,33 +5057,35 @@ html, body {
 
 @media (max-width: 767.98px) {
   .auth-overlay {
-    padding: 14px;
+    padding: max(14px, env(safe-area-inset-top, 0px)) 12px max(20px, env(safe-area-inset-bottom, 0px));
     align-items: flex-start;
   }
-  .auth-stage {
+  .auth-stage,
+  .auth-stage.ceo-stage {
+    grid-template-columns: 1fr !important;
+    max-width: 100% !important;
+    min-height: auto !important;
     border-radius: 18px;
     margin-top: 8px;
     margin-bottom: 16px;
   }
   .auth-hero-pane {
+    display: none !important;
+  }
+  .auth-form-pane,
+  .auth-form-pane.ceo-vault {
+    padding: 24px 18px !important;
+  }
+  .sam-logo-pill-form {
     display: block !important;
-    padding: 20px 20px 18px;
+    max-height: 48px;
+    margin: 0 auto 14px;
   }
-  .auth-hero-desc, .auth-feature-list, .auth-hero-foot, .auth-constellation-svg {
-    display: none;
-  }
-  .auth-hero-headline {
-    font-size: 19px;
-    margin-bottom: 0;
-  }
-  .auth-brand-row {
-    margin-bottom: 12px;
-  }
-  .auth-form-pane {
-    padding: 22px 20px 24px;
-  }
-  .form-control, .form-select {
-    font-size: 15px;
+  .form-control, .form-select,
+  .input-group-sm > .form-control, .input-group-sm > .form-select,
+  .form-control-sm, .form-select-sm,
+  input[type="text"], input[type="search"], input[type="password"], input[type="email"], input[type="tel"], input[type="date"], input[type="time"], textarea {
+    font-size: 16px !important;
     min-height: 40px;
   }
   .dash-sovereign-hero {
@@ -5029,13 +5215,13 @@ html, body {
         </svg>
 
         <div class="auth-hero-content">
-          <div class="auth-ceo-kicker"><i class="fa-solid fa-crown"></i>COMANDO EXECUTIVO C-SUITE · SAM 6.1</div>
+          <div class="auth-ceo-kicker"><i class="fa-solid fa-crown"></i>COMANDO EXECUTIVO C-SUITE · SAM 6.2</div>
           <div class="auth-brand-row">
             <div class="sam-logo-pill-hero">
               <img data-sam-logo="full" alt="SAM Assessoria e Treinamento" />
             </div>
             <div>
-              <div class="auth-brand-title">EXECUTIVE SUITE <span class="brand-exec-pill ms-1">Web 6.1</span></div>
+              <div class="auth-brand-title">EXECUTIVE SUITE <span class="brand-exec-pill ms-1">Web 6.2</span></div>
               <div class="auth-brand-sub">Presidência &amp; Gestão de Rede Expresso · www.samassessoria.com.br</div>
             </div>
           </div>
@@ -5088,7 +5274,7 @@ html, body {
         <div class="mb-3">
           <img data-sam-logo="full" class="sam-logo-pill-form" alt="SAM Assessoria e Treinamento" />
           <div class="auth-vault-badge"><i class="fa-solid fa-shield-halved"></i>ACESSO EXECUTIVO PROTEGIDO</div>
-          <h4 class="fw-bold mb-1" style="color:var(--mol-ink);letter-spacing:-.025em;">Portal Executivo SAM 6.1</h4>
+          <h4 class="fw-bold mb-1" style="color:var(--mol-ink);letter-spacing:-.025em;">Portal Executivo SAM 6.2</h4>
           <p class="small mb-0" style="color:var(--mol-ink-muted);">Informe seu e-mail, login ou credencial de convidado para entrar.</p>
         </div>
 
@@ -5212,7 +5398,7 @@ html, body {
             <div class="sam-logo-pill-hero sm"><img data-sam-logo="full" alt="SAM Assessoria e Treinamento" /></div>
             <div>
               <div class="auth-brand-title">RECUPERAÇÃO SEGURA</div>
-              <div class="auth-brand-sub">Validação Cadastral Obrigatória · SAM 6.1</div>
+              <div class="auth-brand-sub">Validação Cadastral Obrigatória · SAM 6.2</div>
             </div>
           </div>
           <h2 class="auth-hero-headline" style="font-size:21px;">Valide sua <em>identidade</em> para redefinir.</h2>
@@ -5289,7 +5475,7 @@ html, body {
         <div class="mol-sidebar-top">
           <div class="mol-brand-inline">
             <div class="sam-logo-pill-sidebar"><img data-sam-logo="full" alt="SAM Assessoria e Treinamento" /></div>
-            <span class="brand-exec-pill">6.1</span>
+            <span class="brand-exec-pill">6.2</span>
           </div>
           <button class="btn btn-sm text-white-50 border-0 p-1" onclick="toggleSidebar()" title="Recolher menu"><i class="fa-solid fa-angles-left"></i></button>
         </div>
@@ -5372,7 +5558,7 @@ html, body {
         </button>
         <div class="sidebar-status-line">
           <span><span class="status-live-dot me-1"></span>Base Local Ativa</span>
-          <span style="font-family:var(--mol-font-mono);font-size:10px;">SAM v6.1</span>
+          <span style="font-family:var(--mol-font-mono);font-size:10px;">SAM v6.2</span>
         </div>
       </div>
     </aside>
@@ -5382,6 +5568,7 @@ html, body {
       <!-- MOBILE APP TOP BAR (< 992px) -->
       <header class="mol-mobile-topbar no-print">
         <div class="mobile-bar-left">
+          <button id="mobileMenuBtn" class="mobile-icon-btn mobile-menu-trigger" onclick="openMobileMoreSheet()" title="Abrir todas as abas" aria-label="Todas as abas"><i class="fa-solid fa-bars"></i></button>
           <button id="mobileBackBtn" class="mobile-icon-btn d-none" onclick="handleMobileTopBack()" title="Voltar"><i class="fa-solid fa-arrow-left"></i></button>
           <span class="sam-logo-mark-mobile"><img data-sam-logo="mark" alt="SAM" /></span>
           <div style="min-width:0;">
@@ -5491,8 +5678,8 @@ html, body {
           <span class="mol-bnav-lbl">Relatórios</span>
         </button>
         <button type="button" class="mol-bnav-btn" data-bnav="more" onclick="openMobileMoreSheet()">
-          <span class="mol-bnav-icon"><i class="fa-solid fa-grip"></i></span>
-          <span class="mol-bnav-lbl">Mais</span>
+          <span class="mol-bnav-icon"><i class="fa-solid fa-bars"></i></span>
+          <span class="mol-bnav-lbl">Menu</span>
         </button>
       </nav>
     </div>
@@ -5503,50 +5690,80 @@ html, body {
 
   <div id="mobileMoreSheet" class="mol-bottom-sheet d-none no-print">
     <div class="mol-sheet-handle"></div>
-    <div class="d-flex justify-content-between align-items-center mb-3">
+    <div class="d-flex justify-content-between align-items-center mb-2">
       <div>
-        <div class="dash-eyebrow mb-0">Menu Completo · SAM 6.1</div>
-        <h6 class="fw-bold mb-0">Operações &amp; Ferramentas</h6>
+        <div class="dash-eyebrow mb-0">Menu Completo · SAM 6.2</div>
+        <h6 class="fw-bold mb-0">Todas as Abas do Sistema</h6>
       </div>
       <button class="btn btn-sm btn-outline-secondary" onclick="closeMobileSheets()"><i class="fa-solid fa-xmark"></i></button>
     </div>
+
+    <div class="sheet-section-label">Visão Executiva</div>
     <div class="sheet-action-grid">
-      <button class="sheet-action-tile" onclick="closeMobileSheets();navigate('checkin_op')">
-        <span class="sheet-tile-icon"><i class="fa-solid fa-camera-retro"></i></span>
-        <div><div class="fw-bold small">Registros (<span id="sheetCheckinOpCount">0</span>)</div><div style="font-size:10.5px;color:var(--mol-ink-muted);">Fotos &amp; visitas</div></div>
+      <button class="sheet-action-tile" data-sheet-page="dashnova" onclick="closeMobileSheets();navigate('dashnova')">
+        <span class="sheet-tile-icon" style="background:var(--mol-gold-soft);color:var(--mol-gold-dark);"><i class="fa-solid fa-chart-line"></i></span>
+        <div><div class="fw-bold small">Painel Executivo</div><div style="font-size:10.5px;color:var(--mol-ink-muted);">Cockpit &amp; indicadores</div></div>
       </button>
-      <button class="sheet-action-tile" onclick="closeMobileSheets();navigate('sugestoes')">
-        <span class="sheet-tile-icon text-warning" style="background:var(--mol-amber-soft);"><i class="fa-solid fa-lightbulb"></i></span>
-        <div><div class="fw-bold small">Sugestões (<span id="sheetSugestoesCount">0</span>)</div><div style="font-size:10.5px;color:var(--mol-ink-muted);">Melhoria contínua</div></div>
+      <button class="sheet-action-tile" data-sheet-page="relatorios" onclick="closeMobileSheets();navigate('relatorios')">
+        <span class="sheet-tile-icon"><i class="fa-solid fa-file-lines"></i></span>
+        <div><div class="fw-bold small">Relatórios</div><div style="font-size:10.5px;color:var(--mol-ink-muted);">Contas &amp; negócios</div></div>
       </button>
-      <button class="sheet-action-tile" onclick="closeMobileSheets();navigate('tratamento')">
-        <span class="sheet-tile-icon" style="background:var(--mol-gold-soft);color:var(--mol-gold-dark);"><i class="fa-solid fa-calendar-check"></i></span>
-        <div><div class="fw-bold small">Trat. Expressos (<span id="sheetTratamentoCount">0</span>)</div><div style="font-size:10.5px;color:var(--mol-ink-muted);">Agenda &amp; base</div></div>
+    </div>
+
+    <div class="sheet-section-label">Gestão da Rede</div>
+    <div class="sheet-action-grid">
+      <button class="sheet-action-tile" data-sheet-page="agencias" onclick="closeMobileSheets();navigate('agencias')">
+        <span class="sheet-tile-icon"><i class="fa-solid fa-building-columns"></i></span>
+        <div><div class="fw-bold small">Agências (<span id="sheetAgenciasCount">0</span>)</div><div style="font-size:10.5px;color:var(--mol-ink-muted);">Rede monitorada</div></div>
       </button>
-      <button class="sheet-action-tile" onclick="closeMobileSheets();navigate('cards')">
+      <button class="sheet-action-tile" data-sheet-page="pontos" onclick="closeMobileSheets();navigate('pontos')">
+        <span class="sheet-tile-icon text-success" style="background:var(--mol-green-soft);"><i class="fa-solid fa-briefcase"></i></span>
+        <div><div class="fw-bold small">Corbans / PACB (<span id="sheetCorbansCount">0</span>)</div><div style="font-size:10.5px;color:var(--mol-ink-muted);">Busca por PACB e chave</div></div>
+      </button>
+      <button class="sheet-action-tile" data-sheet-page="cards" onclick="closeMobileSheets();navigate('cards')">
         <span class="sheet-tile-icon text-danger" style="background:var(--mol-crimson-soft);"><i class="fa-brands fa-whatsapp"></i></span>
         <div><div class="fw-bold small">Central de Cards (<span id="sheetAlert6a9Count">0</span>)</div><div style="font-size:10.5px;color:var(--mol-ink-muted);">Alerta 6–9 &amp; Consórcio</div></div>
       </button>
-      <button id="sheetApoioTile" class="sheet-action-tile" onclick="closeMobileSheets();navigate('apoio')">
-        <span class="sheet-tile-icon" style="background:var(--mol-gold-soft);color:var(--mol-gold-dark);"><i class="fa-solid fa-graduation-cap"></i></span>
-        <div><div class="fw-bold small">Material de Apoio</div><div style="font-size:10.5px;color:var(--mol-ink-muted);">Treinamentos por assunto</div></div>
+      <button class="sheet-action-tile" data-sheet-page="checkin" onclick="closeMobileSheets();navigate('checkin')">
+        <span class="sheet-tile-icon"><i class="fa-solid fa-clipboard-check"></i></span>
+        <div><div class="fw-bold small">Check-in Prioritários (<span id="sheetCheckinCount">0</span>)</div><div style="font-size:10.5px;color:var(--mol-ink-muted);">Lançar chaves</div></div>
       </button>
-      <button class="sheet-action-tile" onclick="closeMobileSheets();navigate('upload')">
+    </div>
+
+    <div class="sheet-section-label">Operação &amp; Controle</div>
+    <div class="sheet-action-grid">
+      <button class="sheet-action-tile" data-sheet-page="checkin_op" onclick="closeMobileSheets();navigate('checkin_op')">
+        <span class="sheet-tile-icon"><i class="fa-solid fa-camera-retro"></i></span>
+        <div><div class="fw-bold small">Registros (<span id="sheetCheckinOpCount">0</span>)</div><div style="font-size:10.5px;color:var(--mol-ink-muted);">Fotos &amp; visitas</div></div>
+      </button>
+      <button class="sheet-action-tile" data-sheet-page="sugestoes" onclick="closeMobileSheets();navigate('sugestoes')">
+        <span class="sheet-tile-icon text-warning" style="background:var(--mol-amber-soft);"><i class="fa-solid fa-lightbulb"></i></span>
+        <div><div class="fw-bold small">Sugestões (<span id="sheetSugestoesCount">0</span>)</div><div style="font-size:10.5px;color:var(--mol-ink-muted);">Melhoria contínua</div></div>
+      </button>
+      <button class="sheet-action-tile" data-sheet-page="tratamento" onclick="closeMobileSheets();navigate('tratamento')">
+        <span class="sheet-tile-icon" style="background:var(--mol-gold-soft);color:var(--mol-gold-dark);"><i class="fa-solid fa-calendar-check"></i></span>
+        <div><div class="fw-bold small">Tratamento Expressos (<span id="sheetTratamentoCount">0</span>)</div><div style="font-size:10.5px;color:var(--mol-ink-muted);">Agenda &amp; base</div></div>
+      </button>
+      <button id="sheetApoioTile" class="sheet-action-tile" data-sheet-page="apoio" onclick="closeMobileSheets();navigate('apoio')">
+        <span class="sheet-tile-icon" style="background:var(--mol-gold-soft);color:var(--mol-gold-dark);"><i class="fa-solid fa-graduation-cap"></i></span>
+        <div><div class="fw-bold small">Material de Apoio (<span id="sheetApoioCount">13</span>)</div><div style="font-size:10.5px;color:var(--mol-ink-muted);">Treinamentos</div></div>
+      </button>
+      <button class="sheet-action-tile" data-sheet-page="upload" onclick="closeMobileSheets();navigate('upload')">
         <span class="sheet-tile-icon text-success" style="background:var(--mol-green-soft);"><i class="fa-solid fa-cloud-arrow-up"></i></span>
         <div><div class="fw-bold small">Upload &amp; Backups</div><div style="font-size:10.5px;color:var(--mol-ink-muted);">Planilhas e cópias</div></div>
       </button>
-      <button class="sheet-action-tile" onclick="closeMobileSheets();navigate('checkin')">
-        <span class="sheet-tile-icon"><i class="fa-solid fa-clipboard-check"></i></span>
-        <div><div class="fw-bold small">Check-in Priorit.</div><div style="font-size:10.5px;color:var(--mol-ink-muted);">Lançar chaves</div></div>
-      </button>
-      <button id="sheetUsersTile" class="sheet-action-tile" onclick="closeMobileSheets();navigate('user')">
-        <span class="sheet-tile-icon"><i class="fa-solid fa-users-gear"></i></span>
-        <div><div class="fw-bold small">Usuários</div><div style="font-size:10.5px;color:var(--mol-ink-muted);">Acessos e carteira</div></div>
-      </button>
-      <button class="sheet-action-tile" onclick="closeMobileSheets();navigate('recursos')">
+      <button class="sheet-action-tile" data-sheet-page="recursos" onclick="closeMobileSheets();navigate('recursos')">
         <span class="sheet-tile-icon" style="background:var(--mol-gold-soft);color:var(--mol-gold-dark);"><i class="fa-solid fa-book-open"></i></span>
-        <div><div class="fw-bold small">Recursos Jun/25</div><div style="font-size:10.5px;color:var(--mol-ink-muted);">Regras &amp; guias</div></div>
+        <div><div class="fw-bold small">Recursos · Junho/25</div><div style="font-size:10.5px;color:var(--mol-ink-muted);">Regras &amp; guias</div></div>
       </button>
+      <button id="sheetUsersTile" class="sheet-action-tile" data-sheet-page="user" onclick="closeMobileSheets();navigate('user')">
+        <span class="sheet-tile-icon"><i class="fa-solid fa-users-gear"></i></span>
+        <div><div class="fw-bold small">Usuários e Acessos</div><div style="font-size:10.5px;color:var(--mol-ink-muted);">Governança Master</div></div>
+      </button>
+    </div>
+
+    <div class="sheet-section-label">Alertas &amp; Utilidades</div>
+    <div class="sheet-action-grid">
       <button class="sheet-action-tile" onclick="closeMobileSheets();openDrawer('BEC')">
         <span class="sheet-tile-icon" style="background:var(--mol-amber-soft);color:var(--mol-amber-dark);"><i class="fa-solid fa-triangle-exclamation"></i></span>
         <div><div class="fw-bold small">Alertas BEC (<span id="sheetBecCount">0</span>)</div><div style="font-size:10.5px;color:var(--mol-ink-muted);">Treino &amp; baixas</div></div>
@@ -14982,7 +15199,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       if (agTok && String(c.ag || '') !== agTok) return false;
       if (tipoTok && String(c.tipo || '').toUpperCase() !== tipoTok) return false;
       if (!qTok) return true;
-      const hay = norm(`${c.chave} ${c.nome} ${c.ag} ${c.cidade} ${c.uf} ${c.cons} ${c.pacb} ${c.tipo === 'E' ? 'encarteirado' : 'transacional'}`);
+      const hay = norm(`${c.chave} ${c.pacb} ${c.nome} ${c.razao} ${c.cnpj} ${c.ag} ${c.cidade} ${c.uf} ${c.cons} ${c.responsavel} ${c.operador} ${c.tipo === 'E' ? 'encarteirado' : 'transacional'}`);
       return qTok.split(/\s+/).every((w) => hay.includes(w));
     });
   }
@@ -15003,6 +15220,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
           <div style="min-width:0;flex:1;">
             <div class="d-flex align-items-center gap-2 flex-wrap">
               <span class="badge bg-dark text-white font-monospace">${esc(c.chave)}</span>
+              ${c.pacb ? `<span class="badge bg-info-subtle text-info-emphasis font-monospace">PACB ${esc(c.pacb)}</span>` : ''}
               <span class="badge ${c.tipo === 'E' ? 'bg-success-subtle text-success-emphasis' : 'bg-warning-subtle text-warning-emphasis'}">${c.tipo === 'E' ? 'Encarteirado' : 'Transacional'}</span>
               <span class="badge bg-light text-dark border">${esc(c.status || 'ATIVO')}</span>
               <strong style="color:var(--mol-ink);font-size:12.5px;">${esc(c.nome)}</strong>
@@ -15043,10 +15261,10 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
               <span class="input-group-text"><i class="fa-solid fa-magnifying-glass" style="color:var(--mol-gold-dark);"></i></span>
               <input id="${prefix}ExpressoSearch" type="text" class="form-control" autocomplete="off"
                 value="${esc(ps.q)}"
-                placeholder="Buscar chave, expresso, agência, cidade ou consultor..."
+                placeholder="Buscar PACB, chave, nome, CNPJ, agência ou cidade..."
                 oninput="SamOps.onPickerSearch('${prefix}', this.value)"
                 onfocus="SamOps.openPickerDropdown('${prefix}')" />
-              ${ps.q ? `<button type="button" class="btn btn-outline-secondary" onclick="SamOps.clearPickerSearch('${prefix}')" title="Limpar busca"><i class="fa-solid fa-xmark"></i></button>` : ''}
+              <button id="${prefix}PickerClearBtn" type="button" class="btn btn-outline-secondary ${ps.q ? '' : 'd-none'}" onclick="SamOps.clearPickerSearch('${prefix}')" title="Limpar busca"><i class="fa-solid fa-xmark"></i></button>
             </div>
             <div id="${prefix}ExpressoDropdown" class="ops-picker-dropdown d-none"></div>
           </div>
@@ -15088,6 +15306,8 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
 
     const badge = document.getElementById(`${prefix}PickerCountBadge`);
     if (badge) badge.textContent = `${filtered.length} de ${allSorted.length} expressos na base`;
+    const clrBtn = document.getElementById(`${prefix}PickerClearBtn`);
+    if (clrBtn) clrBtn.classList.toggle('d-none', !ps.q);
 
     const sel = document.getElementById(`${prefix}ExpressoSelect`);
     if (sel) {
@@ -15112,7 +15332,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
         dd.innerHTML = top.map((c) => `
           <button type="button" class="ops-picker-option ${String(ps.chave) === String(c.chave) ? 'active' : ''}" onclick="SamOps.pickExpresso('${prefix}','${esc(c.chave)}')">
             <div class="d-flex justify-content-between align-items-center gap-2">
-              <span class="fw-bold text-truncate"><span class="badge bg-dark text-white font-monospace me-1">${esc(c.chave)}</span>${esc(c.nome)}</span>
+              <span class="fw-bold text-truncate"><span class="badge bg-dark text-white font-monospace me-1">${esc(c.chave)}</span>${c.pacb ? `<span class="badge bg-info-subtle text-info-emphasis font-monospace me-1">PACB ${esc(c.pacb)}</span>` : ''}${esc(c.nome)}</span>
               <span class="badge bg-light text-dark border flex-shrink-0">${Number(c.pts || 0).toFixed(0)} pts</span>
             </div>
             <div class="small text-muted" style="font-size:10.5px;">Ag. ${esc(c.ag || '--')} · ${esc(c.cidade || '--')}/${esc(c.uf || '--')} · Cons. ${esc(c.cons || '---')}</div>
@@ -17858,6 +18078,39 @@ function closeCommandPalette() {
   document.getElementById('cmdPaletteOverlay')?.classList.add('d-none');
 }
 
+function normSearchStr(v) {
+  return String(v ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+}
+
+function corbanMatchesQuery(c, rawQ) {
+  const q = normSearchStr(rawQ);
+  if (!q) return true;
+  const hay = normSearchStr([
+    c?.chave, c?.pacb, c?.nome, c?.razao, c?.cnpj,
+    c?.ag, c?.reg, c?.cidade, c?.uf, c?.cons,
+    c?.responsavel, c?.operador
+  ].filter(Boolean).join(' '));
+  return q.split(/\s+/).every((tok) => hay.includes(tok));
+}
+
+function agencyMatchesQuery(a, rawQ) {
+  const q = normSearchStr(rawQ);
+  if (!q) return true;
+  const hay = normSearchStr([
+    a?.cod, a?.codigoFull, a?.nome, a?.reg, a?.regNome,
+    a?.cons, a?.cidade, a?.uf, a?.gerente
+  ].filter(Boolean).join(' '));
+  return q.split(/\s+/).every((tok) => hay.includes(tok));
+}
+
+function getPacbByChaveMap(vis) {
+  const map = new Map();
+  for (const c of (vis?.corbans || db?.corbans || [])) {
+    if (c?.chave && c?.pacb) map.set(String(c.chave), String(c.pacb));
+  }
+  return map;
+}
+
 function renderCommandResults(rawQ) {
   const box = document.getElementById('cmdPaletteResults');
   if (!box || !db) return;
@@ -17894,7 +18147,7 @@ function renderCommandResults(rawQ) {
   });
 
   if (vis?.agencias?.length) {
-    const agMatches = vis.agencias.filter((a) => !q ? false : (a.cod + ' ' + a.nome + ' ' + a.cidade).toLowerCase().includes(q)).slice(0, 5);
+    const agMatches = vis.agencias.filter((a) => !q ? false : agencyMatchesQuery(a, q)).slice(0, 5);
     agMatches.forEach((a) => {
       const idx = window._cmdActions.push(() => { closeCommandPalette(); openAgency(a.cod, 'detalhes'); }) - 1;
       rows.push(`<button class="cmd-result-item" onclick="window._cmdActions[${idx}]()"><span class="d-flex align-items-center gap-2"><i class="fa-solid fa-building-columns text-warning" style="width:16px;"></i><span><strong>Ag. ${esc(a.cod)}</strong> · ${esc(a.nome)}</span></span><span class="badge bg-light text-dark border">Agência</span></button>`);
@@ -17902,10 +18155,10 @@ function renderCommandResults(rawQ) {
   }
 
   if (vis?.corbans?.length) {
-    const corMatches = vis.corbans.filter((c) => !q ? false : (c.chave + ' ' + c.nome + ' ' + c.ag).toLowerCase().includes(q)).slice(0, 8);
+    const corMatches = vis.corbans.filter((c) => !q ? false : corbanMatchesQuery(c, q)).slice(0, 8);
     corMatches.forEach((c) => {
       const idx = window._cmdActions.push(() => { closeCommandPalette(); openCorban(c.chave, 'detalhes'); }) - 1;
-      rows.push(`<button class="cmd-result-item" onclick="window._cmdActions[${idx}]()"><span class="d-flex align-items-center gap-2"><i class="fa-solid fa-store text-success" style="width:16px;"></i><span><span class="font-monospace fw-bold">${esc(c.chave)}</span> · ${esc(c.nome)}</span></span><span class="badge bg-light text-dark border">${Number(c.pts).toFixed(1)} pts</span></button>`);
+      rows.push(`<button class="cmd-result-item" onclick="window._cmdActions[${idx}]()"><span class="d-flex align-items-center gap-2"><i class="fa-solid fa-store text-success" style="width:16px;"></i><span><span class="font-monospace fw-bold">${esc(c.chave)}</span>${c.pacb ? ` <span class="badge bg-info-subtle text-info-emphasis font-monospace">PACB ${esc(c.pacb)}</span>` : ''} · ${esc(c.nome)}</span></span><span class="badge bg-light text-dark border">${Number(c.pts).toFixed(1)} pts</span></button>`);
     });
   }
 
@@ -18067,14 +18320,21 @@ function updateBadges() {
 
   const agCnt = document.getElementById('navAgenciasCount');
   if (agCnt) agCnt.textContent = vis.agencias.length;
+  const sAgCnt = document.getElementById('sheetAgenciasCount');
+  if (sAgCnt) sAgCnt.textContent = vis.agencias.length;
   const corCnt = document.getElementById('navCorbansCount');
   if (corCnt) corCnt.textContent = vis.corbans.length;
+  const sCorCnt = document.getElementById('sheetCorbansCount');
+  if (sCorCnt) sCorCnt.textContent = vis.corbans.length;
   const alertCnt = document.getElementById('navAlert6a9Count');
   if (alertCnt) alertCnt.textContent = vis.summary?.pontos6a9 ?? 0;
   const sAlertCnt = document.getElementById('sheetAlert6a9Count');
   if (sAlertCnt) sAlertCnt.textContent = vis.summary?.pontos6a9 ?? 0;
+  const ckPend = vis.checkins.filter((x) => x.status !== 'REALIZADO').length;
   const ckCnt = document.getElementById('navCheckinCount');
-  if (ckCnt) ckCnt.textContent = vis.checkins.filter((x) => x.status !== 'REALIZADO').length;
+  if (ckCnt) ckCnt.textContent = ckPend;
+  const sCkCnt = document.getElementById('sheetCheckinCount');
+  if (sCkCnt) sCkCnt.textContent = ckPend;
   const opsCnt = window.SamOps?.getCounts?.(vis) || { checkinsOp: 0, sugestoes: 0, tratamentos: 0 };
   const ckOpCnt = document.getElementById('navCheckinOpCount');
   if (ckOpCnt) ckOpCnt.textContent = opsCnt.checkinsOp;
@@ -18090,6 +18350,8 @@ function updateBadges() {
   if (sTrtCnt) sTrtCnt.textContent = opsCnt.tratamentos;
   const apCnt = document.getElementById('navApoioCount');
   if (apCnt) apCnt.textContent = window.SamTraining?.getTopicCount?.() || 1;
+  const sApCnt = document.getElementById('sheetApoioCount');
+  if (sApCnt) sApCnt.textContent = window.SamTraining?.getTopicCount?.() || 1;
 
   const bc = document.getElementById('topbarBreadcrumb');
   if (bc) {
@@ -18107,6 +18369,7 @@ function updateBadges() {
     : ['upload', 'checkin', 'checkin_op', 'sugestoes', 'tratamento', 'user', 'user_edit', 'apoio', 'recursos', 'cards'].includes(currentPage) ? 'more'
     : currentPage;
   document.querySelectorAll('.mol-bnav-btn').forEach((btn) => btn.classList.toggle('active', btn.dataset.bnav === activeBnav));
+  document.querySelectorAll('[data-sheet-page]').forEach((btn) => btn.classList.toggle('is-active-tab', btn.dataset.sheetPage === currentPage));
 }
 
 function toggleSidebar() {
@@ -18349,10 +18612,24 @@ function renderDashnova() {
   const encPctW = s.totalBase > 0 ? Math.min(100, Math.round((s.encarteirados / s.totalBase) * 100)) : 0;
 
   return `
+    <!-- Atalhos rápidos em telas mobile/tablet (< 992px) -->
+    <div class="d-lg-none mobile-quick-tabs no-print" aria-label="Atalhos rápidos das abas">
+      <button type="button" class="mqt-pill is-menu" onclick="openMobileMoreSheet()"><i class="fa-solid fa-bars me-1"></i>Todas as Abas</button>
+      <button type="button" class="mqt-pill" onclick="navigate('pontos')"><i class="fa-solid fa-briefcase me-1"></i>Corbans / PACB</button>
+      <button type="button" class="mqt-pill" onclick="navigate('agencias')"><i class="fa-solid fa-building-columns me-1"></i>Agências</button>
+      <button type="button" class="mqt-pill" onclick="navigate('cards')"><i class="fa-brands fa-whatsapp me-1"></i>Cards (${s.pontos6a9 || 0})</button>
+      <button type="button" class="mqt-pill" onclick="navigate('checkin_op')"><i class="fa-solid fa-camera-retro me-1"></i>Registros</button>
+      <button type="button" class="mqt-pill" onclick="navigate('tratamento')"><i class="fa-solid fa-calendar-check me-1"></i>Tratamento</button>
+      <button type="button" class="mqt-pill" onclick="navigate('sugestoes')"><i class="fa-solid fa-lightbulb me-1"></i>Sugestões</button>
+      <button type="button" class="mqt-pill" onclick="navigate('apoio')"><i class="fa-solid fa-graduation-cap me-1"></i>Apoio (13)</button>
+      <button type="button" class="mqt-pill" onclick="navigate('relatorios')"><i class="fa-solid fa-file-lines me-1"></i>Relatórios</button>
+      <button type="button" class="mqt-pill" onclick="navigate('upload')"><i class="fa-solid fa-cloud-arrow-up me-1"></i>Upload</button>
+    </div>
+
     <div class="dash-sovereign-hero ceo-masthead">
       <div class="hero-top-row">
         <div>
-          <div class="ceo-suite-pill"><i class="fa-solid fa-crown"></i>${isGuest ? 'APRESENTAÇÃO EXECUTIVA · SOMENTE LEITURA' : 'COMANDO EXECUTIVO C-SUITE · SAM 6.1'}</div>
+          <div class="ceo-suite-pill"><i class="fa-solid fa-crown"></i>${isGuest ? 'APRESENTAÇÃO EXECUTIVA · SOMENTE LEITURA' : 'COMANDO EXECUTIVO C-SUITE · SAM 6.2'}</div>
           <div class="hero-eyebrow">${greeting}, ${esc(firstName)} · ${esc(currentUser?.role || '')}</div>
           <h2 class="hero-title">Cockpit Executivo <em>SAM Assessoria</em></h2>
           <div class="hero-sub">Governança consolidada de referência <strong>${s.referenceDate}</strong> · ${vis.agencias.length} agências · ${s.totalBase} correspondentes</div>
@@ -18911,7 +19188,7 @@ function initAgencyMiniMap() {
   if (window.L) {
     try {
       prepareMapContainer(box);
-      mapInstance = L.map(box).setView([pins[0].lat, pins[0].lng], 11);
+      mapInstance = L.map(box, { zoomControl: true, zoomAnimation: false, fadeAnimation: false }).setView([pins[0].lat, pins[0].lng], 11);
       addTileLayerWithFallback(mapInstance, 'mapa');
       const latLngs = [];
       pins.forEach((c) => {
@@ -18920,7 +19197,7 @@ function initAgencyMiniMap() {
           .bindPopup(`<strong>${esc(c.nome)}</strong><br/>Chave: ${c.chave} · ${c.pts} pts`);
         latLngs.push([c.lat, c.lng]);
       });
-      if (latLngs.length > 1) mapInstance.fitBounds(latLngs, { padding: [20, 20], maxZoom: 13 });
+      if (latLngs.length > 1) mapInstance.fitBounds(latLngs, { padding: [20, 20], maxZoom: 13, animate: false });
       setTimeout(() => { try { mapInstance?.invalidateSize(); } catch {} }, 200);
       return;
     } catch {}
@@ -18936,7 +19213,7 @@ function initCorbanDetailMap() {
   if (window.L) {
     try {
       prepareMapContainer(box);
-      mapInstance = L.map(box).setView([c.lat, c.lng], 13);
+      mapInstance = L.map(box, { zoomControl: true, zoomAnimation: false, fadeAnimation: false }).setView([c.lat, c.lng], 13);
       addTileLayerWithFallback(mapInstance, 'mapa');
       const col = c.pts >= 10 ? '#059669' : c.pts >= 6 ? '#dc2626' : '#d97706';
       L.circleMarker([c.lat, c.lng], { radius: 8, fillColor: col, color: '#fff', weight: 2, fillOpacity: 0.95 }).addTo(mapInstance)
@@ -18963,11 +19240,9 @@ function toggleAgencySort(col) {
   render();
 }
 
-function renderAgencias() {
-  const vis = getVisibleData();
-  const filtered = vis.agencias.filter((a) =>
-    (a.cod + ' ' + a.nome + ' ' + a.reg + ' ' + a.cons + ' ' + a.cidade).toLowerCase().includes(agencyListFilter.toLowerCase())
-  );
+function buildAgenciasFilteredData(vis) {
+  const v = vis || getVisibleData();
+  const filtered = v.agencias.filter((a) => agencyMatchesQuery(a, agencyListFilter));
   const sorted = sortByCol(filtered, agencySort.col, agencySort.dir);
   const total = sorted.length;
   const perPage = agencyListLen === 'TODOS' ? Math.max(1, total) : Number(agencyListLen);
@@ -18975,18 +19250,129 @@ function renderAgencias() {
   if (agencyListPage > totalPages) agencyListPage = 1;
   const start = (agencyListPage - 1) * perPage;
   const slice = sorted.slice(start, start + perPage);
-
   const sumConsig = filtered.reduce((acc, a) => acc + (Number(a.consig) || 0), 0);
   const sumTrx = filtered.reduce((acc, a) => acc + (Number(a.trx) || 0), 0);
   const sumPacbs = filtered.reduce((acc, a) => acc + (Number(a.pacbs) || 0), 0);
+  return { total, perPage, totalPages, start, slice, sumConsig, sumTrx, sumPacbs };
+}
 
+function buildAgenciasKpiHtml(d) {
+  return `
+    <div class="row g-2 g-md-3 mb-3">
+      <div class="col-6 col-md-3"><div class="mini-stat-card"><div class="mini-stat-val tabular-nums">${d.total}</div><div class="mini-stat-lbl">Agências Listadas</div></div></div>
+      <div class="col-6 col-md-3"><div class="mini-stat-card"><div class="mini-stat-val tabular-nums text-primary">${numFmt(d.sumPacbs)}</div><div class="mini-stat-lbl">Qtd. PACBS / Pontos</div></div></div>
+      <div class="col-6 col-md-3"><div class="mini-stat-card"><div class="mini-stat-val tabular-nums">${numFmt(d.sumTrx)}</div><div class="mini-stat-lbl">Volume Transacional (Trx)</div></div></div>
+      <div class="col-6 col-md-3"><div class="mini-stat-card"><div class="mini-stat-val tabular-nums text-success">${brl(d.sumConsig)}</div><div class="mini-stat-lbl">Consignado Consolidado</div></div></div>
+    </div>
+  `;
+}
+
+function buildAgenciasResultsHtml(d) {
   const th = (col, label) => `<th class="sortable" onclick="toggleAgencySort('${col}')">${label} ${agencySort.col === col ? (agencySort.dir === 'asc' ? '▲' : '▼') : ''}</th>`;
+  return `
+    ${mobileListView === 'cards' ? `
+      <div class="mobile-card-list">
+        ${d.slice.length === 0 ? '<div class="text-center text-muted py-4">Nenhuma agência vinculada para exibir.</div>' : d.slice.map((a) => `
+          <div class="mobile-entity-card" onclick="openAgency('${esc(a.cod)}','detalhes')">
+            <div class="mobile-card-top">
+              <div style="min-width:0;">
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                  <span class="badge font-monospace" style="background:linear-gradient(135deg,#111726,#1f2a40);color:#f0cf82;border:1px solid rgba(226,192,110,.4);">Ag. ${esc(a.cod)}</span>
+                  <span class="small font-monospace" style="color:var(--mol-ink-muted);">Reg. ${esc(a.reg)}</span>
+                  ${a.cons ? `<span class="badge font-monospace" style="background:var(--mol-gold-soft);color:var(--mol-gold-dark);border:1px solid var(--mol-gold-border);">${esc(a.cons)}</span>` : ''}
+                </div>
+                <div class="fw-bold mt-1" style="font-size:14px;color:var(--mol-ink);">${esc(a.nome)}</div>
+              </div>
+              <button type="button" class="btn btn-sm btn-outline-primary py-1 px-2 flex-shrink-0" onclick="event.stopPropagation();openAgency('${esc(a.cod)}','extrato')">Extrato</button>
+            </div>
+            <div class="mobile-card-metrics">
+              <div><div class="mobile-metric-lbl">PACBS</div><div class="mobile-metric-val">${numFmt(a.pacbs)}</div></div>
+              <div><div class="mobile-metric-lbl">Transações</div><div class="mobile-metric-val">${numFmt(a.trx)}</div></div>
+              <div><div class="mobile-metric-lbl">Consignado</div><div class="mobile-metric-val" style="color:var(--mol-gold-dark);">${brl(a.consig)}</div></div>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    ` : `
+      <div class="table-responsive">
+        <table class="table table-hover table-xs table-dense mb-0">
+          <thead>
+            <tr>
+              <th>#</th>${th('cod', 'Cód')}${th('nome', 'Agência')}${th('reg', 'Reg')}
+              ${th('contasSem', 'Cta s/')}${th('contasCom', 'Cta c/')}${th('limePos', 'LIME P')}${th('limeConta', 'LIME C')}
+              ${th('cartao', 'Cartão')}${th('cesta', 'Cesta')}${th('ches', 'Ches')}${th('consig', 'Consig')}
+              ${th('micro', 'Micro')}${th('resid', 'Resid')}${th('vivaVida', 'V.Vida')}${th('trx', 'Trx')}${th('pacbs', 'PACBs')}
+              <th>Ext</th>${th('cons', 'Cons')}
+            </tr>
+          </thead>
+          <tbody>
+            ${d.slice.length === 0 ? '<tr><td colspan="19" class="text-center text-muted py-4">Nenhuma agência vinculada para exibir.</td></tr>' : d.slice.map((a, i) => `
+              <tr>
+                <td style="color:var(--mol-ink-muted);">${d.start + i + 1}</td>
+                <td class="font-monospace fw-bold">${esc(a.cod)}</td>
+                <td><a href="#" class="mol-link text-decoration-none" onclick="event.preventDefault();openAgency('${esc(a.cod)}','detalhes')">${esc(a.nome)}</a></td>
+                <td class="font-monospace">${esc(a.reg)}</td>
+                <td class="text-end font-monospace">${a.contasSem}</td><td class="text-end font-monospace">${a.contasCom}</td>
+                <td class="text-end font-monospace">${a.limePos}</td><td class="text-end font-monospace">${a.limeConta}</td>
+                <td class="text-end font-monospace">${a.cartao}</td><td class="text-end font-monospace">${a.cesta}</td>
+                <td class="text-end font-monospace">${a.ches}</td><td class="text-end font-monospace fw-semibold">${brl(a.consig)}</td>
+                <td class="text-end font-monospace">${a.micro}</td><td class="text-end font-monospace">${a.resid}</td>
+                <td class="text-end font-monospace">${a.vivaVida}</td>
+                <td class="text-end font-monospace fw-bold">${numFmt(a.trx)}</td>
+                <td class="text-end font-monospace">${a.pacbs}</td>
+                <td><button class="btn btn-outline-primary btn-sm py-0 px-2" onclick="openAgency('${esc(a.cod)}','extrato')" title="Extrato"><i class="fa-solid fa-file-lines"></i></button></td>
+                <td><span class="badge font-monospace" style="background:var(--mol-gold-soft);color:var(--mol-gold-dark);border:1px solid var(--mol-gold-border);">${esc(a.cons)}</span></td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    `}
+
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-3 small no-print">
+      <div style="color:var(--mol-ink-muted);">Mostrando ${d.total === 0 ? 0 : d.start + 1} a ${Math.min(d.total, d.start + d.perPage)} de ${d.total} agências (página ${agencyListPage} de ${d.totalPages})</div>
+      <div class="btn-group btn-group-sm">
+        <button class="btn btn-outline-secondary" ${agencyListPage <= 1 ? 'disabled' : ''} onclick="agencyListPage--;render();">Anterior</button>
+        <button class="btn btn-outline-secondary" ${agencyListPage >= d.totalPages ? 'disabled' : ''} onclick="agencyListPage++;render();">Próxima</button>
+      </div>
+    </div>
+  `;
+}
+
+function refreshAgenciasResultsOnly() {
+  const d = buildAgenciasFilteredData();
+  const cntEl = document.getElementById('agenciasTitleCount');
+  if (cntEl) cntEl.textContent = `(${d.total})`;
+  const kpiWrap = document.getElementById('agenciasKpiWrap');
+  if (kpiWrap) kpiWrap.innerHTML = buildAgenciasKpiHtml(d);
+  const resWrap = document.getElementById('agenciasResultsWrap');
+  if (resWrap) resWrap.innerHTML = buildAgenciasResultsHtml(d);
+  const clrBtn = document.getElementById('agencySearchClearBtn');
+  if (clrBtn) clrBtn.classList.toggle('d-none', !agencyListFilter);
+}
+
+function onAgencySearchInput(val) {
+  agencyListFilter = val || '';
+  agencyListPage = 1;
+  refreshAgenciasResultsOnly();
+}
+
+function clearAgencySearch() {
+  agencyListFilter = '';
+  agencyListPage = 1;
+  const inp = document.getElementById('agencySearchInput');
+  if (inp) { inp.value = ''; inp.focus(); }
+  refreshAgenciasResultsOnly();
+}
+
+function renderAgencias() {
+  const d = buildAgenciasFilteredData();
 
   return `
     <div class="exec-page-head">
       <div>
         <div class="dash-eyebrow">Gestão da Rede</div>
-        <h2 class="dash-title">Agências Monitoradas (${total})</h2>
+        <h2 class="dash-title">Agências Monitoradas <span id="agenciasTitleCount">(${d.total})</span></h2>
         <div class="dash-subtitle">Clique em qualquer agência para abrir cadastro detalhado, extrato 12 meses e mapa de corbans.</div>
       </div>
       <div class="d-flex flex-wrap align-items-center gap-2 no-print">
@@ -18999,12 +19385,7 @@ function renderAgencias() {
       </div>
     </div>
 
-    <div class="row g-2 g-md-3 mb-3">
-      <div class="col-6 col-md-3"><div class="mini-stat-card"><div class="mini-stat-val tabular-nums">${total}</div><div class="mini-stat-lbl">Agências Listadas</div></div></div>
-      <div class="col-6 col-md-3"><div class="mini-stat-card"><div class="mini-stat-val tabular-nums text-primary">${numFmt(sumPacbs)}</div><div class="mini-stat-lbl">Qtd. PACBS / Pontos</div></div></div>
-      <div class="col-6 col-md-3"><div class="mini-stat-card"><div class="mini-stat-val tabular-nums">${numFmt(sumTrx)}</div><div class="mini-stat-lbl">Volume Transacional (Trx)</div></div></div>
-      <div class="col-6 col-md-3"><div class="mini-stat-card"><div class="mini-stat-val tabular-nums text-success">${brl(sumConsig)}</div><div class="mini-stat-lbl">Consignado Consolidado</div></div></div>
-    </div>
+    <div id="agenciasKpiWrap">${buildAgenciasKpiHtml(d)}</div>
 
     <div class="mol-panel">
       <div class="mol-panel-body">
@@ -19018,79 +19399,78 @@ function renderAgencias() {
           </div>
           <div class="input-group input-group-sm" style="flex:1;min-width:200px;max-width:340px;">
             <span class="input-group-text"><i class="fa-solid fa-magnifying-glass"></i></span>
-            <input type="text" class="form-control" value="${esc(agencyListFilter)}" oninput="agencyListFilter=this.value;agencyListPage=1;render();" placeholder="Filtrar código, nome, regional..." />
+            <input id="agencySearchInput" type="text" class="form-control" value="${esc(agencyListFilter)}" oninput="onAgencySearchInput(this.value)" placeholder="Filtrar código, nome, regional, cidade..." />
+            <button id="agencySearchClearBtn" type="button" class="btn btn-outline-secondary ${agencyListFilter ? '' : 'd-none'}" onclick="clearAgencySearch()" title="Limpar"><i class="fa-solid fa-xmark"></i></button>
           </div>
         </div>
 
-        ${mobileListView === 'cards' ? `
-          <div class="mobile-card-list">
-            ${slice.length === 0 ? '<div class="text-center text-muted py-4">Nenhuma agência vinculada para exibir.</div>' : slice.map((a) => `
-              <div class="mobile-entity-card" onclick="openAgency('${esc(a.cod)}','detalhes')">
-                <div class="mobile-card-top">
-                  <div style="min-width:0;">
-                    <div class="d-flex align-items-center gap-2 flex-wrap">
-                      <span class="badge font-monospace" style="background:linear-gradient(135deg,#111726,#1f2a40);color:#f0cf82;border:1px solid rgba(226,192,110,.4);">Ag. ${esc(a.cod)}</span>
-                      <span class="small font-monospace" style="color:var(--mol-ink-muted);">Reg. ${esc(a.reg)}</span>
-                      ${a.cons ? `<span class="badge font-monospace" style="background:var(--mol-gold-soft);color:var(--mol-gold-dark);border:1px solid var(--mol-gold-border);">${esc(a.cons)}</span>` : ''}
-                    </div>
-                    <div class="fw-bold mt-1" style="font-size:14px;color:var(--mol-ink);">${esc(a.nome)}</div>
-                  </div>
-                  <button type="button" class="btn btn-sm btn-outline-primary py-1 px-2 flex-shrink-0" onclick="event.stopPropagation();openAgency('${esc(a.cod)}','extrato')">Extrato</button>
-                </div>
-                <div class="mobile-card-metrics">
-                  <div><div class="mobile-metric-lbl">PACBS</div><div class="mobile-metric-val">${numFmt(a.pacbs)}</div></div>
-                  <div><div class="mobile-metric-lbl">Transações</div><div class="mobile-metric-val">${numFmt(a.trx)}</div></div>
-                  <div><div class="mobile-metric-lbl">Consignado</div><div class="mobile-metric-val" style="color:var(--mol-gold-dark);">${brl(a.consig)}</div></div>
-                </div>
-              </div>
-            `).join('')}
-          </div>
-        ` : `
-          <div class="table-responsive">
-            <table class="table table-hover table-xs table-dense mb-0">
-              <thead>
-                <tr>
-                  <th>#</th>${th('cod', 'Cód')}${th('nome', 'Agência')}${th('reg', 'Reg')}
-                  ${th('contasSem', 'Cta s/')}${th('contasCom', 'Cta c/')}${th('limePos', 'LIME P')}${th('limeConta', 'LIME C')}
-                  ${th('cartao', 'Cartão')}${th('cesta', 'Cesta')}${th('ches', 'Ches')}${th('consig', 'Consig')}
-                  ${th('micro', 'Micro')}${th('resid', 'Resid')}${th('vivaVida', 'V.Vida')}${th('trx', 'Trx')}${th('pacbs', 'PACBs')}
-                  <th>Ext</th>${th('cons', 'Cons')}
-                </tr>
-              </thead>
-              <tbody>
-                ${slice.length === 0 ? '<tr><td colspan="19" class="text-center text-muted py-4">Nenhuma agência vinculada para exibir.</td></tr>' : slice.map((a, i) => `
-                  <tr>
-                    <td style="color:var(--mol-ink-muted);">${start + i + 1}</td>
-                    <td class="font-monospace fw-bold">${esc(a.cod)}</td>
-                    <td><a href="#" class="mol-link text-decoration-none" onclick="event.preventDefault();openAgency('${esc(a.cod)}','detalhes')">${esc(a.nome)}</a></td>
-                    <td class="font-monospace">${esc(a.reg)}</td>
-                    <td class="text-end font-monospace">${a.contasSem}</td><td class="text-end font-monospace">${a.contasCom}</td>
-                    <td class="text-end font-monospace">${a.limePos}</td><td class="text-end font-monospace">${a.limeConta}</td>
-                    <td class="text-end font-monospace">${a.cartao}</td><td class="text-end font-monospace">${a.cesta}</td>
-                    <td class="text-end font-monospace">${a.ches}</td><td class="text-end font-monospace fw-semibold">${brl(a.consig)}</td>
-                    <td class="text-end font-monospace">${a.micro}</td><td class="text-end font-monospace">${a.resid}</td>
-                    <td class="text-end font-monospace">${a.vivaVida}</td>
-                    <td class="text-end font-monospace fw-bold">${numFmt(a.trx)}</td>
-                    <td class="text-end font-monospace">${a.pacbs}</td>
-                    <td><button class="btn btn-outline-primary btn-sm py-0 px-2" onclick="openAgency('${esc(a.cod)}','extrato')" title="Extrato"><i class="fa-solid fa-file-lines"></i></button></td>
-                    <td><span class="badge font-monospace" style="background:var(--mol-gold-soft);color:var(--mol-gold-dark);border:1px solid var(--mol-gold-border);">${esc(a.cons)}</span></td>
-                  </tr>
-                `).join('')}
-              </tbody>
-            </table>
-          </div>
-        `}
-
-        <div class="d-flex flex-wrap justify-content-between align-items-center mt-3 small no-print">
-          <div style="color:var(--mol-ink-muted);">Mostrando ${total === 0 ? 0 : start + 1} a ${Math.min(total, start + perPage)} de ${total} agências (página ${agencyListPage} de ${totalPages})</div>
-          <div class="btn-group btn-group-sm">
-            <button class="btn btn-outline-secondary" ${agencyListPage <= 1 ? 'disabled' : ''} onclick="agencyListPage--;render();">Anterior</button>
-            <button class="btn btn-outline-secondary" ${agencyListPage >= totalPages ? 'disabled' : ''} onclick="agencyListPage++;render();">Próxima</button>
-          </div>
-        </div>
+        <div id="agenciasResultsWrap">${buildAgenciasResultsHtml(d)}</div>
       </div>
     </div>
   `;
+}
+
+function buildAgencyCorbansData(cod) {
+  const linkedCorbans = db.corbans.filter((c) => String(c.ag) === String(cod));
+  const agFilteredCorbans = linkedCorbans.filter((c) => corbanMatchesQuery(c, agencyCorbansFilter));
+  const cPerPage = agencyCorbansLen === 'TODOS' ? Math.max(1, agFilteredCorbans.length) : Number(agencyCorbansLen);
+  const cPages = Math.max(1, Math.ceil(agFilteredCorbans.length / cPerPage));
+  if (agencyCorbansPage > cPages) agencyCorbansPage = 1;
+  const cStart = (agencyCorbansPage - 1) * cPerPage;
+  const cSlice = agFilteredCorbans.slice(cStart, cStart + cPerPage);
+  return { linkedCorbans, agFilteredCorbans, cPerPage, cPages, cStart, cSlice };
+}
+
+function buildAgencyCorbansResultsHtml(d) {
+  return `
+    <div class="table-responsive">
+      <table class="table table-xs table-hover mb-0">
+        <thead>
+          <tr><th>#</th><th>Tipo</th><th>Chave</th><th>Nome Fantasia</th><th>Conta s/ dep.</th><th>Conta c/ dep.</th><th>LIME POS</th><th>Cartão</th><th>Cesta</th><th>Cred. Parc.</th><th>Consig</th><th>Micro</th><th>Resid</th><th>Viva Vida</th><th>Odonto</th><th>Trx</th><th>Pts</th><th>Extrato</th><th>Cons</th></tr>
+        </thead>
+        <tbody>
+          ${d.cSlice.length === 0 ? '<tr><td colspan="19" class="text-center text-muted py-3">Nenhum correspondente encontrado.</td></tr>' : d.cSlice.map((c, i) => `
+            <tr>
+              <td>${d.cStart + i + 1}</td>
+              <td><span class="badge ${c.tipo === 'E' ? 'bg-success-subtle text-success-emphasis' : 'bg-warning-subtle text-warning-emphasis'}">${c.tipo}</span></td>
+              <td class="font-monospace fw-bold">${c.chave}</td>
+              <td><a href="#" class="mol-link text-decoration-none" onclick="event.preventDefault();openCorban('${c.chave}','detalhes')">${esc(c.nome)}</a></td>
+              <td class="text-end">${c.ctaSemDep}</td><td class="text-end">${c.ctaComDep}</td>
+              <td class="text-end">${c.lime}</td><td class="text-end">${c.cartao}</td><td class="text-end">${c.cesta}</td>
+              <td class="text-end">${brl(c.credParc)}</td><td class="text-end">${brl(c.consig)}</td>
+              <td class="text-end">${c.micro}</td><td class="text-end">${c.resid}</td>
+              <td class="text-end">${c.vivaVida}</td><td class="text-end">${c.odonto}</td>
+              <td class="text-end font-monospace">${c.trx}</td>
+              <td class="text-end fw-bold">${Number(c.pts).toFixed(1)}</td>
+              <td><button class="btn btn-outline-primary btn-sm py-0 px-2" onclick="openCorban('${c.chave}','extrato')"><i class="fa-solid fa-file-lines"></i></button></td>
+              <td>${esc(c.cons)}</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+    ${d.cPages > 1 ? `
+      <div class="d-flex justify-content-end mt-2 no-print"><div class="btn-group btn-group-sm">
+        <button class="btn btn-outline-secondary" ${agencyCorbansPage <= 1 ? 'disabled' : ''} onclick="agencyCorbansPage--;refreshAgencyCorbansResultsOnly();">Anterior</button>
+        <button class="btn btn-outline-secondary" ${agencyCorbansPage >= d.cPages ? 'disabled' : ''} onclick="agencyCorbansPage++;refreshAgencyCorbansResultsOnly();">Próxima</button>
+      </div></div>
+    ` : ''}
+  `;
+}
+
+function refreshAgencyCorbansResultsOnly(cod) {
+  const targetCod = cod || selectedAgencyCod;
+  const d = buildAgencyCorbansData(targetCod);
+  const cnt = document.getElementById('agencyCorbansCount');
+  if (cnt) cnt.textContent = `${d.agFilteredCorbans.length} encontrados`;
+  const wrap = document.getElementById('agencyCorbansResultsWrap');
+  if (wrap) wrap.innerHTML = buildAgencyCorbansResultsHtml(d);
+}
+
+function onAgencyCorbansSearchInput(val) {
+  agencyCorbansFilter = val || '';
+  agencyCorbansPage = 1;
+  refreshAgencyCorbansResultsOnly();
 }
 
 function renderAgencyDetail() {
@@ -19098,15 +19478,9 @@ function renderAgencyDetail() {
   const a = vis.agencias.find((x) => x.cod === selectedAgencyCod) || db.agencias.find((x) => x.cod === selectedAgencyCod) || vis.agencias[0] || db.agencias[0];
   if (!a) return '<div class="alert alert-warning">Agência não encontrada.</div>';
 
-  const linkedCorbans = db.corbans.filter((c) => String(c.ag) === String(a.cod));
-  const agFilteredCorbans = linkedCorbans.filter((c) =>
-    (c.chave + ' ' + c.nome + ' ' + c.cons).toLowerCase().includes(agencyCorbansFilter.toLowerCase())
-  );
-  const cPerPage = agencyCorbansLen === 'TODOS' ? Math.max(1, agFilteredCorbans.length) : Number(agencyCorbansLen);
-  const cPages = Math.max(1, Math.ceil(agFilteredCorbans.length / cPerPage));
-  if (agencyCorbansPage > cPages) agencyCorbansPage = 1;
-  const cStart = (agencyCorbansPage - 1) * cPerPage;
-  const cSlice = agFilteredCorbans.slice(cStart, cStart + cPerPage);
+  const agCorbanData = buildAgencyCorbansData(a.cod);
+  const linkedCorbans = agCorbanData.linkedCorbans;
+  const agFilteredCorbans = agCorbanData.agFilteredCorbans;
 
   const enc = linkedCorbans.filter((c) => c.tipo === 'E');
   const trans = linkedCorbans.filter((c) => c.tipo === 'T');
@@ -19244,55 +19618,24 @@ function renderAgencyDetail() {
 
       <div class="mol-panel">
         <div class="mol-panel-head flex-wrap gap-2">
-          <span>Correspondentes - Ag. ${esc(a.cod)} (${agFilteredCorbans.length} encontrados)</span>
+          <span>Correspondentes - Ag. ${esc(a.cod)} (<span id="agencyCorbansCount">${agFilteredCorbans.length} encontrados</span>)</span>
           <span class="small text-muted fw-normal">Produção Parcial - ${db.summary.referenceDate} · E = Encarteirado · T = Transacional</span>
         </div>
         <div class="mol-panel-body">
           <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2 no-print small">
             <div class="d-flex align-items-center gap-2">
               <span>Mostrar</span>
-              <select class="form-select form-select-sm w-auto" onchange="agencyCorbansLen=this.value;agencyCorbansPage=1;render();">
+              <select class="form-select form-select-sm w-auto" onchange="agencyCorbansLen=this.value;agencyCorbansPage=1;refreshAgencyCorbansResultsOnly();">
                 ${[25, 50, 100, 'TODOS'].map((v) => `<option value="${v}" ${String(agencyCorbansLen) === String(v) ? 'selected' : ''}>${v}</option>`).join('')}
               </select>
               <span>por página</span>
             </div>
-            <div class="d-flex align-items-center gap-2">
-              <span>Filtrar:</span>
-              <input type="text" class="form-control form-control-sm" value="${esc(agencyCorbansFilter)}" oninput="agencyCorbansFilter=this.value;agencyCorbansPage=1;render();" />
+            <div class="input-group input-group-sm" style="flex:1;min-width:190px;max-width:300px;">
+              <span class="input-group-text"><i class="fa-solid fa-magnifying-glass"></i></span>
+              <input id="agencyCorbansSearchInput" type="text" class="form-control" placeholder="Buscar PACB, chave, nome..." value="${esc(agencyCorbansFilter)}" oninput="onAgencyCorbansSearchInput(this.value)" />
             </div>
           </div>
-          <div class="table-responsive">
-            <table class="table table-xs table-hover mb-0">
-              <thead>
-                <tr><th>#</th><th>Tipo</th><th>Chave</th><th>Nome Fantasia</th><th>Conta s/ dep.</th><th>Conta c/ dep.</th><th>LIME POS</th><th>Cartão</th><th>Cesta</th><th>Cred. Parc.</th><th>Consig</th><th>Micro</th><th>Resid</th><th>Viva Vida</th><th>Odonto</th><th>Trx</th><th>Pts</th><th>Extrato</th><th>Cons</th></tr>
-              </thead>
-              <tbody>
-                ${cSlice.length === 0 ? '<tr><td colspan="19" class="text-center text-muted py-3">Nenhum correspondente encontrado.</td></tr>' : cSlice.map((c, i) => `
-                  <tr>
-                    <td>${cStart + i + 1}</td>
-                    <td><span class="badge ${c.tipo === 'E' ? 'bg-success-subtle text-success-emphasis' : 'bg-warning-subtle text-warning-emphasis'}">${c.tipo}</span></td>
-                    <td class="font-monospace fw-bold">${c.chave}</td>
-                    <td><a href="#" class="mol-link text-decoration-none" onclick="event.preventDefault();openCorban('${c.chave}','detalhes')">${esc(c.nome)}</a></td>
-                    <td class="text-end">${c.ctaSemDep}</td><td class="text-end">${c.ctaComDep}</td>
-                    <td class="text-end">${c.lime}</td><td class="text-end">${c.cartao}</td><td class="text-end">${c.cesta}</td>
-                    <td class="text-end">${brl(c.credParc)}</td><td class="text-end">${brl(c.consig)}</td>
-                    <td class="text-end">${c.micro}</td><td class="text-end">${c.resid}</td>
-                    <td class="text-end">${c.vivaVida}</td><td class="text-end">${c.odonto}</td>
-                    <td class="text-end font-monospace">${c.trx}</td>
-                    <td class="text-end fw-bold">${Number(c.pts).toFixed(1)}</td>
-                    <td><button class="btn btn-outline-primary btn-sm py-0 px-2" onclick="openCorban('${c.chave}','extrato')"><i class="fa-solid fa-file-lines"></i></button></td>
-                    <td>${esc(c.cons)}</td>
-                  </tr>
-                `).join('')}
-              </tbody>
-            </table>
-          </div>
-          ${cPages > 1 ? `
-            <div class="d-flex justify-content-end mt-2 no-print"><div class="btn-group btn-group-sm">
-              <button class="btn btn-outline-secondary" ${agencyCorbansPage <= 1 ? 'disabled' : ''} onclick="agencyCorbansPage--;render();">Anterior</button>
-              <button class="btn btn-outline-secondary" ${agencyCorbansPage >= cPages ? 'disabled' : ''} onclick="agencyCorbansPage++;render();">Próxima</button>
-            </div></div>
-          ` : ''}
+          <div id="agencyCorbansResultsWrap">${buildAgencyCorbansResultsHtml(agCorbanData)}</div>
         </div>
       </div>
     ` : `
@@ -19405,11 +19748,11 @@ function renderVirtualCorbanRows() {
   tbody.innerHTML = html;
 }
 
-function renderPontos() {
-  const vis = getVisibleData();
-  const priorityChaves = new Set(vis.checkins.map((x) => String(x.chave)));
-  const filtered = vis.corbans.filter((c) => {
-    if (corbanFilters.q && !(c.chave + ' ' + c.nome + ' ' + c.ag + ' ' + c.reg + ' ' + c.cons).toLowerCase().includes(corbanFilters.q.toLowerCase())) return false;
+function buildPontosFilteredData(vis) {
+  const v = vis || getVisibleData();
+  const priorityChaves = new Set(v.checkins.map((x) => String(x.chave)));
+  const filtered = v.corbans.filter((c) => {
+    if (corbanFilters.q && !corbanMatchesQuery(c, corbanFilters.q)) return false;
     if (corbanFilters.tipo && c.tipo !== corbanFilters.tipo) return false;
     if (corbanFilters.status && c.status !== corbanFilters.status) return false;
     if (corbanFilters.ag && String(c.ag) !== String(corbanFilters.ag)) return false;
@@ -19454,14 +19797,163 @@ function renderPontos() {
   if (corbanFilters.cons) activeChips.push(['cons', `Consultor: ${corbanFilters.cons}`]);
   if (corbanFilters.priorityOnly) activeChips.push(['priorityOnly', 'Apenas Prioritários']);
 
+  return { vis: v, total, isVirtual, perPage, totalPages, start, slice, activeChips };
+}
+
+function buildPontosChipsHtml(activeChips) {
+  if (!activeChips.length) return '';
+  return `
+    <div class="filter-chip-bar">
+      <span class="small fw-bold text-muted me-1">Filtros ativos:</span>
+      ${activeChips.map(([k, lbl]) => `<span class="filter-chip" onclick="${k === 'priorityOnly' ? 'corbanFilters.priorityOnly=false' : `corbanFilters['${k}']='';${k === 'tier' ? 'corbanAlertMode=false;' : ''}`};corbanPage=1;render();">${esc(lbl)} <i class="fa-solid fa-xmark"></i></span>`).join('')}
+      <button type="button" class="btn btn-link btn-sm text-decoration-none p-0 ms-1" onclick="clearCorbanFilters()">Limpar tudo</button>
+    </div>
+  `;
+}
+
+function buildPontosTierBannerHtml(total, vis) {
+  if (!(corbanFilters.tier && window.SamCards)) return '';
+  return window.SamCards.buildTierBannerHtml({
+    tierKey: corbanFilters.tier,
+    count: total,
+    refDateStr: vis.summary?.referenceDate,
+    onPrimaryClick: `openTierAutoCardModal('${corbanFilters.tier}')`,
+    onBatchClick: 'downloadFilteredPontosCardsBatch()',
+    onSecondaryClick: `navigate('cards',{tier:'${corbanFilters.tier}'})`
+  });
+}
+
+function buildPontosResultsHtml(d) {
   const th = (col, lbl) => `<th class="sortable" onclick="toggleCorbanSort('${col}')">${lbl} ${corbanSort.col === col ? (corbanSort.dir === 'asc' ? '▲' : '▼') : ''}</th>`;
+  if (mobileListView === 'cards') {
+    return `
+      <div class="mobile-card-list mb-3">
+        ${d.slice.length === 0 ? '<div class="mol-panel p-4 text-center text-muted">Nenhum correspondente encontrado com esses filtros.</div>' : d.slice.map((c) => {
+          const tm = window.SamCards ? window.SamCards.getScoreTierMeta(c.pts) : { tier: '0', isAlert: false, badgeClass: 'bg-secondary' };
+          const cardTierCls = `card-tier-${tm.tier === '10+' ? '10p' : tm.tier}`;
+          return `
+            <div class="mobile-entity-card ${cardTierCls}" onclick="openCorban('${c.chave}','detalhes')">
+              <div class="mobile-card-top">
+                <div style="min-width:0;">
+                  <div class="d-flex align-items-center gap-1 flex-wrap">
+                    <span class="badge ${c.tipo === 'E' ? 'bg-success-subtle text-success-emphasis' : 'bg-warning-subtle text-warning-emphasis'}">${c.tipo}</span>
+                    <span class="font-monospace fw-bold small">${c.chave}</span>
+                    ${c.pacb ? `<span class="badge bg-info-subtle text-info-emphasis font-monospace" style="font-size:9px;">PACB ${esc(c.pacb)}</span>` : ''}
+                    <span class="small font-monospace" style="color:var(--mol-ink-muted);">· Ag. ${esc(c.ag)}</span>
+                    ${c.status === 'INATIVO' ? '<span class="badge bg-warning text-dark" style="font-size:9px;">INATIVO</span>' : ''}
+                    ${tm.isAlert ? '<span class="badge bg-danger" style="font-size:9px;">ALERTA 6–9</span>' : ''}
+                    ${c.cons ? `<span class="badge font-monospace" style="background:var(--mol-gold-soft);color:var(--mol-gold-dark);border:1px solid var(--mol-gold-border);">${esc(c.cons)}</span>` : ''}
+                  </div>
+                  <div class="fw-bold mt-1" style="font-size:13.5px;color:var(--mol-ink);">${esc(c.nome)}</div>
+                </div>
+                <div class="d-flex flex-column align-items-end gap-1 flex-shrink-0">
+                  <span class="badge font-monospace ${tm.badgeClass}">${Number(c.pts).toFixed(1)} pts</span>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2" style="font-size:11px;" onclick="event.stopPropagation();openCorban('${c.chave}','extrato')">Extrato</button>
+                    <button type="button" class="btn ${tm.isAlert ? 'btn-danger' : 'btn-outline-success'} btn-sm py-0 px-2" style="font-size:11px;" onclick="event.stopPropagation();openCorbanCardModal('${c.chave}')" title="Gerar Card WhatsApp"><i class="fa-brands fa-whatsapp"></i></button>
+                  </div>
+                </div>
+              </div>
+              <div class="mobile-card-metrics">
+                <div><div class="mobile-metric-lbl">Contas (s/c)</div><div class="mobile-metric-val">${c.ctaSemDep} / ${c.ctaComDep}</div></div>
+                <div><div class="mobile-metric-lbl">Consignado</div><div class="mobile-metric-val" style="color:var(--mol-gold-dark);">${brl(c.consig)}</div></div>
+                <div><div class="mobile-metric-lbl">Trx</div><div class="mobile-metric-val">${numFmt(c.trx)}</div></div>
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2 small no-print">
+        <div style="color:var(--mol-ink-muted);">Mostrando ${d.total === 0 ? 0 : d.start + 1}–${Math.min(d.total, d.start + d.perPage)} de ${d.total}</div>
+        <div class="btn-group btn-group-sm">
+          <button class="btn btn-outline-secondary" ${corbanPage <= 1 ? 'disabled' : ''} onclick="corbanPage--;render();">Anterior</button>
+          <button class="btn btn-outline-secondary" ${corbanPage >= d.totalPages ? 'disabled' : ''} onclick="corbanPage++;render();">Próxima</button>
+        </div>
+      </div>
+    `;
+  }
+  return `
+    <div class="mol-panel">
+      <div class="mol-panel-body p-2">
+        <div class="table-responsive" ${d.isVirtual ? 'id="corbanScrollBox" style="max-height:600px;overflow:auto;" onscroll="renderVirtualCorbanRows()"' : ''}>
+          ${corbanLegacyView ? `
+            <table class="table table-hover table-xs mb-0">
+              <thead ${d.isVirtual ? 'style="position:sticky;top:0;z-index:2;"' : ''}><tr><th>#</th>${th('tipo', 'Tipo')}${th('chave', 'Chave')}${th('nome', 'Nome Fantasia')}${th('ag', 'Ag')}${th('reg', 'Reg')}${th('ctaSemDep', 'Conta s/ dep.')}${th('ctaComDep', 'Conta c/ dep.')}${th('lime', 'LIME POS')}${th('cartao', 'Cartão')}${th('cesta', 'Cesta')}${th('credParc', 'Cred. Parc.')}${th('consig', 'Consig')}${th('micro', 'Micro')}${th('resid', 'Resid')}${th('vivaVida', 'Viva Vida')}${th('odonto', 'Odonto')}${th('trx', 'Trx')}${th('pts', 'Pts')}<th>Extrato / Card</th>${th('cons', 'Cons')}</tr></thead>
+              <tbody id="corbanTbody" onclick="handleCorbanTableClick(event)">
+                ${d.slice.length === 0 && !d.isVirtual ? '<tr><td colspan="21" class="text-center text-muted py-4">Nenhum correspondente encontrado com esses filtros.</td></tr>' : d.slice.map((c, i) => renderCorbanRow(c, d.start + i, true)).join('')}
+              </tbody>
+            </table>
+          ` : `
+            <table class="table table-hover table-xs mb-0">
+              <thead ${d.isVirtual ? 'style="position:sticky;top:0;z-index:2;"' : ''}>
+                <tr>
+                  <th>#</th>${th('tipo', 'Tipo')}${th('chave', 'Chave')}${th('nome', 'Nome Fantasia')}${th('ag', 'Ag')}${th('reg', 'Reg')}
+                  ${th('ctaSemDep', 'Conta s/ dep. 3 pts')}${th('ctaComDep', 'Conta c/ dep. 7 pts')}${th('cesta', 'Cesta 3 pts')}${th('cartao', 'Cartão emit. 1 pt')}${th('folha', 'Contas Folha 0 pts')}
+                  ${th('lime', 'Lime 1 pt/R$100')}${th('consig', 'Consig. 1 pt/R$1k')}${th('credParc', 'Cred. Parcel. 1 pt/R$500')}${th('consorcio', 'Consórcio 0 pts')}
+                  ${th('micro', 'Micro 1 pt')}${th('superProt', 'Super Prot. 0 pts')}${th('vivaVida', 'Viva Vida 2 pts')}${th('odonto', 'Odonto 2 pts')}${th('resid', 'Resid 2 pts')}
+                  ${th('segCartao', 'Seg. Cartão Déb. 1 pt')}${th('sorteExpr', 'Sorte Expr. 1 pt/R$50')}${th('trx', 'Trx')}${th('pts', 'Pts')}<th>Extrato / Card</th>${th('cons', 'Cons')}
+                </tr>
+              </thead>
+              <tbody id="corbanTbody" onclick="handleCorbanTableClick(event)">
+                ${d.slice.length === 0 && !d.isVirtual ? '<tr><td colspan="26" class="text-center text-muted py-4">Nenhum correspondente encontrado com esses filtros.</td></tr>' : d.slice.map((c, i) => renderCorbanRow(c, d.start + i, false)).join('')}
+              </tbody>
+            </table>
+          `}
+        </div>
+
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-3 px-2 pb-1 small no-print">
+          <div style="color:var(--mol-ink-muted);">Mostrando ${d.total === 0 ? 0 : d.start + 1} a ${Math.min(d.total, d.start + d.perPage)} de ${d.total} registros (página ${corbanPage} de ${d.totalPages})</div>
+          <div class="btn-group btn-group-sm">
+            <button class="btn btn-outline-secondary" ${corbanPage <= 1 ? 'disabled' : ''} onclick="corbanPage=1;render();">Primeira</button>
+            <button class="btn btn-outline-secondary" ${corbanPage <= 1 ? 'disabled' : ''} onclick="corbanPage--;render();">Anterior</button>
+            <button class="btn btn-outline-secondary" ${corbanPage >= d.totalPages ? 'disabled' : ''} onclick="corbanPage++;render();">Próxima</button>
+            <button class="btn btn-outline-secondary" ${corbanPage >= d.totalPages ? 'disabled' : ''} onclick="corbanPage=${d.totalPages};render();">Última</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function refreshCorbansResultsOnly() {
+  const d = buildPontosFilteredData();
+  const cntEl = document.getElementById('corbanTitleCount');
+  if (cntEl) cntEl.textContent = `(${d.total} de ${d.vis.corbans.length})`;
+  const chipsEl = document.getElementById('corbanActiveChipsWrap');
+  if (chipsEl) chipsEl.innerHTML = buildPontosChipsHtml(d.activeChips);
+  const bannerEl = document.getElementById('corbanTierBannerWrap');
+  if (bannerEl) bannerEl.innerHTML = buildPontosTierBannerHtml(d.total, d.vis);
+  const resEl = document.getElementById('corbanResultsWrap');
+  if (resEl) resEl.innerHTML = buildPontosResultsHtml(d);
+  const clrBtn = document.getElementById('corbanSearchClearBtn');
+  if (clrBtn) clrBtn.classList.toggle('d-none', !corbanFilters.q);
+  if (d.isVirtual) renderVirtualCorbanRows();
+}
+
+function onCorbanSearchInput(val) {
+  corbanFilters.q = val || '';
+  corbanPage = 1;
+  refreshCorbansResultsOnly();
+}
+
+function clearCorbanQueryInput() {
+  corbanFilters.q = '';
+  corbanPage = 1;
+  const inp = document.getElementById('corbanSearchInput');
+  if (inp) { inp.value = ''; inp.focus(); }
+  refreshCorbansResultsOnly();
+}
+
+function renderPontos() {
+  const d = buildPontosFilteredData();
+  const vis = d.vis;
   const consList = [...new Set(vis.corbans.map((c) => c.cons).filter(Boolean))].sort();
 
   return `
     <div class="exec-page-head">
       <div>
         <div class="dash-eyebrow">Gestão de Rede · Correspondentes</div>
-        <h2 class="dash-title">Gestão de Corbans (${total} de ${vis.corbans.length})</h2>
+        <h2 class="dash-title">Gestão de Corbans <span id="corbanTitleCount">(${d.total} de ${vis.corbans.length})</span></h2>
         <div class="dash-subtitle">${mobileListView === 'cards' ? 'Toque em um correspondente para ver cadastro, mapa, extrato e documentos.' : (corbanLegacyView ? 'Base completa: Encarteirados e transacionais (Visão clássica · 21 colunas)' : 'Visão detalhada com regras de pontuação por produto (26 colunas)')}</div>
       </div>
       <div class="d-flex flex-wrap align-items-center gap-2 no-print">
@@ -19492,9 +19984,10 @@ function renderPontos() {
             </select>
             <span>por página</span>
           </div>
-          <div class="input-group input-group-sm" style="flex:1;min-width:210px;max-width:340px;">
+          <div class="input-group input-group-sm" style="flex:1;min-width:200px;max-width:360px;">
             <span class="input-group-text"><i class="fa-solid fa-magnifying-glass"></i></span>
-            <input type="text" class="form-control" placeholder="Filtrar chave, nome, ag, cons..." value="${esc(corbanFilters.q)}" oninput="corbanFilters.q=this.value;corbanPage=1;render();" />
+            <input id="corbanSearchInput" type="text" class="form-control" placeholder="Buscar PACB, chave, nome, CNPJ, agência, cidade..." value="${esc(corbanFilters.q)}" oninput="onCorbanSearchInput(this.value)" />
+            <button id="corbanSearchClearBtn" type="button" class="btn btn-outline-secondary ${corbanFilters.q ? '' : 'd-none'}" onclick="clearCorbanQueryInput()" title="Limpar busca"><i class="fa-solid fa-xmark"></i></button>
           </div>
         </div>
 
@@ -19509,109 +20002,13 @@ function renderPontos() {
           </div>
         ` : ''}
 
-        ${activeChips.length ? `
-          <div class="filter-chip-bar">
-            <span class="small fw-bold text-muted me-1">Filtros ativos:</span>
-            ${activeChips.map(([k, lbl]) => `<span class="filter-chip" onclick="${k === 'priorityOnly' ? 'corbanFilters.priorityOnly=false' : `corbanFilters['${k}']='';${k === 'tier' ? 'corbanAlertMode=false;' : ''}`};corbanPage=1;render();">${esc(lbl)} <i class="fa-solid fa-xmark"></i></span>`).join('')}
-            <button type="button" class="btn btn-link btn-sm text-decoration-none p-0 ms-1" onclick="clearCorbanFilters()">Limpar tudo</button>
-          </div>
-        ` : ''}
+        <div id="corbanActiveChipsWrap">${buildPontosChipsHtml(d.activeChips)}</div>
       </div>
     </div>
 
-    ${(corbanFilters.tier && window.SamCards) ? window.SamCards.buildTierBannerHtml({
-      tierKey: corbanFilters.tier,
-      count: total,
-      refDateStr: vis.summary?.referenceDate,
-      onPrimaryClick: `openTierAutoCardModal('${corbanFilters.tier}')`,
-      onBatchClick: 'downloadFilteredPontosCardsBatch()',
-      onSecondaryClick: `navigate('cards',{tier:'${corbanFilters.tier}'})`
-    }) : ''}
+    <div id="corbanTierBannerWrap">${buildPontosTierBannerHtml(d.total, vis)}</div>
 
-    ${mobileListView === 'cards' ? `
-      <div class="mobile-card-list mb-3">
-        ${slice.length === 0 ? '<div class="mol-panel p-4 text-center text-muted">Nenhum correspondente encontrado com esses filtros.</div>' : slice.map((c) => {
-          const tm = window.SamCards ? window.SamCards.getScoreTierMeta(c.pts) : { tier: '0', isAlert: false, badgeClass: 'bg-secondary' };
-          const cardTierCls = `card-tier-${tm.tier === '10+' ? '10p' : tm.tier}`;
-          return `
-            <div class="mobile-entity-card ${cardTierCls}" onclick="openCorban('${c.chave}','detalhes')">
-              <div class="mobile-card-top">
-                <div style="min-width:0;">
-                  <div class="d-flex align-items-center gap-1 flex-wrap">
-                    <span class="badge ${c.tipo === 'E' ? 'bg-success-subtle text-success-emphasis' : 'bg-warning-subtle text-warning-emphasis'}">${c.tipo}</span>
-                    <span class="font-monospace fw-bold small">${c.chave}</span>
-                    <span class="small font-monospace" style="color:var(--mol-ink-muted);">· Ag. ${esc(c.ag)}</span>
-                    ${c.status === 'INATIVO' ? '<span class="badge bg-warning text-dark" style="font-size:9px;">INATIVO</span>' : ''}
-                    ${tm.isAlert ? '<span class="badge bg-danger" style="font-size:9px;">ALERTA 6–9</span>' : ''}
-                    ${c.cons ? `<span class="badge font-monospace" style="background:var(--mol-gold-soft);color:var(--mol-gold-dark);border:1px solid var(--mol-gold-border);">${esc(c.cons)}</span>` : ''}
-                  </div>
-                  <div class="fw-bold mt-1" style="font-size:13.5px;color:var(--mol-ink);">${esc(c.nome)}</div>
-                </div>
-                <div class="d-flex flex-column align-items-end gap-1 flex-shrink-0">
-                  <span class="badge font-monospace ${tm.badgeClass}">${Number(c.pts).toFixed(1)} pts</span>
-                  <div class="d-flex gap-1">
-                    <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2" style="font-size:11px;" onclick="event.stopPropagation();openCorban('${c.chave}','extrato')">Extrato</button>
-                    <button type="button" class="btn ${tm.isAlert ? 'btn-danger' : 'btn-outline-success'} btn-sm py-0 px-2" style="font-size:11px;" onclick="event.stopPropagation();openCorbanCardModal('${c.chave}')" title="Gerar Card WhatsApp"><i class="fa-brands fa-whatsapp"></i></button>
-                  </div>
-                </div>
-              </div>
-              <div class="mobile-card-metrics">
-                <div><div class="mobile-metric-lbl">Contas (s/c)</div><div class="mobile-metric-val">${c.ctaSemDep} / ${c.ctaComDep}</div></div>
-                <div><div class="mobile-metric-lbl">Consignado</div><div class="mobile-metric-val" style="color:var(--mol-gold-dark);">${brl(c.consig)}</div></div>
-                <div><div class="mobile-metric-lbl">Trx</div><div class="mobile-metric-val">${numFmt(c.trx)}</div></div>
-              </div>
-            </div>
-          `;
-        }).join('')}
-      </div>
-      <div class="d-flex flex-wrap justify-content-between align-items-center mb-2 small no-print">
-        <div style="color:var(--mol-ink-muted);">Mostrando ${total === 0 ? 0 : start + 1}–${Math.min(total, start + perPage)} de ${total}</div>
-        <div class="btn-group btn-group-sm">
-          <button class="btn btn-outline-secondary" ${corbanPage <= 1 ? 'disabled' : ''} onclick="corbanPage--;render();">Anterior</button>
-          <button class="btn btn-outline-secondary" ${corbanPage >= totalPages ? 'disabled' : ''} onclick="corbanPage++;render();">Próxima</button>
-        </div>
-      </div>
-    ` : `
-      <div class="mol-panel">
-        <div class="mol-panel-body p-2">
-          <div class="table-responsive" ${isVirtual ? 'id="corbanScrollBox" style="max-height:600px;overflow:auto;" onscroll="renderVirtualCorbanRows()"' : ''}>
-            ${corbanLegacyView ? `
-              <table class="table table-hover table-xs mb-0">
-                <thead ${isVirtual ? 'style="position:sticky;top:0;z-index:2;"' : ''}><tr><th>#</th>${th('tipo', 'Tipo')}${th('chave', 'Chave')}${th('nome', 'Nome Fantasia')}${th('ag', 'Ag')}${th('reg', 'Reg')}${th('ctaSemDep', 'Conta s/ dep.')}${th('ctaComDep', 'Conta c/ dep.')}${th('lime', 'LIME POS')}${th('cartao', 'Cartão')}${th('cesta', 'Cesta')}${th('credParc', 'Cred. Parc.')}${th('consig', 'Consig')}${th('micro', 'Micro')}${th('resid', 'Resid')}${th('vivaVida', 'Viva Vida')}${th('odonto', 'Odonto')}${th('trx', 'Trx')}${th('pts', 'Pts')}<th>Extrato / Card</th>${th('cons', 'Cons')}</tr></thead>
-                <tbody id="corbanTbody" onclick="handleCorbanTableClick(event)">
-                  ${slice.map((c, i) => renderCorbanRow(c, start + i, true)).join('')}
-                </tbody>
-              </table>
-            ` : `
-              <table class="table table-hover table-xs mb-0">
-                <thead ${isVirtual ? 'style="position:sticky;top:0;z-index:2;"' : ''}>
-                  <tr>
-                    <th>#</th>${th('tipo', 'Tipo')}${th('chave', 'Chave')}${th('nome', 'Nome Fantasia')}${th('ag', 'Ag')}${th('reg', 'Reg')}
-                    ${th('ctaSemDep', 'Conta s/ dep. 3 pts')}${th('ctaComDep', 'Conta c/ dep. 7 pts')}${th('cesta', 'Cesta 3 pts')}${th('cartao', 'Cartão emit. 1 pt')}${th('folha', 'Contas Folha 0 pts')}
-                    ${th('lime', 'Lime 1 pt/R$100')}${th('consig', 'Consig. 1 pt/R$1k')}${th('credParc', 'Cred. Parcel. 1 pt/R$500')}${th('consorcio', 'Consórcio 0 pts')}
-                    ${th('micro', 'Micro 1 pt')}${th('superProt', 'Super Prot. 0 pts')}${th('vivaVida', 'Viva Vida 2 pts')}${th('odonto', 'Odonto 2 pts')}${th('resid', 'Resid 2 pts')}
-                    ${th('segCartao', 'Seg. Cartão Déb. 1 pt')}${th('sorteExpr', 'Sorte Expr. 1 pt/R$50')}${th('trx', 'Trx')}${th('pts', 'Pts')}<th>Extrato / Card</th>${th('cons', 'Cons')}
-                  </tr>
-                </thead>
-                <tbody id="corbanTbody" onclick="handleCorbanTableClick(event)">
-                  ${slice.map((c, i) => renderCorbanRow(c, start + i, false)).join('')}
-                </tbody>
-              </table>
-            `}
-          </div>
-
-          <div class="d-flex flex-wrap justify-content-between align-items-center mt-3 px-2 pb-1 small no-print">
-            <div style="color:var(--mol-ink-muted);">Mostrando ${total === 0 ? 0 : start + 1} a ${Math.min(total, start + perPage)} de ${total} registros (página ${corbanPage} de ${totalPages})</div>
-            <div class="btn-group btn-group-sm">
-              <button class="btn btn-outline-secondary" ${corbanPage <= 1 ? 'disabled' : ''} onclick="corbanPage=1;render();">Primeira</button>
-              <button class="btn btn-outline-secondary" ${corbanPage <= 1 ? 'disabled' : ''} onclick="corbanPage--;render();">Anterior</button>
-              <button class="btn btn-outline-secondary" ${corbanPage >= totalPages ? 'disabled' : ''} onclick="corbanPage++;render();">Próxima</button>
-              <button class="btn btn-outline-secondary" ${corbanPage >= totalPages ? 'disabled' : ''} onclick="corbanPage=${totalPages};render();">Última</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    `}
+    <div id="corbanResultsWrap">${buildPontosResultsHtml(d)}</div>
   `;
 }
 
@@ -20022,10 +20419,10 @@ function toggleCorbanTask(chave, idx) {
 
 // ==================== CENTRAL DE CARDS (WHATSAPP, ALERTA 6-9 & CONSÓRCIO) ====================
 function getCardsScopeCorbans(vis, { ignoreTier = false, excludeEncerrado = false } = {}) {
-  const q = String(cardHubState.q || '').trim().toLowerCase();
+  const q = String(cardHubState.q || '').trim();
   return (vis?.corbans || []).filter((c) => {
     if (excludeEncerrado && c.status === 'ENCERRADO') return false;
-    if (q && !(c.chave + ' ' + c.nome + ' ' + c.ag + ' ' + c.reg + ' ' + c.cons + ' ' + (c.cidade || '')).toLowerCase().includes(q)) return false;
+    if (q && !corbanMatchesQuery(c, q)) return false;
     if (cardHubState.ag && String(c.ag) !== String(cardHubState.ag)) return false;
     if (cardHubState.cons && String(c.cons) !== String(cardHubState.cons)) return false;
     if (!ignoreTier && cardHubState.tier && window.SamCards) {
@@ -20150,6 +20547,74 @@ function drawStudioCanvas(mode) {
   }
 }
 
+function buildCardsHubListData(vis) {
+  const v = vis || getVisibleData();
+  const SC = window.SamCards;
+  const allPool = v.corbans || [];
+  const filtered = sortByCol(getCardsFilteredCorbans(v), 'chave', 'asc');
+  const perPage = 20;
+  const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
+  if (cardHubState.page > totalPages) cardHubState.page = 1;
+  const start = (cardHubState.page - 1) * perPage;
+  const pageItems = filtered.slice(start, start + perPage);
+  return { vis: v, SC, allPool, filtered, perPage, totalPages, start, pageItems };
+}
+
+function buildCardsHubCorbanListHtml(d) {
+  if (d.pageItems.length === 0) {
+    return '<div class="p-3 text-center small text-muted">Nenhum correspondente encontrado com esses filtros.</div>';
+  }
+  const selChave = String(cardHubState.selectedChave || '');
+  return d.pageItems.map((c) => {
+    const tm = d.SC.getScoreTierMeta(c.pts);
+    const tCss = tm.tier === '10+' ? 'tier-10p' : `tier-${tm.tier}`;
+    const active = selChave && String(selChave) === String(c.chave);
+    return `
+      <div class="cards-corban-item ${tCss} ${active ? 'active' : ''}" onclick="selectHubCorban('${esc(c.chave)}')">
+        <div class="d-flex justify-content-between align-items-start gap-2">
+          <div style="min-width:0;">
+            <div class="d-flex align-items-center gap-1 flex-wrap">
+              <span class="font-monospace fw-bold small">${esc(c.chave)}</span>
+              ${c.pacb ? `<span class="badge bg-info-subtle text-info-emphasis font-monospace" style="font-size:9px;">PACB ${esc(c.pacb)}</span>` : ''}
+              <span class="small text-muted font-monospace">· Ag. ${esc(c.ag)}</span>
+              ${c.cons ? `<span class="badge bg-light text-dark border" style="font-size:9.5px;">${esc(c.cons)}</span>` : ''}
+            </div>
+            <div class="fw-bold small text-truncate mt-1" style="color:var(--mol-ink);">${esc(c.nome)}</div>
+            <div style="font-size:10.5px;color:var(--mol-ink-muted);">${esc(c.cidade || '')}${c.uf ? '/' + esc(c.uf) : ''} · ${c.trx} trx</div>
+          </div>
+          <span class="badge font-monospace flex-shrink-0 ${tm.badgeClass}">${Number(c.pts).toFixed(1)} pts</span>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function buildCardsHubPaginationHtml(d) {
+  return `
+    <span class="text-muted">${d.filtered.length === 0 ? 0 : d.start + 1}–${Math.min(d.filtered.length, d.start + d.perPage)} de ${d.filtered.length}</span>
+    <div class="btn-group btn-group-sm">
+      <button type="button" class="btn btn-outline-secondary" ${cardHubState.page <= 1 ? 'disabled' : ''} onclick="cardHubState.page--;refreshCardsHubListOnly();">Ant.</button>
+      <button type="button" class="btn btn-outline-secondary" ${cardHubState.page >= d.totalPages ? 'disabled' : ''} onclick="cardHubState.page++;refreshCardsHubListOnly();">Próx.</button>
+    </div>
+  `;
+}
+
+function refreshCardsHubListOnly() {
+  const d = buildCardsHubListData();
+  const titleCnt = document.getElementById('cardsHubTitleCount');
+  if (titleCnt) titleCnt.textContent = `(${d.filtered.length} de ${d.allPool.length} correspondentes)`;
+  const headCnt = document.getElementById('cardsHubCountLabel');
+  if (headCnt) headCnt.innerHTML = `<i class="fa-solid fa-users me-2 text-primary"></i>Base de Correspondentes (${d.filtered.length})`;
+  const pageLbl = document.getElementById('cardsHubPageLabel');
+  if (pageLbl) pageLbl.textContent = `Pág. ${cardHubState.page}/${d.totalPages}`;
+  const listEl = document.getElementById('cardsHubCorbanList');
+  if (listEl) listEl.innerHTML = buildCardsHubCorbanListHtml(d);
+  const pagEl = document.getElementById('cardsHubPaginationWrap');
+  if (pagEl) pagEl.innerHTML = buildCardsHubPaginationHtml(d);
+  const clrBtn = document.getElementById('cardsHubSearchClearBtn');
+  if (clrBtn) clrBtn.classList.toggle('d-none', !cardHubState.q);
+}
+
 function renderCardsHub() {
   const vis = getVisibleData();
   const SC = window.SamCards;
@@ -20168,12 +20633,8 @@ function renderCardsHub() {
   const gCnt6a9 = scopeNonEnc.filter((c) => SC.getScoreTier(c.pts) === '6-9').length;
   const gCnt10p = scopeNonEnc.filter((c) => SC.getScoreTier(c.pts) === '10+').length;
 
-  const filtered = sortByCol(getCardsFilteredCorbans(vis), 'chave', 'asc');
-  const perPage = 20;
-  const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
-  if (cardHubState.page > totalPages) cardHubState.page = 1;
-  const start = (cardHubState.page - 1) * perPage;
-  const pageItems = filtered.slice(start, start + perPage);
+  const d = buildCardsHubListData(vis);
+  const filtered = d.filtered;
 
   let selCorban = filtered.find((c) => String(c.chave) === String(cardHubState.selectedChave));
   if (!selCorban) {
@@ -20200,7 +20661,7 @@ function renderCardsHub() {
     <div class="exec-page-head">
       <div>
         <div class="dash-eyebrow">Comunicação Direta &amp; Estratégica · WhatsApp</div>
-        <h2 class="dash-title">Central de Cards &amp; Consórcio (${filtered.length} de ${cntAll} correspondentes)</h2>
+        <h2 class="dash-title">Central de Cards &amp; Consórcio <span id="cardsHubTitleCount">(${filtered.length} de ${cntAll} correspondentes)</span></h2>
         <div class="dash-subtitle">Acesse qualquer correspondente da base, escolha entre 26 cards empresariais (Contas, LIME, Consignados, Cartões, Sorte Expressa, Microsseguros, Consórcio, Serena) e dispare diariamente via WhatsApp.</div>
       </div>
       <div class="d-flex flex-wrap gap-2 no-print">
@@ -20256,8 +20717,8 @@ function renderCardsHub() {
         </div>
         <div class="input-group input-group-sm">
           <span class="input-group-text"><i class="fa-solid fa-magnifying-glass"></i></span>
-          <input id="cardsHubSearch" type="text" class="form-control" placeholder="Buscar qualquer correspondente por chave, nome fantasia, agência, cidade ou consultor..." value="${esc(cardHubState.q)}" oninput="handleCardsHubSearch(this)" />
-          ${cardHubState.q ? `<button type="button" class="btn btn-outline-secondary" onclick="cardHubState.q='';cardHubState.page=1;render();">Limpar</button>` : ''}
+          <input id="cardsHubSearch" type="text" class="form-control" placeholder="Buscar por PACB, chave, nome fantasia, agência, cidade ou consultor..." value="${esc(cardHubState.q)}" oninput="handleCardsHubSearch(this)" />
+          <button id="cardsHubSearchClearBtn" type="button" class="btn btn-outline-secondary ${cardHubState.q ? '' : 'd-none'}" onclick="clearCardsHubSearch()">Limpar</button>
         </div>
       </div>
     </div>
@@ -20265,39 +20726,15 @@ function renderCardsHub() {
     <div class="cards-hub-layout">
       <div class="mol-panel mb-0">
         <div class="mol-panel-head">
-          <span><i class="fa-solid fa-users me-2 text-primary"></i>Base de Correspondentes (${filtered.length})</span>
-          <span class="small text-muted font-monospace">Pág. ${cardHubState.page}/${totalPages}</span>
+          <span id="cardsHubCountLabel"><i class="fa-solid fa-users me-2 text-primary"></i>Base de Correspondentes (${filtered.length})</span>
+          <span id="cardsHubPageLabel" class="small text-muted font-monospace">Pág. ${cardHubState.page}/${d.totalPages}</span>
         </div>
         <div class="mol-panel-body p-2">
           <div class="cards-corban-list" id="cardsHubCorbanList">
-            ${pageItems.length === 0 ? '<div class="p-3 text-center small text-muted">Nenhum correspondente encontrado com esses filtros.</div>' : pageItems.map((c) => {
-              const tm = SC.getScoreTierMeta(c.pts);
-              const tCss = tm.tier === '10+' ? 'tier-10p' : `tier-${tm.tier}`;
-              const active = selCorban && String(selCorban.chave) === String(c.chave);
-              return `
-                <div class="cards-corban-item ${tCss} ${active ? 'active' : ''}" onclick="selectHubCorban('${esc(c.chave)}')">
-                  <div class="d-flex justify-content-between align-items-start gap-2">
-                    <div style="min-width:0;">
-                      <div class="d-flex align-items-center gap-1 flex-wrap">
-                        <span class="font-monospace fw-bold small">${esc(c.chave)}</span>
-                        <span class="small text-muted font-monospace">· Ag. ${esc(c.ag)}</span>
-                        ${c.cons ? `<span class="badge bg-light text-dark border" style="font-size:9.5px;">${esc(c.cons)}</span>` : ''}
-                      </div>
-                      <div class="fw-bold small text-truncate mt-1" style="color:var(--mol-ink);">${esc(c.nome)}</div>
-                      <div style="font-size:10.5px;color:var(--mol-ink-muted);">${esc(c.cidade || '')}${c.uf ? '/' + esc(c.uf) : ''} · ${c.trx} trx</div>
-                    </div>
-                    <span class="badge font-monospace flex-shrink-0 ${tm.badgeClass}">${Number(c.pts).toFixed(1)} pts</span>
-                  </div>
-                </div>
-              `;
-            }).join('')}
+            ${buildCardsHubCorbanListHtml(d)}
           </div>
-          <div class="d-flex justify-content-between align-items-center mt-2 pt-2 border-top small no-print">
-            <span class="text-muted">${filtered.length === 0 ? 0 : start + 1}–${Math.min(filtered.length, start + perPage)} de ${filtered.length}</span>
-            <div class="btn-group btn-group-sm">
-              <button type="button" class="btn btn-outline-secondary" ${cardHubState.page <= 1 ? 'disabled' : ''} onclick="cardHubState.page--;render();">Ant.</button>
-              <button type="button" class="btn btn-outline-secondary" ${cardHubState.page >= totalPages ? 'disabled' : ''} onclick="cardHubState.page++;render();">Próx.</button>
-            </div>
+          <div id="cardsHubPaginationWrap" class="d-flex justify-content-between align-items-center mt-2 pt-2 border-top small no-print">
+            ${buildCardsHubPaginationHtml(d)}
           </div>
         </div>
       </div>
@@ -20320,15 +20757,17 @@ function renderCardsHub() {
 }
 
 function handleCardsHubSearch(inp) {
-  const pos = inp.selectionStart ?? inp.value.length;
   cardHubState.q = inp.value;
   cardHubState.page = 1;
-  render();
-  const next = document.getElementById('cardsHubSearch');
-  if (next) {
-    next.focus();
-    try { next.setSelectionRange(pos, pos); } catch {}
-  }
+  refreshCardsHubListOnly();
+}
+
+function clearCardsHubSearch() {
+  cardHubState.q = '';
+  cardHubState.page = 1;
+  const inp = document.getElementById('cardsHubSearch');
+  if (inp) { inp.value = ''; inp.focus(); }
+  refreshCardsHubListOnly();
 }
 
 function selectHubCorban(chave) {
@@ -20888,6 +21327,68 @@ function previewDoc(chave, title) {
 }
 
 // ==================== RELATÓRIOS ====================
+function buildReportAnalysisData(vis) {
+  const v = vis || getVisibleData();
+  const isContas = reportView === 'analisecontas';
+  const obj = isContas ? v.analiseContas : v.analiseNegocios;
+  const pacbMap = getPacbByChaveMap(v);
+  const q = normSearchStr(reportFilter);
+  const fRows = obj.rows.filter((r) => {
+    if (!q) return true;
+    const pacb = r.pacb || pacbMap.get(String(r.chave)) || '';
+    const hay = normSearchStr(`${r.chave} ${pacb} ${r.nome} ${r.ag} ${r.cons}`);
+    return q.split(/\s+/).every((tok) => hay.includes(tok));
+  });
+  const perPage = reportLen === 'TODOS' ? Math.max(1, fRows.length) : Number(reportLen);
+  const totalPages = Math.max(1, Math.ceil(fRows.length / perPage));
+  if (reportPage > totalPages) reportPage = 1;
+  const start = (reportPage - 1) * perPage;
+  const slice = fRows.slice(start, start + perPage);
+  return { isContas, obj, fRows, perPage, totalPages, start, slice };
+}
+
+function buildReportAnalysisResultsHtml(d) {
+  return `
+    <div class="table-responsive"><table class="table table-xs table-hover mb-0">
+      <thead><tr><th>#</th><th>Chave</th><th>Nome</th><th>Ag</th><th class="text-end">${d.isContas ? 'Contas até 31/out/26' : 'Negócios até 31/out/26'}</th>${d.isContas ? '<th class="text-end">Pontuação</th>' : ''}<th>Extrato</th><th>Consultor</th></tr></thead>
+      <tbody>
+        ${d.slice.length === 0 ? `<tr><td colspan="${d.isContas ? 8 : 7}" class="text-center text-muted py-3">Nenhum registro encontrado.</td></tr>` : d.slice.map((r, i) => `
+          <tr>
+            <td>${d.start + i + 1}</td>
+            <td class="font-monospace fw-bold">${r.chave}</td>
+            <td><a href="#" class="mol-link text-decoration-none" onclick="event.preventDefault();openCorban('${r.chave}')">${esc(r.nome)}</a></td>
+            <td><a href="#" class="mol-link text-decoration-none" onclick="event.preventDefault();openAgency('${r.ag}')">${r.ag}</a></td>
+            <td class="text-end fw-bold">${d.isContas ? r.contasOut : r.negOut}</td>
+            ${d.isContas ? `<td class="text-end">${Number(r.pts).toFixed(1)}</td>` : ''}
+            <td><button class="btn btn-outline-primary btn-sm py-0 px-2" onclick="openCorban('${r.chave}','extrato')"><i class="fa-solid fa-file-lines"></i></button></td>
+            <td>${esc(r.cons)}</td>
+          </tr>
+        `).join('')}
+      </tbody>
+    </table></div>
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-2 small no-print">
+      <span>Mostrando ${d.fRows.length === 0 ? 0 : d.start + 1} a ${Math.min(d.fRows.length, d.start + d.perPage)} de ${d.fRows.length}</span>
+      <div class="btn-group btn-group-sm">
+        <button class="btn btn-outline-secondary" ${reportPage <= 1 ? 'disabled' : ''} onclick="reportPage--;refreshReportResultsOnly();">Anterior</button>
+        <button class="btn btn-outline-secondary" ${reportPage >= d.totalPages ? 'disabled' : ''} onclick="reportPage++;refreshReportResultsOnly();">Próxima</button>
+      </div>
+    </div>
+  `;
+}
+
+function refreshReportResultsOnly() {
+  const wrap = document.getElementById('reportResultsWrap');
+  if (!wrap) return;
+  const d = buildReportAnalysisData();
+  wrap.innerHTML = buildReportAnalysisResultsHtml(d);
+}
+
+function onReportSearchInput(val) {
+  reportFilter = val || '';
+  reportPage = 1;
+  refreshReportResultsOnly();
+}
+
 function renderRelatorios() {
   const vis = getVisibleData();
   if (reportView === 'hub') {
@@ -21073,14 +21574,9 @@ function renderRelatorios() {
     `;
   }
 
-  const isContas = reportView === 'analisecontas';
-  const obj = isContas ? vis.analiseContas : vis.analiseNegocios;
-  const fRows = obj.rows.filter((r) => (r.chave + ' ' + r.nome + ' ' + r.ag + ' ' + r.cons).toLowerCase().includes(reportFilter.toLowerCase()));
-  const perPage = reportLen === 'TODOS' ? Math.max(1, fRows.length) : Number(reportLen);
-  const totalPages = Math.max(1, Math.ceil(fRows.length / perPage));
-  if (reportPage > totalPages) reportPage = 1;
-  const start = (reportPage - 1) * perPage;
-  const slice = fRows.slice(start, start + perPage);
+  const d = buildReportAnalysisData(vis);
+  const isContas = d.isContas;
+  const obj = d.obj;
   const maxConsQtd = Math.max(1, ...(obj.porConsultor || []).map((x) => Number(x.qtd) || 0));
 
   return backBar(isContas ? `Análise de Contas · ${obj.total}` : `Análise de Negócios · ${obj.total}`, 'Análises Comparativas') + `
@@ -21089,40 +21585,20 @@ function renderRelatorios() {
       <div class="col-lg-8">
         <div class="mol-panel mb-0">
           <div class="mol-panel-body">
-            <div class="d-flex flex-wrap justify-content-between gap-2 mb-2 small no-print">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2 small no-print">
               <div class="d-flex align-items-center gap-2">
                 <span>Mostrar</span>
-                <select class="form-select form-select-sm w-auto" onchange="reportLen=this.value;reportPage=1;render();">
+                <select class="form-select form-select-sm w-auto" onchange="reportLen=this.value;reportPage=1;refreshReportResultsOnly();">
                   ${[15, 25, 50, 100, 'TODOS'].map((v) => `<option value="${v}" ${String(reportLen) === String(v) ? 'selected' : ''}>${v}</option>`).join('')}
                 </select>
                 <span>por página</span>
               </div>
-              <input type="text" class="form-control form-control-sm w-auto" placeholder="Filtrar..." value="${esc(reportFilter)}" oninput="reportFilter=this.value;reportPage=1;render();" />
-            </div>
-            <div class="table-responsive"><table class="table table-xs table-hover mb-0">
-              <thead><tr><th>#</th><th>Chave</th><th>Nome</th><th>Ag</th><th class="text-end">${isContas ? 'Contas até 31/out/26' : 'Negócios até 31/out/26'}</th>${isContas ? '<th class="text-end">Pontuação</th>' : ''}<th>Extrato</th><th>Consultor</th></tr></thead>
-              <tbody>
-                ${slice.length === 0 ? `<tr><td colspan="${isContas ? 8 : 7}" class="text-center text-muted py-3">Nenhum registro encontrado.</td></tr>` : slice.map((r, i) => `
-                  <tr>
-                    <td>${start + i + 1}</td>
-                    <td class="font-monospace fw-bold">${r.chave}</td>
-                    <td><a href="#" class="mol-link text-decoration-none" onclick="event.preventDefault();openCorban('${r.chave}')">${esc(r.nome)}</a></td>
-                    <td><a href="#" class="mol-link text-decoration-none" onclick="event.preventDefault();openAgency('${r.ag}')">${r.ag}</a></td>
-                    <td class="text-end fw-bold">${isContas ? r.contasOut : r.negOut}</td>
-                    ${isContas ? `<td class="text-end">${Number(r.pts).toFixed(1)}</td>` : ''}
-                    <td><button class="btn btn-outline-primary btn-sm py-0 px-2" onclick="openCorban('${r.chave}','extrato')"><i class="fa-solid fa-file-lines"></i></button></td>
-                    <td>${esc(r.cons)}</td>
-                  </tr>
-                `).join('')}
-              </tbody>
-            </table></div>
-            <div class="d-flex justify-content-between align-items-center mt-2 small no-print">
-              <span>Mostrando ${fRows.length === 0 ? 0 : start + 1} a ${Math.min(fRows.length, start + perPage)} de ${fRows.length}</span>
-              <div class="btn-group btn-group-sm">
-                <button class="btn btn-outline-secondary" ${reportPage <= 1 ? 'disabled' : ''} onclick="reportPage--;render();">Anterior</button>
-                <button class="btn btn-outline-secondary" ${reportPage >= totalPages ? 'disabled' : ''} onclick="reportPage++;render();">Próxima</button>
+              <div class="input-group input-group-sm" style="min-width:190px;max-width:300px;flex:1;">
+                <span class="input-group-text"><i class="fa-solid fa-magnifying-glass"></i></span>
+                <input id="reportSearchInput" type="text" class="form-control" placeholder="Buscar PACB, chave, nome, ag..." value="${esc(reportFilter)}" oninput="onReportSearchInput(this.value)" />
               </div>
             </div>
+            <div id="reportResultsWrap">${buildReportAnalysisResultsHtml(d)}</div>
           </div>
         </div>
       </div>
@@ -22633,7 +23109,17 @@ bootstrapApp();
   <script>
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
+        navigator.serviceWorker.register('./sw.js').then((reg) => {
+          try { reg.update(); } catch {}
+        }).catch(() => {});
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+          try {
+            if (!sessionStorage.getItem('sam_sw_reloaded_620')) {
+              sessionStorage.setItem('sam_sw_reloaded_620', '1');
+              location.reload();
+            }
+          } catch {}
+        });
       });
     }
   </script>
