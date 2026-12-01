@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>SAM Assessoria e Treinamentos · Executive Suite 7.2</title>
+  <title>SAM Assessoria e Treinamentos · Executive Suite 7.3</title>
   <meta name="description" content="SAM Assessoria e Treinamentos — Plataforma executiva de gestão de rede, agências, corbans, indicadores e relatórios." />
   <meta name="theme-color" content="#090c13" />
   <link rel="canonical" href="https://www.samassessoria.com.br/" />
@@ -5336,13 +5336,13 @@ html, body {
         </svg>
 
         <div class="auth-hero-content">
-          <div class="auth-ceo-kicker"><i class="fa-solid fa-crown"></i>COMANDO EXECUTIVO C-SUITE · SAM 7.2</div>
+          <div class="auth-ceo-kicker"><i class="fa-solid fa-crown"></i>COMANDO EXECUTIVO C-SUITE · SAM 7.3</div>
           <div class="auth-brand-row">
             <div class="sam-logo-pill-hero">
               <img data-sam-logo="full" alt="SAM Assessoria e Treinamento" />
             </div>
             <div>
-              <div class="auth-brand-title">EXECUTIVE SUITE <span class="brand-exec-pill ms-1">Web 7.2</span></div>
+              <div class="auth-brand-title">EXECUTIVE SUITE <span class="brand-exec-pill ms-1">Web 7.3</span></div>
               <div class="auth-brand-sub">Presidência &amp; Gestão de Rede Expresso · www.samassessoria.com.br</div>
             </div>
           </div>
@@ -5395,7 +5395,7 @@ html, body {
         <div class="mb-3">
           <img data-sam-logo="full" class="sam-logo-pill-form" alt="SAM Assessoria e Treinamento" />
           <div class="auth-vault-badge"><i class="fa-solid fa-shield-halved"></i>ACESSO EXECUTIVO PROTEGIDO</div>
-          <h4 class="fw-bold mb-1" style="color:var(--mol-ink);letter-spacing:-.025em;">Portal Executivo SAM 7.2</h4>
+          <h4 class="fw-bold mb-1" style="color:var(--mol-ink);letter-spacing:-.025em;">Portal Executivo SAM 7.3</h4>
           <p class="small mb-0" style="color:var(--mol-ink-muted);">Informe seu e-mail, login ou credencial de convidado para entrar.</p>
         </div>
 
@@ -5519,7 +5519,7 @@ html, body {
             <div class="sam-logo-pill-hero sm"><img data-sam-logo="full" alt="SAM Assessoria e Treinamento" /></div>
             <div>
               <div class="auth-brand-title">RECUPERAÇÃO SEGURA</div>
-              <div class="auth-brand-sub">Validação Cadastral Obrigatória · SAM 7.2</div>
+              <div class="auth-brand-sub">Validação Cadastral Obrigatória · SAM 7.3</div>
             </div>
           </div>
           <h2 class="auth-hero-headline" style="font-size:21px;">Valide sua <em>identidade</em> para redefinir.</h2>
@@ -5596,7 +5596,7 @@ html, body {
         <div class="mol-sidebar-top">
           <div class="mol-brand-inline">
             <div class="sam-logo-pill-sidebar"><img data-sam-logo="full" alt="SAM Assessoria e Treinamento" /></div>
-            <span class="brand-exec-pill">7.2</span>
+            <span class="brand-exec-pill">7.3</span>
           </div>
           <button class="btn btn-sm text-white-50 border-0 p-1" onclick="toggleSidebar()" title="Recolher menu"><i class="fa-solid fa-angles-left"></i></button>
         </div>
@@ -5679,7 +5679,7 @@ html, body {
         </button>
         <div class="sidebar-status-line">
           <span><span class="status-live-dot me-1"></span>Nuvem Ativa</span>
-          <span style="font-family:var(--mol-font-mono);font-size:10px;">SAM v7.2</span>
+          <span style="font-family:var(--mol-font-mono);font-size:10px;">SAM v7.3</span>
         </div>
       </div>
     </aside>
@@ -5756,7 +5756,7 @@ html, body {
           <button id="topbarThemeBtn" class="exec-icon-btn" onclick="toggleTheme()" title="Alternar Tema">
             <i class="fa-solid fa-moon"></i>
           </button>
-          <button class="exec-pill-btn text-danger" onclick="exportScreenPdf()" title="Salvar tela em PDF">
+          <button id="topbarPdfBtn" class="exec-pill-btn text-danger" onclick="exportScreenPdf()" title="Salvar tela em PDF">
             <i class="fa-solid fa-file-pdf"></i><span class="d-none d-lg-inline">PDF</span>
           </button>
 
@@ -5773,8 +5773,8 @@ html, body {
               <li id="dropdownChangePassLi"><button class="dropdown-item" onclick="openChangePasswordModal()"><i class="fa-solid fa-key me-2 text-warning"></i>Alterar Minha Senha</button></li>
               <li><button class="dropdown-item" onclick="toggleTheme()"><i class="fa-solid fa-circle-half-stroke me-2" style="color:var(--mol-gold-dark);"></i>Alternar Tema Claro/Escuro</button></li>
               <li><button class="dropdown-item" onclick="navigate('upload')"><i class="fa-solid fa-file-excel me-2 text-success"></i>Importar Planilha &amp; Backups</button></li>
-              <li><button class="dropdown-item" onclick="exportScreenPdf()"><i class="fa-solid fa-file-pdf me-2 text-danger"></i>Exportar Tela em PDF</button></li>
-              <li><button class="dropdown-item" onclick="exportJsonBackup()"><i class="fa-solid fa-download me-2"></i>Exportar Backup (.json)</button></li>
+              <li id="dropdownPdfLi"><button class="dropdown-item" onclick="exportScreenPdf()"><i class="fa-solid fa-file-pdf me-2 text-danger"></i>Exportar Tela em PDF</button></li>
+              <li id="dropdownExportJsonLi"><button class="dropdown-item" onclick="exportJsonBackup()"><i class="fa-solid fa-download me-2"></i>Exportar Backup (.json)</button></li>
               <li id="resetSeedMenuLi"><button class="dropdown-item text-danger" onclick="resetDefaultDB()"><i class="fa-solid fa-rotate-left me-2"></i>Restaurar Dados Originais</button></li>
               <li><hr class="dropdown-divider" /></li>
               <li><button class="dropdown-item fw-bold text-danger" onclick="logout()"><i class="fa-solid fa-right-from-bracket me-2"></i>Trocar Usuário / Sair</button></li>
@@ -5818,7 +5818,7 @@ html, body {
     <div class="mol-sheet-handle"></div>
     <div class="d-flex justify-content-between align-items-center mb-2">
       <div>
-        <div class="dash-eyebrow mb-0">Menu Completo · SAM 7.2</div>
+        <div class="dash-eyebrow mb-0">Menu Completo · SAM 7.3</div>
         <h6 class="fw-bold mb-0">Todas as Abas do Sistema</h6>
       </div>
       <button class="btn btn-sm btn-outline-secondary" onclick="closeMobileSheets()"><i class="fa-solid fa-xmark"></i></button>
@@ -5898,7 +5898,7 @@ html, body {
         <span class="sheet-tile-icon" style="background:var(--mol-crimson-soft);color:var(--mol-crimson);"><i class="fa-solid fa-arrows-rotate"></i></span>
         <div><div class="fw-bold small">Alertas CERT (<span id="sheetCertCount">0</span>)</div><div style="font-size:10.5px;color:var(--mol-ink-muted);">Certificações</div></div>
       </button>
-      <button class="sheet-action-tile" onclick="closeMobileSheets();exportScreenPdf()">
+      <button id="sheetPdfTile" class="sheet-action-tile" onclick="closeMobileSheets();exportScreenPdf()">
         <span class="sheet-tile-icon text-danger" style="background:var(--mol-crimson-soft);"><i class="fa-solid fa-file-pdf"></i></span>
         <div><div class="fw-bold small">Gerar PDF</div><div style="font-size:10.5px;color:var(--mol-ink-muted);">Imprimir / salvar</div></div>
       </button>
@@ -5922,7 +5922,7 @@ html, body {
       <button id="sheetWhatsappBtn" class="btn btn-outline-success text-start" onclick="closeMobileSheets();openMyWhatsappPrompt()"><i class="fa-brands fa-whatsapp me-2"></i>Meu WhatsApp nos Cards</button>
       <button id="sheetChangePassBtn" class="btn btn-outline-primary text-start" onclick="closeMobileSheets();openChangePasswordModal()"><i class="fa-solid fa-key me-2 text-warning"></i>Alterar Minha Senha</button>
       <button class="btn btn-outline-secondary text-start" onclick="toggleTheme()"><i class="fa-solid fa-circle-half-stroke me-2"></i>Alternar Tema Claro / Escuro</button>
-      <button class="btn btn-outline-secondary text-start" onclick="closeMobileSheets();exportJsonBackup()"><i class="fa-solid fa-download me-2"></i>Exportar Backup (.json)</button>
+      <button id="sheetExportJsonBtn" class="btn btn-outline-secondary text-start" onclick="closeMobileSheets();exportJsonBackup()"><i class="fa-solid fa-download me-2"></i>Exportar Backup (.json)</button>
       <button id="sheetResetTile" class="btn btn-outline-danger text-start" onclick="closeMobileSheets();resetDefaultDB()"><i class="fa-solid fa-rotate-left me-2"></i>Restaurar Dados Originais</button>
       <button class="btn btn-danger fw-bold mt-1" onclick="closeMobileSheets();logout()"><i class="fa-solid fa-right-from-bracket me-2"></i>Trocar Usuário / Sair</button>
     </div>
@@ -5960,8 +5960,8 @@ html, body {
         </div>
         <div class="modal-body" id="docModalBody"></div>
         <div class="modal-footer py-2 no-print" id="docModalFooter">
-          <button class="btn btn-sm btn-danger" onclick="exportScreenPdf()"><i class="fa-solid fa-file-pdf me-1"></i>PDF</button>
-          <button class="btn btn-sm btn-primary" onclick="printCurrentScreen()"><i class="fa-solid fa-print me-1"></i>Imprimir</button>
+          <button id="docModalPdfBtn" class="btn btn-sm btn-danger" onclick="exportScreenPdf()"><i class="fa-solid fa-file-pdf me-1"></i>PDF</button>
+          <button id="docModalPrintBtn" class="btn btn-sm btn-primary" onclick="printCurrentScreen()"><i class="fa-solid fa-print me-1"></i>Imprimir</button>
           <button class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Fechar</button>
         </div>
       </div>
@@ -16060,6 +16060,13 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     return false;
   }
 
+  function guardExport(label) {
+    if (typeof global.guardGuestExport === 'function') {
+      return global.guardGuestExport(label);
+    }
+    return isReadOnly();
+  }
+
   function ensureOpsCollections(targetDb) {
     if (!targetDb || typeof targetDb !== 'object') return false;
     let dirty = false;
@@ -16598,10 +16605,12 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
         </div>
         <div class="d-flex flex-wrap gap-2 no-print">
           <button type="button" class="btn btn-sm btn-outline-primary" onclick="navigate('checkin')"><i class="fa-solid fa-clipboard-check me-1"></i>Lote de Prioritários</button>
-          <button type="button" class="btn btn-sm btn-outline-success" onclick="openMergeCloudBackupPicker?.()"><i class="fa-solid fa-cloud-arrow-up me-1"></i>Mesclar Backup (.json)</button>
-          <button type="button" class="btn btn-sm btn-outline-secondary" onclick="SamOps.exportCheckinOpCsv()"><i class="fa-solid fa-file-csv me-1"></i>Exportar CSV</button>
-          <button type="button" class="btn btn-sm btn-outline-danger" onclick="exportScreenPdf()"><i class="fa-solid fa-file-pdf me-1"></i>PDF</button>
-          <button type="button" class="btn btn-sm btn-primary" onclick="printCurrentScreen()"><i class="fa-solid fa-print me-1"></i>Imprimir</button>
+          ${isReadOnly() ? '' : `
+            <button type="button" class="btn btn-sm btn-outline-success" onclick="openMergeCloudBackupPicker?.()"><i class="fa-solid fa-cloud-arrow-up me-1"></i>Mesclar Backup (.json)</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary" onclick="SamOps.exportCheckinOpCsv()"><i class="fa-solid fa-file-csv me-1"></i>Exportar CSV</button>
+            <button type="button" class="btn btn-sm btn-outline-danger" onclick="exportScreenPdf()"><i class="fa-solid fa-file-pdf me-1"></i>PDF</button>
+            <button type="button" class="btn btn-sm btn-primary" onclick="printCurrentScreen()"><i class="fa-solid fa-print me-1"></i>Imprimir</button>
+          `}
         </div>
       </div>
 
@@ -17222,10 +17231,12 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
             <button type="button" class="btn btn-sm btn-outline-light" ${lb.idx <= 0 ? 'disabled' : ''} onclick="SamOps.stepLightbox(-1)"><i class="fa-solid fa-chevron-left me-1"></i>Anterior</button>
             <button type="button" class="btn btn-sm btn-outline-light" ${lb.idx >= photos.length - 1 ? 'disabled' : ''} onclick="SamOps.stepLightbox(1)">Próxima<i class="fa-solid fa-chevron-right ms-1"></i></button>
           </div>
-          <div class="d-flex gap-2">
-            <button type="button" class="btn btn-sm btn-warning text-dark fw-bold" onclick="SamOps.downloadLightboxPhoto()"><i class="fa-solid fa-download me-1"></i>Baixar Foto</button>
-            <button type="button" class="btn btn-sm btn-outline-danger" onclick="SamOps.deleteLightboxPhoto()"><i class="fa-solid fa-trash me-1"></i>Excluir</button>
-          </div>
+          ${isReadOnly() ? '' : `
+            <div class="d-flex gap-2">
+              <button type="button" class="btn btn-sm btn-warning text-dark fw-bold" onclick="SamOps.downloadLightboxPhoto()"><i class="fa-solid fa-download me-1"></i>Baixar Foto</button>
+              <button type="button" class="btn btn-sm btn-outline-danger" onclick="SamOps.deleteLightboxPhoto()"><i class="fa-solid fa-trash me-1"></i>Excluir</button>
+            </div>
+          `}
         </div>
       </div>
     `;
@@ -17250,6 +17261,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   }
 
   async function downloadLightboxPhoto() {
+    if (guardExport('Baixar Foto de Registro')) return;
     const lb = state.ckopLightbox;
     if (!lb) return;
     const d = getDb();
@@ -17406,6 +17418,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   }
 
   function exportCheckinOpCsv() {
+    if (guardExport('Exportar Registros (.csv)')) return;
     const list = getFilteredCheckinLogs();
     const header = ['Data', 'Horario', 'Chave', 'Corban', 'Agencia', 'Cidade', 'UF', 'QtdFotos', 'Modalidade', 'Status', 'Responsavel', 'Observacoes'];
     const rows = list.map((x) => [
@@ -17503,11 +17516,13 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
           <h2 class="dash-title">Central de Sugestões</h2>
           <div class="dash-subtitle">Canal dedicado para registrar ideias, melhorias operacionais, demandas comerciais e acompanhamentos da rede.</div>
         </div>
-        <div class="d-flex flex-wrap gap-2 no-print">
-          <button type="button" class="btn btn-sm btn-outline-secondary" onclick="SamOps.exportSugestoesCsv()"><i class="fa-solid fa-file-csv me-1"></i>Exportar CSV</button>
-          <button type="button" class="btn btn-sm btn-outline-danger" onclick="exportScreenPdf()"><i class="fa-solid fa-file-pdf me-1"></i>PDF</button>
-          <button type="button" class="btn btn-sm btn-primary" onclick="printCurrentScreen()"><i class="fa-solid fa-print me-1"></i>Imprimir</button>
-        </div>
+        ${isReadOnly() ? '' : `
+          <div class="d-flex flex-wrap gap-2 no-print">
+            <button type="button" class="btn btn-sm btn-outline-secondary" onclick="SamOps.exportSugestoesCsv()"><i class="fa-solid fa-file-csv me-1"></i>Exportar CSV</button>
+            <button type="button" class="btn btn-sm btn-outline-danger" onclick="exportScreenPdf()"><i class="fa-solid fa-file-pdf me-1"></i>PDF</button>
+            <button type="button" class="btn btn-sm btn-primary" onclick="printCurrentScreen()"><i class="fa-solid fa-print me-1"></i>Imprimir</button>
+          </div>
+        `}
       </div>
 
       <div class="row g-3 mb-3">
@@ -17685,6 +17700,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   }
 
   function exportSugestoesCsv() {
+    if (guardExport('Exportar Sugestões (.csv)')) return;
     const list = getFilteredSugestoes();
     const header = ['Data', 'Titulo', 'Categoria', 'Prioridade', 'Status', 'Chave', 'Corban', 'Autor', 'Descricao', 'Parecer'];
     const rows = list.map((s) => [
@@ -17886,9 +17902,11 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
             <button type="button" class="segmented-btn ${state.trtView === 'agenda' ? 'active' : ''}" onclick="SamOps.setTrtView('agenda')"><i class="fa-regular fa-calendar-days me-1"></i>Agenda</button>
             <button type="button" class="segmented-btn ${state.trtView === 'tabela' ? 'active' : ''}" onclick="SamOps.setTrtView('tabela')"><i class="fa-solid fa-table-list me-1"></i>Tabela</button>
           </div>
-          <button type="button" class="btn btn-sm btn-outline-secondary" onclick="SamOps.exportTratamentoCsv()"><i class="fa-solid fa-file-csv me-1"></i>Exportar CSV</button>
-          <button type="button" class="btn btn-sm btn-outline-danger" onclick="exportScreenPdf()"><i class="fa-solid fa-file-pdf me-1"></i>PDF</button>
-          <button type="button" class="btn btn-sm btn-primary" onclick="printCurrentScreen()"><i class="fa-solid fa-print me-1"></i>Imprimir</button>
+          ${isReadOnly() ? '' : `
+            <button type="button" class="btn btn-sm btn-outline-secondary" onclick="SamOps.exportTratamentoCsv()"><i class="fa-solid fa-file-csv me-1"></i>Exportar CSV</button>
+            <button type="button" class="btn btn-sm btn-outline-danger" onclick="exportScreenPdf()"><i class="fa-solid fa-file-pdf me-1"></i>PDF</button>
+            <button type="button" class="btn btn-sm btn-primary" onclick="printCurrentScreen()"><i class="fa-solid fa-print me-1"></i>Imprimir</button>
+          `}
         </div>
       </div>
 
@@ -18190,6 +18208,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   }
 
   function exportTratamentoCsv() {
+    if (guardExport('Exportar Tratamento Expressos (.csv)')) return;
     const list = getFilteredTratamentos();
     const header = ['Data', 'Horario', 'Chave', 'Expresso', 'Agencia', 'Cidade', 'UF', 'Interlocutor', 'CargoFuncao', 'Assunto', 'PrecisaFeedback', 'PrazoFeedback', 'StatusFeedback', 'Reivindicacoes', 'Responsavel'];
     const rows = list.map((x) => [
@@ -18593,6 +18612,32 @@ function guardReadOnly(actionLabel = 'Alterar dados') {
   showToast('Modo Convidado · Somente Leitura', `Ação "${actionLabel}" bloqueada nesta conta de demonstração.`, 'warning');
   return true;
 }
+
+function isGuestExportAllowedContext() {
+  if (!isGuestUser(currentUser)) return true;
+  if (currentPage === 'cards' || currentPage === 'apoio') return true;
+  if (currentPage === 'corban_detail' && corbanTab === 'cards') return true;
+  return false;
+}
+
+function guardGuestExport(actionLabel = 'Exportar arquivo', { allowInCardsOrApoio = false } = {}) {
+  if (!isGuestUser(currentUser)) return false;
+  if (allowInCardsOrApoio && isGuestExportAllowedContext()) return false;
+  showToast(
+    'Exportação bloqueada no Modo Convidado',
+    `Ação "${actionLabel}" não é permitida para convidado@samassessoria.com.br. Apenas Cards e Material de Apoio podem ser exportados.`,
+    'warning'
+  );
+  return true;
+}
+
+function openDataFolderSafe() {
+  if (guardGuestExport('Abrir Pasta de Dados')) return;
+  window.molDesktop?.openDataFolder?.();
+}
+
+window.isGuestExportAllowedContext = isGuestExportAllowedContext;
+window.guardGuestExport = guardGuestExport;
 
 function saveDB() {
   if (!db) return Promise.resolve({ ok: false });
@@ -19065,8 +19110,9 @@ function getVisibleData() {
 // ==================== AUTH HANDLERS ====================
 function updateHeaderIdentity() {
   if (!currentUser) return;
-  const isMaster = isMasterUser(currentUser);
+  const isMaster = isMasterUser(currentUser) && !isGuestUser(currentUser);
   const isGuest = isGuestUser(currentUser);
+  const allowGuestExport = isGuestExportAllowedContext();
   const vis = getVisibleData();
   const parts = String(currentUser.name || 'US').replace(/[()[\]]/g, ' ').trim().split(/\s+/).filter((p) => /^[A-Za-zÀ-ÿ]/.test(p));
   const initials = parts.length >= 2 ? (parts[0][0] + parts[parts.length - 1][0]).toUpperCase() : (parts[0] || 'US').slice(0, 2).toUpperCase();
@@ -19079,21 +19125,26 @@ function updateHeaderIdentity() {
   document.getElementById('topbarUserShort').textContent = currentUser.name.split(' ')[0];
   document.getElementById('dropdownUserHeader').textContent = `${currentUser.name} · ${currentUser.role}`;
   document.getElementById('dropdownUserEmail').textContent = currentUser.email || currentUser.login;
-  document.getElementById('navUsersBtn')?.classList.toggle('d-none', !isMaster);
-  document.getElementById('resetSeedMenuLi')?.classList.toggle('d-none', !isMaster);
+  document.getElementById('navUsersBtn')?.classList.toggle('d-none', !isMaster || isGuest);
+  document.getElementById('resetSeedMenuLi')?.classList.toggle('d-none', !isMaster || isGuest);
   document.getElementById('guestModePill')?.classList.toggle('d-none', !isGuest);
   document.getElementById('mobileGuestBadge')?.classList.toggle('d-none', !isGuest);
   document.getElementById('dropdownWhatsappLi')?.classList.toggle('d-none', isGuest);
   document.getElementById('dropdownChangePassLi')?.classList.toggle('d-none', isGuest);
+  document.getElementById('dropdownExportJsonLi')?.classList.toggle('d-none', isGuest);
+  document.getElementById('topbarPdfBtn')?.classList.toggle('d-none', isGuest && !allowGuestExport);
+  document.getElementById('dropdownPdfLi')?.classList.toggle('d-none', isGuest && !allowGuestExport);
 
   const san = document.getElementById('sheetAccountName');
   if (san) san.textContent = currentUser.name;
   const sas = document.getElementById('sheetAccountSub');
   if (sas) sas.textContent = `${currentUser.email || currentUser.login} · ${currentUser.role}`;
-  document.getElementById('sheetUsersTile')?.classList.toggle('d-none', !isMaster);
-  document.getElementById('sheetResetTile')?.classList.toggle('d-none', !isMaster);
+  document.getElementById('sheetUsersTile')?.classList.toggle('d-none', !isMaster || isGuest);
+  document.getElementById('sheetResetTile')?.classList.toggle('d-none', !isMaster || isGuest);
   document.getElementById('sheetWhatsappBtn')?.classList.toggle('d-none', isGuest);
   document.getElementById('sheetChangePassBtn')?.classList.toggle('d-none', isGuest);
+  document.getElementById('sheetExportJsonBtn')?.classList.toggle('d-none', isGuest);
+  document.getElementById('sheetPdfTile')?.classList.toggle('d-none', isGuest && !allowGuestExport);
 
   const badge = document.getElementById('scopeBadge');
   const mBadge = document.getElementById('mobileScopeBadge');
@@ -19627,7 +19678,7 @@ function renderCommandResults(rawQ) {
   if (!box || !db) return;
   const q = String(rawQ || '').trim().toLowerCase();
   const vis = getVisibleData();
-  const isMaster = isMasterUser(currentUser);
+  const isMaster = isMasterUser(currentUser) && !isGuestUser(currentUser);
 
   const navTargets = [
     { label: 'Painel Executivo (Dashboard)', hint: 'Alt+1', icon: 'fa-solid fa-chart-line', act: () => { closeCommandPalette(); navigate('dashnova'); } },
@@ -19642,9 +19693,11 @@ function renderCommandResults(rawQ) {
     { label: 'Tratamento com Expressos (Agenda)', hint: 'Alt+0', icon: 'fa-solid fa-calendar-check', act: () => { closeCommandPalette(); navigate('tratamento'); } },
     { label: 'Material de Apoio (Treinamentos)', hint: 'Aulas', icon: 'fa-solid fa-graduation-cap', act: () => { closeCommandPalette(); navigate('apoio'); } },
     { label: 'Recursos · Versão Junho/25', hint: 'Guia', icon: 'fa-solid fa-book-open', act: () => { closeCommandPalette(); navigate('recursos'); } },
-    { label: 'Alternar Tema Claro / Escuro', hint: 'Ctrl+Shift+T', icon: 'fa-solid fa-circle-half-stroke', act: () => { closeCommandPalette(); toggleTheme(); } },
-    { label: 'Exportar Tela Atual em PDF', hint: 'Ctrl+Shift+P', icon: 'fa-solid fa-file-pdf', act: () => { closeCommandPalette(); exportScreenPdf(); } }
+    { label: 'Alternar Tema Claro / Escuro', hint: 'Ctrl+Shift+T', icon: 'fa-solid fa-circle-half-stroke', act: () => { closeCommandPalette(); toggleTheme(); } }
   ];
+  if (!isGuestUser(currentUser) || isGuestExportAllowedContext()) {
+    navTargets.push({ label: 'Exportar Tela Atual em PDF', hint: 'Ctrl+Shift+P', icon: 'fa-solid fa-file-pdf', act: () => { closeCommandPalette(); exportScreenPdf(); } });
+  }
   if (isMaster) {
     navTargets.splice(6, 0, { label: 'Usuários e Acessos', hint: 'Alt+6', icon: 'fa-solid fa-users-gear', act: () => { closeCommandPalette(); navigate('user'); } });
   }
@@ -19893,8 +19946,8 @@ function toggleSidebar() {
 
 function navigate(page, extra) {
   if (!currentUser) return;
-  if ((page === 'user' || page === 'user_edit') && !isMasterUser(currentUser)) {
-    showToast('Acesso Restrito ao Master', 'Somente Alan Santos Borges tem acesso a Usuários e Acessos.', 'danger');
+  if ((page === 'user' || page === 'user_edit') && (isGuestUser(currentUser) || !isMasterUser(currentUser))) {
+    showToast('Acesso Restrito ao Master', 'O usuário Convidado e perfis não-Master não têm acesso a Usuários e Acessos.', 'danger');
     return;
   }
   currentPage = page;
@@ -19954,6 +20007,9 @@ function handleQuickSearch(e) {
 
 function render() {
   if (!db || !currentUser) return;
+  if ((currentPage === 'user' || currentPage === 'user_edit') && (isGuestUser(currentUser) || !isMasterUser(currentUser))) {
+    currentPage = 'dashnova';
+  }
   updateBadges();
   updateHeaderIdentity();
   if (mapInitTimer) {
@@ -19970,7 +20026,7 @@ function render() {
   void el.offsetHeight;
   el.style.animation = '';
   const guestBanner = isGuestUser(currentUser)
-    ? `<div class="guest-readonly-bar no-print"><div><i class="fa-solid fa-eye me-2" style="color:var(--mol-gold-dark);"></i><strong>Modo Convidado (Apresentação)</strong> · Navegação liberada por todas as abas operacionais em <strong>somente leitura</strong>.</div><span class="badge bg-warning text-dark font-monospace">Edição bloqueada</span></div>`
+    ? `<div class="guest-readonly-bar no-print"><div><i class="fa-solid fa-eye me-2" style="color:var(--mol-gold-dark);"></i><strong>Modo Convidado (Apresentação)</strong> · Somente leitura. Exportação liberada apenas para <strong>Cards</strong> e <strong>Material de Apoio</strong> (Usuários bloqueado).</div><span class="badge bg-warning text-dark font-monospace">Edição e exportações restritas</span></div>`
     : '';
   let pageHtml = '';
   if (currentPage === 'dashnova') {
@@ -20148,9 +20204,11 @@ function renderDashnova() {
           <div class="hero-sub">Governança consolidada de referência <strong>${s.referenceDate}</strong> · ${vis.agencias.length} agências · ${s.totalBase} correspondentes</div>
         </div>
         <div class="hero-actions no-print">
-          ${isGuest ? '' : `<button class="hero-btn-ghost" onclick="navigate('upload')"><i class="fa-solid fa-cloud-arrow-up me-1"></i>Alimentar Planilha</button>`}
-          <button class="hero-btn-ghost" onclick="exportScreenPdf()"><i class="fa-solid fa-file-pdf me-1"></i>Exportar PDF</button>
-          <button class="hero-btn-champagne" onclick="printCurrentScreen()"><i class="fa-solid fa-print me-1"></i>Imprimir</button>
+          ${isGuest ? '' : `
+            <button class="hero-btn-ghost" onclick="navigate('upload')"><i class="fa-solid fa-cloud-arrow-up me-1"></i>Alimentar Planilha</button>
+            <button class="hero-btn-ghost" onclick="exportScreenPdf()"><i class="fa-solid fa-file-pdf me-1"></i>Exportar PDF</button>
+            <button class="hero-btn-champagne" onclick="printCurrentScreen()"><i class="fa-solid fa-print me-1"></i>Imprimir</button>
+          `}
         </div>
       </div>
 
@@ -20893,8 +20951,10 @@ function renderAgencias() {
           <button type="button" class="segmented-btn ${mobileListView === 'cards' ? 'active' : ''}" onclick="mobileListView='cards';render();"><i class="fa-solid fa-grip me-1"></i>Cartões</button>
           <button type="button" class="segmented-btn ${mobileListView === 'table' ? 'active' : ''}" onclick="mobileListView='table';render();"><i class="fa-solid fa-table me-1"></i>Tabela</button>
         </div>
-        <button class="btn btn-sm btn-outline-danger" onclick="exportScreenPdf()"><i class="fa-solid fa-file-pdf me-1"></i>PDF</button>
-        <button class="btn btn-sm btn-success" onclick="exportAgenciasCsv()"><i class="fa-solid fa-file-excel me-1"></i>CSV</button>
+        ${isGuestUser(currentUser) ? '' : `
+          <button class="btn btn-sm btn-outline-danger" onclick="exportScreenPdf()"><i class="fa-solid fa-file-pdf me-1"></i>PDF</button>
+          <button class="btn btn-sm btn-success" onclick="exportAgenciasCsv()"><i class="fa-solid fa-file-excel me-1"></i>CSV</button>
+        `}
       </div>
     </div>
 
@@ -21008,10 +21068,12 @@ function renderAgencyDetail() {
           <h2 class="dash-title">Agência ${esc(a.cod)} — ${esc(a.nome)}</h2>
         </div>
       </div>
-      <div class="d-flex gap-2 no-print">
-        <button class="btn btn-sm btn-outline-danger" onclick="exportScreenPdf()"><i class="fa-solid fa-file-pdf me-1"></i>PDF</button>
-        <button class="btn btn-sm btn-primary" onclick="printCurrentScreen()"><i class="fa-solid fa-print me-1"></i>Imprimir</button>
-      </div>
+      ${isGuestUser(currentUser) ? '' : `
+        <div class="d-flex gap-2 no-print">
+          <button class="btn btn-sm btn-outline-danger" onclick="exportScreenPdf()"><i class="fa-solid fa-file-pdf me-1"></i>PDF</button>
+          <button class="btn btn-sm btn-primary" onclick="printCurrentScreen()"><i class="fa-solid fa-print me-1"></i>Imprimir</button>
+        </div>
+      `}
     </div>
 
     <div class="mol-segmented-tabs no-print">
@@ -21482,9 +21544,11 @@ function renderPontos() {
           </div>
         ` : ''}
         <button class="btn btn-sm ${corbanShowAdv ? 'btn-primary' : 'btn-outline-secondary'}" onclick="corbanShowAdv=!corbanShowAdv;render();"><i class="fa-solid fa-sliders me-1"></i>Filtros</button>
-        <button class="btn btn-sm btn-primary" onclick="openNewCorbanModal()"><i class="fa-solid fa-plus me-1"></i>Novo</button>
-        <button class="btn btn-sm btn-outline-danger" onclick="exportScreenPdf()"><i class="fa-solid fa-file-pdf me-1"></i>PDF</button>
-        <button class="btn btn-sm btn-success" onclick="exportCorbansCsv()"><i class="fa-solid fa-file-excel me-1"></i>CSV</button>
+        ${isGuestUser(currentUser) ? '' : `
+          <button class="btn btn-sm btn-primary" onclick="openNewCorbanModal()"><i class="fa-solid fa-plus me-1"></i>Novo</button>
+          <button class="btn btn-sm btn-outline-danger" onclick="exportScreenPdf()"><i class="fa-solid fa-file-pdf me-1"></i>PDF</button>
+          <button class="btn btn-sm btn-success" onclick="exportCorbansCsv()"><i class="fa-solid fa-file-excel me-1"></i>CSV</button>
+        `}
       </div>
     </div>
 
@@ -21560,8 +21624,10 @@ function renderCorbanDetail() {
       <div class="d-flex flex-wrap align-items-center gap-2">
         <span class="badge font-monospace ${tm.badgeClass} fs-6 px-3 py-2">${tm.isAlert ? '<i class="fa-solid fa-triangle-exclamation me-1"></i>' : ''}${Number(c.pts).toFixed(1)} pts</span>
         <button type="button" class="btn btn-sm ${tm.isAlert ? 'btn-danger' : 'btn-success'} fw-bold no-print" onclick="openCorbanCardModal('${c.chave}')"><i class="fa-brands fa-whatsapp me-1"></i>Card WhatsApp</button>
-        <button class="btn btn-sm btn-outline-danger no-print" onclick="exportScreenPdf()"><i class="fa-solid fa-file-pdf me-1"></i>PDF</button>
-        <button class="btn btn-sm btn-primary no-print" onclick="printCurrentScreen()"><i class="fa-solid fa-print me-1"></i>Imprimir</button>
+        ${isGuestUser(currentUser) ? '' : `
+          <button class="btn btn-sm btn-outline-danger no-print" onclick="exportScreenPdf()"><i class="fa-solid fa-file-pdf me-1"></i>PDF</button>
+          <button class="btn btn-sm btn-primary no-print" onclick="printCurrentScreen()"><i class="fa-solid fa-print me-1"></i>Imprimir</button>
+        `}
       </div>
     </div>
 
@@ -22877,6 +22943,9 @@ function previewDoc(chave, title) {
   const agObj = db.agencias.find((a) => a.cod === c.ag);
   document.getElementById('docModalTitle').textContent = title;
   document.getElementById('docModalFooter').classList.remove('d-none');
+  const hideDocExport = isGuestUser(currentUser);
+  document.getElementById('docModalPdfBtn')?.classList.toggle('d-none', hideDocExport);
+  document.getElementById('docModalPrintBtn')?.classList.toggle('d-none', hideDocExport);
   document.getElementById('docModalBody').innerHTML = `
     <div class="p-4 border rounded bg-white small">
       <div class="text-center mb-2"><img data-sam-logo="full" class="sam-doc-logo" alt="SAM Assessoria e Treinamento" /></div>
@@ -23053,10 +23122,12 @@ function renderRelatorios() {
           <h2 class="dash-title">${title}</h2>
         </div>
       </div>
-      <div class="d-flex gap-2 no-print">
-        <button class="btn btn-sm btn-outline-danger" onclick="exportScreenPdf()"><i class="fa-solid fa-file-pdf me-1"></i>Salvar PDF</button>
-        <button class="btn btn-sm btn-primary" onclick="printCurrentScreen()"><i class="fa-solid fa-print me-1"></i>Imprimir</button>
-      </div>
+      ${isGuestUser(currentUser) ? '' : `
+        <div class="d-flex gap-2 no-print">
+          <button class="btn btn-sm btn-outline-danger" onclick="exportScreenPdf()"><i class="fa-solid fa-file-pdf me-1"></i>Salvar PDF</button>
+          <button class="btn btn-sm btn-primary" onclick="printCurrentScreen()"><i class="fa-solid fa-print me-1"></i>Imprimir</button>
+        </div>
+      `}
     </div>
   `;
 
@@ -23227,13 +23298,15 @@ function renderUpload() {
       </div>
       <div class="d-flex flex-wrap gap-2 no-print">
         <button class="btn btn-sm btn-primary" onclick="manualCloudSync()"><i class="fa-solid fa-cloud-arrow-down me-1"></i>Sincronizar Nuvem</button>
-        <button class="btn btn-sm btn-outline-success" onclick="openMergeCloudBackupPicker()"><i class="fa-solid fa-cloud-arrow-up me-1"></i>Mesclar Backup p/ Nuvem</button>
-        <button class="btn btn-sm btn-outline-primary" onclick="downloadSampleXlsx()"><i class="fa-solid fa-file-excel me-1"></i>Modelo (.xlsx)</button>
-        <button class="btn btn-sm btn-success" onclick="createManualDiskBackup()"><i class="fa-solid fa-shield-halved me-1"></i>Backup Agora</button>
-        <button class="btn btn-sm btn-outline-secondary" onclick="exportJsonBackup()"><i class="fa-solid fa-download me-1"></i>Exportar (.json)</button>
-        <button class="btn btn-sm btn-outline-secondary" onclick="importJsonBackupDesktop()"><i class="fa-solid fa-upload me-1"></i>Importar (.json)</button>
-        <button class="btn btn-sm btn-outline-dark" onclick="window.molDesktop?.openDataFolder()"><i class="fa-solid fa-folder-open me-1"></i>Pasta de Dados</button>
-        ${isMaster ? '<button class="btn btn-sm btn-outline-danger" onclick="resetDefaultDB()"><i class="fa-solid fa-rotate-left me-1"></i>Restaurar Padrão</button>' : ''}
+        ${isGuestUser(currentUser) ? '' : `
+          <button class="btn btn-sm btn-outline-success" onclick="openMergeCloudBackupPicker()"><i class="fa-solid fa-cloud-arrow-up me-1"></i>Mesclar Backup p/ Nuvem</button>
+          <button class="btn btn-sm btn-outline-primary" onclick="downloadSampleXlsx()"><i class="fa-solid fa-file-excel me-1"></i>Modelo (.xlsx)</button>
+          <button class="btn btn-sm btn-success" onclick="createManualDiskBackup()"><i class="fa-solid fa-shield-halved me-1"></i>Backup Agora</button>
+          <button class="btn btn-sm btn-outline-secondary" onclick="exportJsonBackup()"><i class="fa-solid fa-download me-1"></i>Exportar (.json)</button>
+          <button class="btn btn-sm btn-outline-secondary" onclick="importJsonBackupDesktop()"><i class="fa-solid fa-upload me-1"></i>Importar (.json)</button>
+          <button class="btn btn-sm btn-outline-dark" onclick="openDataFolderSafe()"><i class="fa-solid fa-folder-open me-1"></i>Pasta de Dados</button>
+        `}
+        ${isMaster && !isGuestUser(currentUser) ? '<button class="btn btn-sm btn-outline-danger" onclick="resetDefaultDB()"><i class="fa-solid fa-rotate-left me-1"></i>Restaurar Padrão</button>' : ''}
       </div>
     </div>
 
@@ -23339,7 +23412,7 @@ function renderUploadFeedback(state) {
     if (okCount > 0) {
       html += `<div class="d-flex flex-wrap gap-2 mb-3">
         <button class="btn btn-sm btn-primary fw-bold" onclick="navigate('dashnova')"><i class="fa-solid fa-gauge me-1"></i>Ver Dashboard Atualizado</button>
-        <button class="btn btn-sm btn-outline-danger fw-bold" onclick="exportScreenPdf()"><i class="fa-solid fa-file-pdf me-1"></i>Gerar PDF</button>
+        ${isGuestUser(currentUser) ? '' : '<button class="btn btn-sm btn-outline-danger fw-bold" onclick="exportScreenPdf()"><i class="fa-solid fa-file-pdf me-1"></i>Gerar PDF</button>'}
       </div>`;
     }
   }
@@ -23989,6 +24062,7 @@ async function applyManualMapping(mIdx) {
 }
 
 function downloadSampleXlsx() {
+  if (guardGuestExport('Baixar Modelo (.xlsx)')) return;
   const ws = XLSX.utils.json_to_sheet([
     { chave: '25040', tipo: 'E', nome: 'A COLEGIAL LIVRARIA E PAPELARIA LTDA', ag: '1726', reg: '4560', cons: 'GS', ctaSemDep: 5, ctaComDep: 8, cesta: 12, cartao: 2, consig: 45000, trx: 2850 },
     { chave: '999001', tipo: 'E', nome: 'CORBAN EXEMPLO NOVO', ag: '507', reg: '4506', cons: 'GS', ctaSemDep: 3, ctaComDep: 2, cesta: 4, cartao: 1, consig: 15000, trx: 620 }
@@ -24051,7 +24125,7 @@ async function importJsonBackupDesktop() {
 
 // ==================== USUÁRIOS & GESTÃO DE ACESSOS ====================
 function renderUsers() {
-  if (!isMasterUser(currentUser)) return '<div class="alert alert-danger">Acesso restrito ao Administrador Master (Alan Santos Borges).</div>';
+  if (isGuestUser(currentUser) || !isMasterUser(currentUser)) return '<div class="alert alert-danger">Acesso restrito ao Administrador Master (Alan Santos Borges).</div>';
   return `
     <div class="exec-page-head">
       <div>
@@ -24135,7 +24209,7 @@ function renderUsers() {
 
 async function createUser(e) {
   e.preventDefault();
-  if (!isMasterUser(currentUser)) { showToast('Acesso Restrito ao Master', 'Somente Alan Santos Borges pode criar usuários.', 'danger'); return; }
+  if (isGuestUser(currentUser) || !isMasterUser(currentUser)) { showToast('Acesso Restrito ao Master', 'Somente Alan Santos Borges pode criar usuários.', 'danger'); return; }
   const errEl = document.getElementById('userFormErr');
   errEl.textContent = '';
   const name = document.getElementById('uName').value.trim();
@@ -24173,7 +24247,7 @@ async function createUser(e) {
 }
 
 function renderUserEdit() {
-  if (!isMasterUser(currentUser)) return '<div class="alert alert-danger">Acesso restrito ao Administrador Master (Alan Santos Borges).</div>';
+  if (isGuestUser(currentUser) || !isMasterUser(currentUser)) return '<div class="alert alert-danger">Acesso restrito ao Administrador Master (Alan Santos Borges).</div>';
   const u = db.users.find((x) => String(x.id) === String(editingUserId)) || db.users[0];
   const linkedSet = new Set((u.linkedAgencies || []).map(String));
   const filteredAg = db.agencias.filter((a) => !userAgFilter || (a.cod + ' ' + a.nome + ' ' + (a.cons || '')).toLowerCase().includes(userAgFilter.toLowerCase()));
@@ -24263,7 +24337,7 @@ function filterUserAgencyChips(uid, val) {
 
 async function saveUserEdit(e, id) {
   e.preventDefault();
-  if (!isMasterUser(currentUser)) { showToast('Acesso Restrito ao Master', 'Somente Alan Santos Borges pode editar usuários.', 'danger'); return; }
+  if (isGuestUser(currentUser) || !isMasterUser(currentUser)) { showToast('Acesso Restrito ao Master', 'Somente Alan Santos Borges pode editar usuários.', 'danger'); return; }
   const u = db.users.find((x) => String(x.id) === String(id));
   if (!u) return;
   const isTargetMaster = String(u.id) === '1';
@@ -24295,7 +24369,7 @@ async function saveUserEdit(e, id) {
 }
 
 async function resetUserPassword(id) {
-  if (!isMasterUser(currentUser)) { showToast('Acesso Restrito ao Master', 'Somente Alan Santos Borges pode redefinir senhas.', 'danger'); return; }
+  if (isGuestUser(currentUser) || !isMasterUser(currentUser)) { showToast('Acesso Restrito ao Master', 'Somente Alan Santos Borges pode redefinir senhas.', 'danger'); return; }
   const u = db.users.find((x) => String(x.id) === String(id));
   if (!u) return;
   const tmpPass = prompt(`Digite uma nova senha provisória segura (mínimo 6 caracteres) para "${u.name}" com troca obrigatória no próximo acesso:`);
@@ -24314,7 +24388,7 @@ async function resetUserPassword(id) {
 }
 
 async function toggleUserAgency(uid, cod) {
-  if (!isMasterUser(currentUser)) { showToast('Acesso Restrito ao Master', 'Somente Alan Santos Borges pode vincular agências.', 'danger'); return; }
+  if (isGuestUser(currentUser) || !isMasterUser(currentUser)) { showToast('Acesso Restrito ao Master', 'Somente Alan Santos Borges pode vincular agências.', 'danger'); return; }
   const u = db.users.find((x) => String(x.id) === String(uid));
   if (!u) return;
   u.linkedAgencies = (u.linkedAgencies || []).map(String);
@@ -24464,10 +24538,12 @@ function renderRecursos() {
         <h2 class="dash-title">Recursos · Versão Junho/25</h2>
         <div class="dash-subtitle">Guias de negócios para proprietários e operadores + matriz vigente de pontuação de Corbans.</div>
       </div>
-      <div class="d-flex gap-2 no-print">
-        <button class="btn btn-sm btn-outline-danger" onclick="exportScreenPdf()"><i class="fa-solid fa-file-pdf me-1"></i>PDF</button>
-        <button class="btn btn-sm btn-primary" onclick="printCurrentScreen()"><i class="fa-solid fa-print me-1"></i>Imprimir</button>
-      </div>
+      ${isGuestUser(currentUser) ? '' : `
+        <div class="d-flex gap-2 no-print">
+          <button class="btn btn-sm btn-outline-danger" onclick="exportScreenPdf()"><i class="fa-solid fa-file-pdf me-1"></i>PDF</button>
+          <button class="btn btn-sm btn-primary" onclick="printCurrentScreen()"><i class="fa-solid fa-print me-1"></i>Imprimir</button>
+        </div>
+      `}
     </div>
     <div class="row g-3 mb-3">
       <div class="col-md-6"><div class="mol-panel h-100 mb-0"><div class="mol-panel-head"><span>Guia de Negócios — Proprietários</span><span class="badge bg-primary">COM VALORES</span></div><div class="mol-panel-body"><p class="small mb-0" style="color:var(--mol-ink-muted);">Referência executiva completa de remuneração e pontuação: Conta s/ dep. (3 pts) · Conta c/ dep. (7 pts) · Cesta (3 pts) · Cartão (1 pt) · LIME (1 pt/R$100) · Consignado (1 pt/R$1k) · Créd. Parcelado (1 pt/R$500) · Viva Vida/Odonto/Resid (2 pts) · Micro/Seg.Cartão (1 pt) · Sorte Expressa (1 pt/R$50).</p></div></div></div>
@@ -24557,6 +24633,7 @@ function closeDrawer() {
 
 // ==================== EXPORTS, PDF, PRINT, RESET ====================
 function exportCorbansCsv() {
+  if (guardGuestExport('Exportar Corbans (.csv)')) return;
   const vis = getVisibleData();
   const h = ['Tipo', 'Chave', 'Nome', 'Ag', 'Reg', 'CtaSemDep', 'CtaComDep', 'Cesta', 'Cartao', 'Folha', 'Lime', 'Consig', 'CredParc', 'Consorcio', 'Micro', 'SuperProt', 'VivaVida', 'Odonto', 'Resid', 'SegCartao', 'SorteExpr', 'Trx', 'Pts', 'Status', 'Cons'];
   const lines = [h.join(';')].concat(vis.corbans.map((c) => [c.tipo, c.chave, `"${c.nome}"`, c.ag, c.reg, c.ctaSemDep, c.ctaComDep, c.cesta, c.cartao, c.folha, c.lime, c.consig, c.credParc, c.consorcio, c.micro, c.superProt, c.vivaVida, c.odonto, c.resid, c.segCartao, c.sorteExpr, c.trx, c.pts, c.status, c.cons].join(';')));
@@ -24564,6 +24641,7 @@ function exportCorbansCsv() {
 }
 
 function exportAgenciasCsv() {
+  if (guardGuestExport('Exportar Agências (.csv)')) return;
   const vis = getVisibleData();
   const h = ['Cod', 'Nome', 'Reg', 'ContasSemDep', 'ContasComDep', 'LimePos', 'LimeConta', 'Cartao', 'Cesta', 'Ches', 'Consig', 'Micro', 'Resid', 'VivaVida', 'Trx', 'PACBS', 'Cons'];
   const lines = [h.join(';')].concat(vis.agencias.map((a) => [a.cod, `"${a.nome}"`, a.reg, a.contasSem, a.contasCom, a.limePos, a.limeConta, a.cartao, a.cesta, a.ches, a.consig, a.micro, a.resid, a.vivaVida, a.trx, a.pacbs, a.cons].join(';')));
@@ -24571,6 +24649,7 @@ function exportAgenciasCsv() {
 }
 
 async function exportJsonBackup() {
+  if (guardGuestExport('Exportar Backup (.json)')) return;
   if (window.molDesktop?.exportJson) {
     const res = await window.molDesktop.exportJson(db);
     if (res?.ok && !res?.pendingDialog) alert(`Backup salvo em: ${res.filePath}`);
@@ -24590,6 +24669,7 @@ function downloadBlob(content, name, mime) {
 }
 
 async function exportScreenPdf() {
+  if (guardGuestExport('Exportar Tela em PDF', { allowInCardsOrApoio: true })) return;
   if (window.molDesktop?.printToPdf) {
     const res = await window.molDesktop.printToPdf({ landscape: true, defaultName: `SAM-${currentPage}-${new Date().toISOString().slice(0, 10)}.pdf` });
     if (res?.androidPrintDialog) return;
@@ -24601,6 +24681,7 @@ async function exportScreenPdf() {
 }
 
 function printCurrentScreen() {
+  if (guardGuestExport('Imprimir Tela', { allowInCardsOrApoio: true })) return;
   if (window.molDesktop?.printWindow) window.molDesktop.printWindow();
   else window.print();
 }
@@ -24639,6 +24720,11 @@ async function bootstrapApp() {
         if (ov && !ov.classList.contains('d-none')) closeCommandPalette();
         else openCommandPalette();
       }
+    } else if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'p') {
+      if (currentUser && isGuestUser(currentUser) && !isGuestExportAllowedContext()) {
+        ev.preventDefault();
+        guardGuestExport('Imprimir / Salvar PDF');
+      }
     } else if ((ev.ctrlKey || ev.metaKey) && ev.shiftKey && ev.key.toLowerCase() === 't') {
       ev.preventDefault();
       toggleTheme();
@@ -24659,7 +24745,7 @@ async function bootstrapApp() {
     await refreshDiskBackupsList();
     window.molDesktop.onMenuCommand(({ cmd, payload }) => {
       if (cmd === 'showAbout') {
-        alert(`SAM Assessoria e Treinamentos App v7.2.0\nSite: https://www.samassessoria.com.br\nBase atual: ${db?.summary?.referenceDate || '-'}\nPasta de dados: ${appInfo?.userDataPath || '-'}`);
+        alert(`SAM Assessoria e Treinamentos App v7.3.0\nSite: https://www.samassessoria.com.br\nBase atual: ${db?.summary?.referenceDate || '-'}\nPasta de dados: ${appInfo?.userDataPath || '-'}`);
         return;
       }
       if (cmd === 'toggleTheme') { toggleTheme(); return; }
@@ -24716,8 +24802,8 @@ bootstrapApp();
         navigator.serviceWorker.addEventListener('controllerchange', () => {
           if (!hadController) return;
           try {
-            if (!sessionStorage.getItem('sam_sw_reloaded_720')) {
-              sessionStorage.setItem('sam_sw_reloaded_720', '1');
+            if (!sessionStorage.getItem('sam_sw_reloaded_730')) {
+              sessionStorage.setItem('sam_sw_reloaded_730', '1');
               location.reload();
             }
           } catch {}
