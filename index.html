@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>SAM Assessoria e Treinamentos · Executive Suite 7.1</title>
+  <title>SAM Assessoria e Treinamentos · Executive Suite 7.2</title>
   <meta name="description" content="SAM Assessoria e Treinamentos — Plataforma executiva de gestão de rede, agências, corbans, indicadores e relatórios." />
   <meta name="theme-color" content="#090c13" />
   <link rel="canonical" href="https://www.samassessoria.com.br/" />
@@ -5336,13 +5336,13 @@ html, body {
         </svg>
 
         <div class="auth-hero-content">
-          <div class="auth-ceo-kicker"><i class="fa-solid fa-crown"></i>COMANDO EXECUTIVO C-SUITE · SAM 7.1</div>
+          <div class="auth-ceo-kicker"><i class="fa-solid fa-crown"></i>COMANDO EXECUTIVO C-SUITE · SAM 7.2</div>
           <div class="auth-brand-row">
             <div class="sam-logo-pill-hero">
               <img data-sam-logo="full" alt="SAM Assessoria e Treinamento" />
             </div>
             <div>
-              <div class="auth-brand-title">EXECUTIVE SUITE <span class="brand-exec-pill ms-1">Web 7.1</span></div>
+              <div class="auth-brand-title">EXECUTIVE SUITE <span class="brand-exec-pill ms-1">Web 7.2</span></div>
               <div class="auth-brand-sub">Presidência &amp; Gestão de Rede Expresso · www.samassessoria.com.br</div>
             </div>
           </div>
@@ -5395,7 +5395,7 @@ html, body {
         <div class="mb-3">
           <img data-sam-logo="full" class="sam-logo-pill-form" alt="SAM Assessoria e Treinamento" />
           <div class="auth-vault-badge"><i class="fa-solid fa-shield-halved"></i>ACESSO EXECUTIVO PROTEGIDO</div>
-          <h4 class="fw-bold mb-1" style="color:var(--mol-ink);letter-spacing:-.025em;">Portal Executivo SAM 7.1</h4>
+          <h4 class="fw-bold mb-1" style="color:var(--mol-ink);letter-spacing:-.025em;">Portal Executivo SAM 7.2</h4>
           <p class="small mb-0" style="color:var(--mol-ink-muted);">Informe seu e-mail, login ou credencial de convidado para entrar.</p>
         </div>
 
@@ -5519,7 +5519,7 @@ html, body {
             <div class="sam-logo-pill-hero sm"><img data-sam-logo="full" alt="SAM Assessoria e Treinamento" /></div>
             <div>
               <div class="auth-brand-title">RECUPERAÇÃO SEGURA</div>
-              <div class="auth-brand-sub">Validação Cadastral Obrigatória · SAM 7.1</div>
+              <div class="auth-brand-sub">Validação Cadastral Obrigatória · SAM 7.2</div>
             </div>
           </div>
           <h2 class="auth-hero-headline" style="font-size:21px;">Valide sua <em>identidade</em> para redefinir.</h2>
@@ -5596,7 +5596,7 @@ html, body {
         <div class="mol-sidebar-top">
           <div class="mol-brand-inline">
             <div class="sam-logo-pill-sidebar"><img data-sam-logo="full" alt="SAM Assessoria e Treinamento" /></div>
-            <span class="brand-exec-pill">7.1</span>
+            <span class="brand-exec-pill">7.2</span>
           </div>
           <button class="btn btn-sm text-white-50 border-0 p-1" onclick="toggleSidebar()" title="Recolher menu"><i class="fa-solid fa-angles-left"></i></button>
         </div>
@@ -5679,7 +5679,7 @@ html, body {
         </button>
         <div class="sidebar-status-line">
           <span><span class="status-live-dot me-1"></span>Nuvem Ativa</span>
-          <span style="font-family:var(--mol-font-mono);font-size:10px;">SAM v7.1</span>
+          <span style="font-family:var(--mol-font-mono);font-size:10px;">SAM v7.2</span>
         </div>
       </div>
     </aside>
@@ -5818,7 +5818,7 @@ html, body {
     <div class="mol-sheet-handle"></div>
     <div class="d-flex justify-content-between align-items-center mb-2">
       <div>
-        <div class="dash-eyebrow mb-0">Menu Completo · SAM 7.1</div>
+        <div class="dash-eyebrow mb-0">Menu Completo · SAM 7.2</div>
         <h6 class="fw-bold mb-0">Todas as Abas do Sistema</h6>
       </div>
       <button class="btn btn-sm btn-outline-secondary" onclick="closeMobileSheets()"><i class="fa-solid fa-xmark"></i></button>
@@ -16962,6 +16962,84 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     }
   }
 
+  async function attachPhotosForCorban(chave, fileList, source = 'galeria') {
+    if (guardRo('Registrar foto do Expresso')) return { ok: false, skipped: true };
+    const strChave = String(chave || '').trim();
+    if (!strChave) {
+      global.showToast?.('Expresso não identificado', 'Selecione um Expresso válido antes de anexar a foto.', 'warning');
+      return { ok: false };
+    }
+    const all = Array.from(fileList || []).filter(Boolean);
+    const files = all.filter(isLikelyImageFile);
+    if (!files.length) {
+      if (all.length) {
+        global.showToast?.('Arquivo inválido', 'Selecione uma imagem (JPG, PNG, WEBP ou HEIC).', 'warning');
+      }
+      return { ok: false };
+    }
+    global.showToast?.('Processando foto...', 'Otimizando imagem e publicando em Registros e na Galeria.', 'info');
+    const photos = [];
+    let lastErr = '';
+    for (const f of files.slice(0, 6)) {
+      try {
+        const dataUrl = await compressImageFileToDataUrl(f);
+        if (dataUrl && dataUrl.startsWith('data:image')) {
+          photos.push({
+            id: `ph-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+            dataUrl,
+            caption: f.name || 'Foto de campo',
+            takenAt: new Date().toISOString(),
+            source
+          });
+        }
+      } catch (err) {
+        lastErr = String(err?.message || err);
+      }
+    }
+    if (!photos.length) {
+      global.showToast?.('Não foi possível ler a imagem', lastErr || 'Tente novamente usando "Câmera Nativa" ou JPG/PNG da galeria.', 'warning');
+      return { ok: false, error: lastErr };
+    }
+    const d = getDb();
+    ensureOpsCollections(d);
+    const corban = (d.corbans || []).find((c) => String(c.chave) === strChave);
+    const now = new Date();
+    const nowIso = now.toISOString();
+    const nowTime = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+    const newEntry = {
+      id: `ckop-${Date.now()}`,
+      chave: strChave,
+      corbanNome: corban?.nome || `Expresso ${strChave}`,
+      ag: String(corban?.ag || ''),
+      cidade: corban?.cidade || '',
+      uf: corban?.uf || '',
+      data: todayIso(),
+      horario: nowTime,
+      modalidade: 'Presencial',
+      status: 'Realizado',
+      responsavel: getCurrentUserObj()?.name || 'Alan Santos Borges',
+      observacoes: 'Registro fotográfico anexado na ficha do Expresso.',
+      photos: [...photos],
+      createdAt: nowIso,
+      updatedAt: nowIso
+    };
+    d.checkinLogs.unshift(newEntry);
+    global.saveDB?.();
+    const res = await syncRegistroEntryToCloud(newEntry, { notifyResult: true });
+    global.render?.();
+    return { ok: !!res?.ok, entry: newEntry, photosCount: photos.length };
+  }
+
+  async function handleCorbanPhotoInputChange(inputEl, chave, source = 'galeria') {
+    const files = Array.from(inputEl?.files || []);
+    try {
+      if (files.length) return await attachPhotosForCorban(chave, files, source);
+      return { ok: false, skipped: true };
+    } finally {
+      try { if (inputEl) inputEl.value = ''; } catch {}
+    }
+  }
+
   function removeDraftPhoto(photoId) {
     if (guardRo('Remover foto')) return;
     const d = getDb();
@@ -18151,9 +18229,19 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
             <i class="fa-solid fa-camera-retro me-2" style="color:var(--mol-gold-dark);"></i>
             Galeria Fotográfica &amp; Registros de Campo (${totalPhotos} ${totalPhotos === 1 ? 'foto' : 'fotos'} · ${logs.length} ${logs.length === 1 ? 'registro' : 'registros'})
           </span>
-          <button type="button" class="btn btn-sm btn-primary py-0 px-2 no-print" onclick="openQuickRegistroForCorban('${esc(strChave)}')" ${isReadOnly() ? 'disabled title="Bloqueado no Modo Convidado"' : ''}>
-            <i class="fa-solid fa-camera me-1"></i>Tirar / Anexar Foto deste Expresso
-          </button>
+          <div class="d-flex flex-wrap gap-1 align-items-center position-relative no-print">
+            <label for="corbanPanelCamInput" id="btnCorbanPanelCam" class="btn btn-sm btn-primary py-0 px-2 mb-0 fw-semibold" style="cursor:pointer;" ${isReadOnly() ? 'title="Bloqueado no Modo Convidado"' : ''}>
+              <i class="fa-solid fa-mobile-screen-button me-1"></i>Câmera Nativa
+            </label>
+            <label for="corbanPanelGalInput" id="btnCorbanPanelGal" class="btn btn-sm btn-outline-primary py-0 px-2 mb-0 fw-semibold" style="cursor:pointer;" ${isReadOnly() ? 'title="Bloqueado no Modo Convidado"' : ''}>
+              <i class="fa-solid fa-images me-1"></i>Anexar Foto / Galeria
+            </label>
+            <button type="button" class="btn btn-sm btn-outline-dark py-0 px-2" onclick="openQuickRegistroForCorban('${esc(strChave)}')" ${isReadOnly() ? 'disabled title="Bloqueado no Modo Convidado"' : ''}>
+              <i class="fa-solid fa-camera me-1"></i>Ir para Registros
+            </button>
+            <input id="corbanPanelCamInput" type="file" accept="image/*,.jpg,.jpeg,.png,.webp,.heic,.heif" capture="environment" class="ops-visually-hidden-file" ${isReadOnly() ? 'disabled' : ''} onchange="SamOps.handleCorbanPhotoInputChange(this, '${esc(strChave)}', 'camera')" />
+            <input id="corbanPanelGalInput" type="file" accept="image/*,.jpg,.jpeg,.png,.webp,.heic,.heif" multiple class="ops-visually-hidden-file" ${isReadOnly() ? 'disabled' : ''} onchange="SamOps.handleCorbanPhotoInputChange(this, '${esc(strChave)}', 'galeria')" />
+          </div>
         </div>
         <div class="mol-panel-body">
           ${logs.length === 0 ? `
@@ -18222,6 +18310,8 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     toggleAutoSavePhoto,
     handlePhotoFiles,
     handlePhotoInputChange,
+    attachPhotosForCorban,
+    handleCorbanPhotoInputChange,
     removeDraftPhoto,
     openCameraCapture,
     toggleCameraFacing,
@@ -21565,9 +21655,18 @@ function renderCorbanDetail() {
           <div class="mol-panel-body">
             <div class="row g-3 small">
               <div class="col-md-4">
-                <div class="fw-bold mb-1">Arquivos (${arquivos.length})</div>
-                <input type="file" class="form-control form-control-sm mb-2 no-print" onchange="attachCorbanFile(event,'${c.chave}')" />
-                <div class="text-muted">${arquivos.length ? arquivos.map((fn) => `<div><i class="fa-regular fa-file me-1"></i>${esc(fn)}</div>`).join('') : 'Sem arquivos para exibir'}</div>
+                <div class="fw-bold mb-1">Fotos &amp; Arquivos do Expresso (${arquivos.length})</div>
+                <div class="d-flex flex-wrap gap-1 align-items-center position-relative mb-2 no-print">
+                  <label for="corbanCamAttachInput" id="btnCorbanDetailCam" class="btn btn-sm btn-primary fw-semibold mb-0" style="cursor:pointer;">
+                    <i class="fa-solid fa-camera me-1"></i>Câmera
+                  </label>
+                  <label for="corbanFileAttachInput" id="btnCorbanDetailFile" class="btn btn-sm btn-outline-primary fw-semibold mb-0" style="cursor:pointer;">
+                    <i class="fa-solid fa-images me-1"></i>Anexar Foto / Arquivo
+                  </label>
+                  <input id="corbanCamAttachInput" type="file" accept="image/*,.jpg,.jpeg,.png,.webp,.heic,.heif" capture="environment" class="ops-visually-hidden-file" onchange="attachCorbanFile(this,'${c.chave}','camera')" />
+                  <input id="corbanFileAttachInput" type="file" accept="image/*,.jpg,.jpeg,.png,.webp,.heic,.heif,.pdf,.doc,.docx,.xls,.xlsx" multiple class="ops-visually-hidden-file" onchange="attachCorbanFile(this,'${c.chave}','galeria')" />
+                </div>
+                <div class="text-muted">${renderCorbanFilesHtml(c.chave, arquivos)}</div>
               </div>
               <div class="col-md-8">
                 <div class="fw-bold mb-1">Produtos e Serviços habilitados</div>
@@ -21801,16 +21900,57 @@ function saveFullCorban(e, chave) {
   render();
 }
 
-function attachCorbanFile(e, chave) {
-  if (guardReadOnly('Anexar Arquivo ao Corban')) return;
-  const f = e.target.files?.[0];
-  if (!f) return;
-  const c = db.corbans.find((x) => x.chave === chave);
-  c.arquivos = c.arquivos || [];
-  c.arquivos.push(f.name);
-  saveDB();
-  pushNetworkToCloud('corban-file');
-  render();
+function renderCorbanFilesHtml(chave, arquivos) {
+  if (!Array.isArray(arquivos) || !arquivos.length) return 'Sem arquivos para exibir';
+  const uploadedCaptions = new Set(
+    (db?.checkinLogs || [])
+      .filter((lg) => String(lg.chave) === String(chave))
+      .flatMap((lg) => (Array.isArray(lg.photos) ? lg.photos : []))
+      .map((p) => String(p?.caption || '').trim().toLowerCase())
+      .filter(Boolean)
+  );
+  return arquivos.map((fn) => {
+    const isLegacyImg = /\.(jpe?g|png|webp|heic|heif|avif|gif|bmp)$/i.test(String(fn || ''));
+    const alreadySynced = isLegacyImg && uploadedCaptions.has(String(fn || '').trim().toLowerCase());
+    const badge = (isLegacyImg && !alreadySynced)
+      ? '<span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle ms-1" style="font-size:9.5px;">Somente nome (versão anterior) — reanexe acima para enviar a imagem</span>'
+      : '';
+    return `<div><i class="fa-regular fa-file me-1"></i>${esc(fn)}${badge}</div>`;
+  }).join('');
+}
+
+async function attachCorbanFile(inputOrEvent, chave, source = 'galeria') {
+  const inputEl = inputOrEvent?.target || inputOrEvent;
+  const allFiles = Array.from(inputEl?.files || []).filter(Boolean);
+  try {
+    if (!allFiles.length || guardReadOnly('Anexar Arquivo ao Corban')) return;
+    const isImgFile = (f) => {
+      const t = String(f?.type || '').toLowerCase();
+      if (t.startsWith('image/')) return true;
+      const n = String(f?.name || '').toLowerCase();
+      if (/\.(jpe?g|png|webp|heic|heif|avif|gif|bmp)$/i.test(n)) return true;
+      if ((!t || t === 'application/octet-stream') && !/\.(pdf|docx?|xlsx?|csv|txt|json|zip)$/i.test(n)) return true;
+      return false;
+    };
+    const imageFiles = allFiles.filter(isImgFile);
+    const otherFiles = allFiles.filter((f) => !isImgFile(f));
+
+    if (imageFiles.length > 0 && window.SamOps?.attachPhotosForCorban) {
+      await window.SamOps.attachPhotosForCorban(chave, imageFiles, source);
+    }
+    if (otherFiles.length > 0) {
+      const c = db.corbans.find((x) => String(x.chave) === String(chave));
+      if (c) {
+        c.arquivos = c.arquivos || [];
+        otherFiles.forEach((f) => c.arquivos.push(f.name));
+        saveDB();
+        pushNetworkToCloud('corban-file');
+        render();
+      }
+    }
+  } finally {
+    try { if (inputEl && 'value' in inputEl) inputEl.value = ''; } catch {}
+  }
 }
 
 function addCorbanContact(chave) {
@@ -24519,7 +24659,7 @@ async function bootstrapApp() {
     await refreshDiskBackupsList();
     window.molDesktop.onMenuCommand(({ cmd, payload }) => {
       if (cmd === 'showAbout') {
-        alert(`SAM Assessoria e Treinamentos App v7.1.0\nSite: https://www.samassessoria.com.br\nBase atual: ${db?.summary?.referenceDate || '-'}\nPasta de dados: ${appInfo?.userDataPath || '-'}`);
+        alert(`SAM Assessoria e Treinamentos App v7.2.0\nSite: https://www.samassessoria.com.br\nBase atual: ${db?.summary?.referenceDate || '-'}\nPasta de dados: ${appInfo?.userDataPath || '-'}`);
         return;
       }
       if (cmd === 'toggleTheme') { toggleTheme(); return; }
@@ -24576,8 +24716,8 @@ bootstrapApp();
         navigator.serviceWorker.addEventListener('controllerchange', () => {
           if (!hadController) return;
           try {
-            if (!sessionStorage.getItem('sam_sw_reloaded_710')) {
-              sessionStorage.setItem('sam_sw_reloaded_710', '1');
+            if (!sessionStorage.getItem('sam_sw_reloaded_720')) {
+              sessionStorage.setItem('sam_sw_reloaded_720', '1');
               location.reload();
             }
           } catch {}
