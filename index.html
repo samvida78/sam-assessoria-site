@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>SAM Assessoria e Treinamentos · Executive Suite 7.0</title>
+  <title>SAM Assessoria e Treinamentos · Executive Suite 7.1</title>
   <meta name="description" content="SAM Assessoria e Treinamentos — Plataforma executiva de gestão de rede, agências, corbans, indicadores e relatórios." />
   <meta name="theme-color" content="#090c13" />
   <link rel="canonical" href="https://www.samassessoria.com.br/" />
@@ -4730,6 +4730,20 @@ html[data-theme="dark"] .cloud-sync-pill.is-error {
   display: block;
 }
 
+.ops-visually-hidden-file {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
 </style>
 <style data-inline="mobile">
 /* ==========================================================================
@@ -5322,13 +5336,13 @@ html, body {
         </svg>
 
         <div class="auth-hero-content">
-          <div class="auth-ceo-kicker"><i class="fa-solid fa-crown"></i>COMANDO EXECUTIVO C-SUITE · SAM 7.0</div>
+          <div class="auth-ceo-kicker"><i class="fa-solid fa-crown"></i>COMANDO EXECUTIVO C-SUITE · SAM 7.1</div>
           <div class="auth-brand-row">
             <div class="sam-logo-pill-hero">
               <img data-sam-logo="full" alt="SAM Assessoria e Treinamento" />
             </div>
             <div>
-              <div class="auth-brand-title">EXECUTIVE SUITE <span class="brand-exec-pill ms-1">Web 7.0</span></div>
+              <div class="auth-brand-title">EXECUTIVE SUITE <span class="brand-exec-pill ms-1">Web 7.1</span></div>
               <div class="auth-brand-sub">Presidência &amp; Gestão de Rede Expresso · www.samassessoria.com.br</div>
             </div>
           </div>
@@ -5381,7 +5395,7 @@ html, body {
         <div class="mb-3">
           <img data-sam-logo="full" class="sam-logo-pill-form" alt="SAM Assessoria e Treinamento" />
           <div class="auth-vault-badge"><i class="fa-solid fa-shield-halved"></i>ACESSO EXECUTIVO PROTEGIDO</div>
-          <h4 class="fw-bold mb-1" style="color:var(--mol-ink);letter-spacing:-.025em;">Portal Executivo SAM 7.0</h4>
+          <h4 class="fw-bold mb-1" style="color:var(--mol-ink);letter-spacing:-.025em;">Portal Executivo SAM 7.1</h4>
           <p class="small mb-0" style="color:var(--mol-ink-muted);">Informe seu e-mail, login ou credencial de convidado para entrar.</p>
         </div>
 
@@ -5505,7 +5519,7 @@ html, body {
             <div class="sam-logo-pill-hero sm"><img data-sam-logo="full" alt="SAM Assessoria e Treinamento" /></div>
             <div>
               <div class="auth-brand-title">RECUPERAÇÃO SEGURA</div>
-              <div class="auth-brand-sub">Validação Cadastral Obrigatória · SAM 7.0</div>
+              <div class="auth-brand-sub">Validação Cadastral Obrigatória · SAM 7.1</div>
             </div>
           </div>
           <h2 class="auth-hero-headline" style="font-size:21px;">Valide sua <em>identidade</em> para redefinir.</h2>
@@ -5582,7 +5596,7 @@ html, body {
         <div class="mol-sidebar-top">
           <div class="mol-brand-inline">
             <div class="sam-logo-pill-sidebar"><img data-sam-logo="full" alt="SAM Assessoria e Treinamento" /></div>
-            <span class="brand-exec-pill">7.0</span>
+            <span class="brand-exec-pill">7.1</span>
           </div>
           <button class="btn btn-sm text-white-50 border-0 p-1" onclick="toggleSidebar()" title="Recolher menu"><i class="fa-solid fa-angles-left"></i></button>
         </div>
@@ -5665,7 +5679,7 @@ html, body {
         </button>
         <div class="sidebar-status-line">
           <span><span class="status-live-dot me-1"></span>Nuvem Ativa</span>
-          <span style="font-family:var(--mol-font-mono);font-size:10px;">SAM v7.0</span>
+          <span style="font-family:var(--mol-font-mono);font-size:10px;">SAM v7.1</span>
         </div>
       </div>
     </aside>
@@ -5804,7 +5818,7 @@ html, body {
     <div class="mol-sheet-handle"></div>
     <div class="d-flex justify-content-between align-items-center mb-2">
       <div>
-        <div class="dash-eyebrow mb-0">Menu Completo · SAM 7.0</div>
+        <div class="dash-eyebrow mb-0">Menu Completo · SAM 7.1</div>
         <h6 class="fw-bold mb-0">Todas as Abas do Sistema</h6>
       </div>
       <button class="btn btn-sm btn-outline-secondary" onclick="closeMobileSheets()"><i class="fa-solid fa-xmark"></i></button>
@@ -15106,9 +15120,10 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
 
   function dataUrlToBlob(dataUrl) {
     const str = String(dataUrl || '');
-    const m = str.match(/^data:([^;]+);base64,(.+)$/);
+    const m = str.match(/^data:([^;,]+)?(?:;charset=[^;,]+)?;base64,(.+)$/i);
     if (!m) throw new Error('DataURL inválida');
-    const mime = m[1] || 'image/jpeg';
+    let mime = String(m[1] || 'image/jpeg').toLowerCase();
+    if (!mime.startsWith('image/') || mime === 'image/jpg') mime = mime === 'image/jpg' ? 'image/jpeg' : 'image/jpeg';
     const b64 = m[2];
     const bin = atob(b64);
     const len = bin.length;
@@ -15118,8 +15133,13 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   }
 
   function extFromMime(mime) {
-    if (mime === 'image/png') return 'png';
-    if (mime === 'image/webp') return 'webp';
+    const m = String(mime || '').toLowerCase();
+    if (m === 'image/png') return 'png';
+    if (m === 'image/webp') return 'webp';
+    if (m === 'image/heic') return 'heic';
+    if (m === 'image/heif') return 'heif';
+    if (m === 'image/avif') return 'avif';
+    if (m === 'image/gif') return 'gif';
     return 'jpg';
   }
 
@@ -15557,6 +15577,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
 
   async function pushNetworkState(db, reason = '') {
     if (!db) return { ok: false, skipped: true };
+    if (global.__SAM_DISABLE_NETWORK_PUSH__ === true) return { ok: false, skipped: true };
     if (!canReadCloud() || isWriteBlocked()) return { ok: false, skipped: true };
 
     const cuStart = typeof global.getSamCurrentUser === 'function' ? global.getSamCurrentUser() : global.currentUser;
@@ -16612,15 +16633,18 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
                 <label class="form-check-label fw-semibold" for="ckopAutoSavePhoto" style="font-size:11px;">Salvar automaticamente ao capturar</label>
               </div>
             </div>
-            <div class="d-flex flex-wrap gap-2 align-items-center">
+            <div class="d-flex flex-wrap gap-2 align-items-center position-relative">
               <button type="button" id="btnCkopCamera" class="btn btn-sm btn-primary fw-bold" onclick="SamOps.openCameraCapture()">
                 <i class="fa-solid fa-camera me-1"></i>Tirar Foto (Câmera)
               </button>
-              <button type="button" id="btnCkopGallery" class="btn btn-sm btn-outline-primary fw-semibold" onclick="document.getElementById('ckopGalleryInput')?.click()">
+              <label for="ckopCameraFallbackInput" id="btnCkopNativeCam" class="btn btn-sm btn-outline-dark fw-semibold mb-0" style="cursor:pointer;">
+                <i class="fa-solid fa-mobile-screen-button me-1"></i>Câmera Nativa
+              </label>
+              <label for="ckopGalleryInput" id="btnCkopGallery" class="btn btn-sm btn-outline-primary fw-semibold mb-0" style="cursor:pointer;">
                 <i class="fa-solid fa-images me-1"></i>Escolher Foto / Galeria
-              </button>
-              <input id="ckopGalleryInput" type="file" accept="image/*" multiple class="d-none" onchange="SamOps.handlePhotoFiles(this.files, 'galeria'); this.value='';" />
-              <input id="ckopCameraFallbackInput" type="file" accept="image/*" capture="environment" class="d-none" onchange="SamOps.handlePhotoFiles(this.files, 'camera'); this.value='';" />
+              </label>
+              <input id="ckopGalleryInput" type="file" accept="image/*,.jpg,.jpeg,.png,.webp,.heic,.heif" multiple class="ops-visually-hidden-file" onchange="SamOps.handlePhotoInputChange(this, 'galeria')" />
+              <input id="ckopCameraFallbackInput" type="file" accept="image/*,.jpg,.jpeg,.png,.webp,.heic,.heif" capture="environment" class="ops-visually-hidden-file" onchange="SamOps.handlePhotoInputChange(this, 'camera')" />
             </div>
             <div id="ckopDraftPhotos" class="ops-photo-strip mt-2">
               ${activePhotos.length ? activePhotos.map((ph, idx) => `
@@ -16714,41 +16738,69 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     state.ckopAutoSavePhoto = !!checked;
   }
 
+  function compressImageViaDataUrl(rawUrl) {
+    return new Promise((resolve, reject) => {
+      try {
+        const img = new Image();
+        img.onload = () => {
+          try {
+            const maxDim = 1280;
+            let w = img.naturalWidth || 960;
+            let h = img.naturalHeight || 720;
+            if (w > maxDim || h > maxDim) {
+              const ratio = Math.min(maxDim / w, maxDim / h);
+              w = Math.max(1, Math.round(w * ratio));
+              h = Math.max(1, Math.round(h * ratio));
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) { resolve(rawUrl.startsWith('data:image/') ? rawUrl : ''); return; }
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(img, 0, 0, w, h);
+            const compressed = canvas.toDataURL('image/jpeg', 0.78);
+            resolve(compressed || (rawUrl.startsWith('data:image/') ? rawUrl : ''));
+          } catch (err) {
+            if (rawUrl.startsWith('data:image/')) resolve(rawUrl);
+            else reject(err);
+          }
+        };
+        img.onerror = () => {
+          if (rawUrl.startsWith('data:image/')) resolve(rawUrl);
+          else reject(new Error('Formato de imagem não suportado pelo navegador.'));
+        };
+        img.src = rawUrl;
+      } catch (err) {
+        reject(err);
+      }
+    });
+  }
+
   function compressImageFileToDataUrl(fileOrBlob) {
     return new Promise((resolve, reject) => {
       try {
+        if (typeof URL !== 'undefined' && typeof URL.createObjectURL === 'function') {
+          const objUrl = URL.createObjectURL(fileOrBlob);
+          compressImageViaDataUrl(objUrl)
+            .then((res) => {
+              try { URL.revokeObjectURL(objUrl); } catch {}
+              if (res && res.startsWith('data:image/')) { resolve(res); return; }
+              throw new Error('Fallback para FileReader');
+            })
+            .catch(() => {
+              try { URL.revokeObjectURL(objUrl); } catch {}
+              const reader = new FileReader();
+              reader.onerror = () => reject(new Error('Falha ao ler arquivo de imagem.'));
+              reader.onload = () => compressImageViaDataUrl(String(reader.result || '')).then(resolve).catch(reject);
+              reader.readAsDataURL(fileOrBlob);
+            });
+          return;
+        }
         const reader = new FileReader();
         reader.onerror = () => reject(new Error('Falha ao ler arquivo de imagem.'));
-        reader.onload = () => {
-          const rawUrl = String(reader.result || '');
-          const img = new Image();
-          img.onload = () => {
-            try {
-              const maxDim = 1280;
-              let w = img.naturalWidth || 960;
-              let h = img.naturalHeight || 720;
-              if (w > maxDim || h > maxDim) {
-                const ratio = Math.min(maxDim / w, maxDim / h);
-                w = Math.max(1, Math.round(w * ratio));
-                h = Math.max(1, Math.round(h * ratio));
-              }
-              const canvas = document.createElement('canvas');
-              canvas.width = w;
-              canvas.height = h;
-              const ctx = canvas.getContext('2d');
-              if (!ctx) { resolve(rawUrl); return; }
-              ctx.fillStyle = '#ffffff';
-              ctx.fillRect(0, 0, w, h);
-              ctx.drawImage(img, 0, 0, w, h);
-              const compressed = canvas.toDataURL('image/jpeg', 0.78);
-              resolve(compressed || rawUrl);
-            } catch {
-              resolve(rawUrl);
-            }
-          };
-          img.onerror = () => resolve(rawUrl);
-          img.src = rawUrl;
-        };
+        reader.onload = () => compressImageViaDataUrl(String(reader.result || '')).then(resolve).catch(reject);
         reader.readAsDataURL(fileOrBlob);
       } catch (err) {
         reject(err);
@@ -16756,19 +16808,44 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     });
   }
 
-  function syncRegistroEntryToCloud(entry) {
-    if (!entry) return;
+  function syncRegistroEntryToCloud(entry, { notifyResult = false } = {}) {
+    if (!entry) return Promise.resolve({ ok: false, skipped: true });
     entry.updatedAt = new Date().toISOString();
-    if (global.SamCloud?.pushRegistro) {
-      global.SamCloud.pushRegistro(entry).then((res) => {
-        if (res?.ok) {
-          try {
-            if (global.molDesktop?.saveState && getDb()) global.molDesktop.saveState(getDb());
-          } catch {}
-          global.render?.();
+    if (!global.SamCloud?.pushRegistro) return Promise.resolve({ ok: false, skipped: true });
+    return global.SamCloud.pushRegistro(entry).then((res) => {
+      try {
+        if (global.molDesktop?.saveState && getDb()) global.molDesktop.saveState(getDb());
+      } catch {}
+      global.render?.();
+      if (notifyResult && !res?.skipped) {
+        if (res?.ok && !entry.pendingSync) {
+          global.showToast?.('Foto publicada na nuvem', 'Registro e fotos já estão visíveis para toda a equipe.', 'success');
+        } else if (!res?.ok || entry.pendingSync) {
+          global.showToast?.('Salvo localmente (envio pendente)', res?.error || 'Sem conexão com a nuvem agora; clique em Nuvem Ativa ao reconectar.', 'warning');
         }
-      }).catch(() => {});
+      }
+      return res;
+    }).catch((err) => {
+      if (notifyResult) {
+        global.showToast?.('Salvo localmente (envio pendente)', String(err?.message || err), 'warning');
+      }
+      return { ok: false, error: String(err?.message || err) };
+    });
+  }
+
+  function resolveCkopTargetChave() {
+    let chave = document.getElementById('ckopExpressoSelect')?.value || pickerState.ckop.chave || state.ckopSelectedChave || '';
+    if (!chave) {
+      const filtered = filterPickerCorbans('ckop');
+      if (filtered.length === 1) {
+        chave = String(filtered[0].chave);
+        pickerState.ckop.chave = chave;
+        state.ckopSelectedChave = chave;
+        const sel = document.getElementById('ckopExpressoSelect');
+        if (sel) sel.value = chave;
+      }
     }
+    return chave;
   }
 
   function commitPhotosToTarget(photoObjects) {
@@ -16776,7 +16853,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     if (guardRo('Registrar foto do Expresso')) return;
     const d = getDb();
     ensureOpsCollections(d);
-    const chave = document.getElementById('ckopExpressoSelect')?.value || pickerState.ckop.chave || state.ckopSelectedChave || '';
+    const chave = resolveCkopTargetChave();
     const editing = state.ckopEditingId ? (d.checkinLogs || []).find((x) => x.id === state.ckopEditingId) : null;
 
     if (state.ckopAutoSavePhoto && chave) {
@@ -16787,7 +16864,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
         editing.photos.push(...photoObjects);
         editing.updatedAt = nowIso;
         global.saveDB?.();
-        syncRegistroEntryToCloud(editing);
+        syncRegistroEntryToCloud(editing, { notifyResult: true });
         global.showToast?.('Foto salva em Registros', `${photoObjects.length} foto(s) anexada(s) ao Expresso ${editing.chave} · ${editing.corbanNome}.`, 'success');
         global.render?.();
         return;
@@ -16812,7 +16889,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       };
       d.checkinLogs.unshift(newEntry);
       global.saveDB?.();
-      syncRegistroEntryToCloud(newEntry);
+      syncRegistroEntryToCloud(newEntry, { notifyResult: true });
       global.showToast?.('Foto salva em Registros', `${newEntry.chave} · ${newEntry.corbanNome} registrado com ${photoObjects.length} foto(s).`, 'success');
       global.render?.();
       return;
@@ -16832,11 +16909,27 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     global.render?.();
   }
 
+  function isLikelyImageFile(f) {
+    if (!f) return false;
+    const t = String(f.type || '').toLowerCase();
+    if (!t || t.startsWith('image/') || t === 'application/octet-stream') return true;
+    const n = String(f.name || '').toLowerCase();
+    return /\.(jpe?g|png|webp|heic|heif|avif|gif|bmp)$/.test(n);
+  }
+
   async function handlePhotoFiles(fileList, source = 'galeria') {
     if (guardRo('Registrar foto do Expresso')) return;
-    const files = Array.from(fileList || []).filter((f) => f && (!f.type || f.type.startsWith('image/')));
-    if (!files.length) return;
+    const all = Array.from(fileList || []).filter(Boolean);
+    const files = all.filter(isLikelyImageFile);
+    if (!files.length) {
+      if (all.length) {
+        global.showToast?.('Arquivo inválido', 'Selecione uma imagem (JPG, PNG, WEBP ou HEIC).', 'warning');
+      }
+      return;
+    }
+    global.showToast?.('Processando foto...', 'Otimizando imagem para salvar em Registros e na nuvem.', 'info');
     const photos = [];
+    let lastErr = '';
     for (const f of files.slice(0, 6)) {
       try {
         const dataUrl = await compressImageFileToDataUrl(f);
@@ -16849,9 +16942,24 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
             source
           });
         }
-      } catch {}
+      } catch (err) {
+        lastErr = String(err?.message || err);
+      }
     }
-    if (photos.length) commitPhotosToTarget(photos);
+    if (photos.length) {
+      commitPhotosToTarget(photos);
+    } else {
+      global.showToast?.('Não foi possível ler a imagem', lastErr || 'Tente tirar a foto novamente usando "Câmera Nativa" ou JPG/PNG da galeria.', 'warning');
+    }
+  }
+
+  async function handlePhotoInputChange(inputEl, source = 'galeria') {
+    const files = Array.from(inputEl?.files || []);
+    try {
+      if (files.length) await handlePhotoFiles(files, source);
+    } finally {
+      try { if (inputEl) inputEl.value = ''; } catch {}
+    }
   }
 
   function removeDraftPhoto(photoId) {
@@ -16880,15 +16988,40 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     document.getElementById('samCameraOverlay')?.remove();
   }
 
+  function showCameraFallbackModal(chave) {
+    document.getElementById('samCameraOverlay')?.remove();
+    const ov = document.createElement('div');
+    ov.id = 'samCameraOverlay';
+    ov.className = 'ops-camera-overlay';
+    ov.innerHTML = `
+      <div class="ops-camera-card" style="max-width:440px;">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <div class="fw-bold small"><i class="fa-solid fa-camera me-2 text-warning"></i>Anexar Foto do Expresso ${chave ? `(${esc(chave)})` : ''}</div>
+          <button type="button" class="btn btn-sm btn-outline-light py-0 px-2" onclick="SamOps.closeCameraModal()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <p class="small text-white-50 mb-3">Toque abaixo para usar diretamente a câmera do celular ou selecionar uma foto da galeria:</p>
+        <div class="d-grid gap-2">
+          <label for="ckopCameraFallbackInput" class="btn btn-warning text-dark fw-bold mb-0" style="cursor:pointer;" onclick="SamOps.closeCameraModal()">
+            <i class="fa-solid fa-mobile-screen-button me-2"></i>Abrir Câmera do Celular
+          </label>
+          <label for="ckopGalleryInput" class="btn btn-outline-light fw-semibold mb-0" style="cursor:pointer;" onclick="SamOps.closeCameraModal()">
+            <i class="fa-solid fa-images me-2"></i>Escolher Foto da Galeria
+          </label>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(ov);
+  }
+
   async function openCameraCapture() {
     if (guardRo('Tirar foto do Expresso')) return;
-    const chave = document.getElementById('ckopExpressoSelect')?.value || pickerState.ckop.chave || state.ckopSelectedChave || '';
+    const chave = resolveCkopTargetChave();
     if (!chave && state.ckopAutoSavePhoto) {
       global.showToast?.('Selecione o Expresso primeiro', 'Escolha um Expresso da base (Encarteirado ou Transacional) para que a foto vá direto para ele em Registros.', 'warning');
       return;
     }
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      document.getElementById('ckopCameraFallbackInput')?.click();
+      showCameraFallbackModal(chave);
       return;
     }
     try {
@@ -16914,7 +17047,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
           <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-3">
             <div class="d-flex gap-2">
               <button type="button" class="btn btn-sm btn-outline-light" onclick="SamOps.toggleCameraFacing()"><i class="fa-solid fa-camera-rotate me-1"></i>Alternar Câmera</button>
-              <button type="button" class="btn btn-sm btn-outline-secondary" onclick="SamOps.closeCameraModal();document.getElementById('ckopCameraFallbackInput')?.click();"><i class="fa-solid fa-folder-open me-1"></i>Arquivo/Câmera</button>
+              <label for="ckopCameraFallbackInput" class="btn btn-sm btn-outline-secondary mb-0" style="cursor:pointer;" onclick="SamOps.closeCameraModal()"><i class="fa-solid fa-folder-open me-1"></i>Arquivo/Câmera</label>
             </div>
             <button type="button" id="btnCaptureCameraFrame" class="btn btn-sm btn-warning text-dark fw-bold px-4" onclick="SamOps.captureCameraFrame()">
               <i class="fa-solid fa-circle-dot me-1"></i>Capturar Foto
@@ -16930,8 +17063,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       }
     } catch {
       closeCameraModal();
-      global.showToast?.('Abrindo seleção de imagem', 'Câmera ao vivo indisponível neste dispositivo — escolha ou capture pela câmera nativa.', 'info');
-      document.getElementById('ckopCameraFallbackInput')?.click();
+      showCameraFallbackModal(chave);
     }
   }
 
@@ -17112,7 +17244,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     if (guardRo('Salvar Registro')) return;
     const d = getDb();
     ensureOpsCollections(d);
-    const chave = document.getElementById('ckopExpressoSelect')?.value || pickerState.ckop.chave || '';
+    const chave = resolveCkopTargetChave();
     if (!chave) {
       global.showToast?.('Selecione um Expresso', 'Escolha ou busque um Expresso da base antes de salvar.', 'warning');
       return;
@@ -17153,7 +17285,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     state.ckopDraftPhotos = [];
     pickerState.ckop.chave = '';
     global.saveDB?.();
-    syncRegistroEntryToCloud(finalEntry);
+    syncRegistroEntryToCloud(finalEntry, { notifyResult: (finalEntry.photos || []).length > 0 });
     global.showToast?.('Registro salvo', `${finalEntry.chave} · ${finalEntry.corbanNome} (${fmtDateBr(finalEntry.data)}) gravado em Registros.`, 'success');
     global.render?.();
   }
@@ -18089,6 +18221,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     exportCheckinOpCsv,
     toggleAutoSavePhoto,
     handlePhotoFiles,
+    handlePhotoInputChange,
     removeDraftPhoto,
     openCameraCapture,
     toggleCameraFacing,
@@ -24386,7 +24519,7 @@ async function bootstrapApp() {
     await refreshDiskBackupsList();
     window.molDesktop.onMenuCommand(({ cmd, payload }) => {
       if (cmd === 'showAbout') {
-        alert(`SAM Assessoria e Treinamentos App v7.0.0\nSite: https://www.samassessoria.com.br\nBase atual: ${db?.summary?.referenceDate || '-'}\nPasta de dados: ${appInfo?.userDataPath || '-'}`);
+        alert(`SAM Assessoria e Treinamentos App v7.1.0\nSite: https://www.samassessoria.com.br\nBase atual: ${db?.summary?.referenceDate || '-'}\nPasta de dados: ${appInfo?.userDataPath || '-'}`);
         return;
       }
       if (cmd === 'toggleTheme') { toggleTheme(); return; }
@@ -24443,8 +24576,8 @@ bootstrapApp();
         navigator.serviceWorker.addEventListener('controllerchange', () => {
           if (!hadController) return;
           try {
-            if (!sessionStorage.getItem('sam_sw_reloaded_700')) {
-              sessionStorage.setItem('sam_sw_reloaded_700', '1');
+            if (!sessionStorage.getItem('sam_sw_reloaded_710')) {
+              sessionStorage.setItem('sam_sw_reloaded_710', '1');
               location.reload();
             }
           } catch {}
