@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>SAM Assessoria e Treinamentos · Executive Suite 6.2</title>
+  <title>SAM Assessoria e Treinamentos · Executive Suite 7.0</title>
   <meta name="description" content="SAM Assessoria e Treinamentos — Plataforma executiva de gestão de rede, agências, corbans, indicadores e relatórios." />
   <meta name="theme-color" content="#090c13" />
   <link rel="canonical" href="https://www.samassessoria.com.br/" />
@@ -4652,6 +4652,84 @@ html, body {
   }
 }
 
+/* ==================== CLOUD SYNC PILL & CORBAN PHOTO GALLERY (v7.0) ==================== */
+.cloud-sync-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  border: 1px solid var(--mol-border);
+  background: var(--mol-surface-2);
+  color: var(--mol-ink-2);
+  cursor: pointer;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+.cloud-sync-pill:hover {
+  border-color: var(--mol-gold-border);
+  transform: translateY(-1px);
+}
+.cloud-sync-pill.is-online {
+  border-color: rgba(16, 185, 129, 0.35);
+  background: rgba(16, 185, 129, 0.09);
+  color: #047857;
+}
+html[data-theme="dark"] .cloud-sync-pill.is-online {
+  color: #34d399;
+}
+.cloud-sync-pill.is-syncing {
+  border-color: rgba(217, 119, 6, 0.4);
+  background: rgba(245, 158, 11, 0.12);
+  color: #b45309;
+}
+html[data-theme="dark"] .cloud-sync-pill.is-syncing {
+  color: #fbbf24;
+}
+.cloud-sync-pill.is-offline,
+.cloud-sync-pill.is-error {
+  border-color: rgba(239, 68, 68, 0.35);
+  background: rgba(239, 68, 68, 0.08);
+  color: #b91c1c;
+}
+html[data-theme="dark"] .cloud-sync-pill.is-offline,
+html[data-theme="dark"] .cloud-sync-pill.is-error {
+  color: #f87171;
+}
+
+.mobile-icon-btn.is-online i { color: #10b981; }
+.mobile-icon-btn.is-syncing i { color: #f59e0b; }
+.mobile-icon-btn.is-offline i,
+.mobile-icon-btn.is-error i { color: #ef4444; }
+
+.corban-photo-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+  gap: 8px;
+}
+.corban-photo-tile {
+  padding: 0;
+  border: 1px solid var(--mol-border);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #0f172a;
+  aspect-ratio: 1 / 1;
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+.corban-photo-tile:hover {
+  transform: scale(1.03);
+  box-shadow: var(--mol-shadow-sm);
+}
+.corban-photo-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
 </style>
 <style data-inline="mobile">
 /* ==========================================================================
@@ -5192,6 +5270,35 @@ html, body {
   .card-tpl-pills {
     max-height: 185px;
   }
+  .corban-photo-gallery-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .mol-mobile-topbar {
+    padding: 0 8px;
+    gap: 6px;
+  }
+  .mobile-bar-left {
+    gap: 6px;
+  }
+  .mobile-bar-actions {
+    gap: 4px;
+  }
+  .mobile-icon-btn,
+  .mobile-avatar-btn {
+    width: 31px;
+    height: 31px;
+    font-size: 12.5px;
+    border-radius: 9px;
+  }
+  .mobile-bar-ref {
+    font-size: 10px;
+  }
+}
+@media (max-width: 430px) {
+  #mobileThemeBtn {
+    display: none !important;
+  }
 }
 
 </style>
@@ -5215,13 +5322,13 @@ html, body {
         </svg>
 
         <div class="auth-hero-content">
-          <div class="auth-ceo-kicker"><i class="fa-solid fa-crown"></i>COMANDO EXECUTIVO C-SUITE · SAM 6.2</div>
+          <div class="auth-ceo-kicker"><i class="fa-solid fa-crown"></i>COMANDO EXECUTIVO C-SUITE · SAM 7.0</div>
           <div class="auth-brand-row">
             <div class="sam-logo-pill-hero">
               <img data-sam-logo="full" alt="SAM Assessoria e Treinamento" />
             </div>
             <div>
-              <div class="auth-brand-title">EXECUTIVE SUITE <span class="brand-exec-pill ms-1">Web 6.2</span></div>
+              <div class="auth-brand-title">EXECUTIVE SUITE <span class="brand-exec-pill ms-1">Web 7.0</span></div>
               <div class="auth-brand-sub">Presidência &amp; Gestão de Rede Expresso · www.samassessoria.com.br</div>
             </div>
           </div>
@@ -5274,7 +5381,7 @@ html, body {
         <div class="mb-3">
           <img data-sam-logo="full" class="sam-logo-pill-form" alt="SAM Assessoria e Treinamento" />
           <div class="auth-vault-badge"><i class="fa-solid fa-shield-halved"></i>ACESSO EXECUTIVO PROTEGIDO</div>
-          <h4 class="fw-bold mb-1" style="color:var(--mol-ink);letter-spacing:-.025em;">Portal Executivo SAM 6.2</h4>
+          <h4 class="fw-bold mb-1" style="color:var(--mol-ink);letter-spacing:-.025em;">Portal Executivo SAM 7.0</h4>
           <p class="small mb-0" style="color:var(--mol-ink-muted);">Informe seu e-mail, login ou credencial de convidado para entrar.</p>
         </div>
 
@@ -5398,7 +5505,7 @@ html, body {
             <div class="sam-logo-pill-hero sm"><img data-sam-logo="full" alt="SAM Assessoria e Treinamento" /></div>
             <div>
               <div class="auth-brand-title">RECUPERAÇÃO SEGURA</div>
-              <div class="auth-brand-sub">Validação Cadastral Obrigatória · SAM 6.2</div>
+              <div class="auth-brand-sub">Validação Cadastral Obrigatória · SAM 7.0</div>
             </div>
           </div>
           <h2 class="auth-hero-headline" style="font-size:21px;">Valide sua <em>identidade</em> para redefinir.</h2>
@@ -5475,7 +5582,7 @@ html, body {
         <div class="mol-sidebar-top">
           <div class="mol-brand-inline">
             <div class="sam-logo-pill-sidebar"><img data-sam-logo="full" alt="SAM Assessoria e Treinamento" /></div>
-            <span class="brand-exec-pill">6.2</span>
+            <span class="brand-exec-pill">7.0</span>
           </div>
           <button class="btn btn-sm text-white-50 border-0 p-1" onclick="toggleSidebar()" title="Recolher menu"><i class="fa-solid fa-angles-left"></i></button>
         </div>
@@ -5557,8 +5664,8 @@ html, body {
           <span class="kbd-chip" style="background:rgba(255,255,255,.07);color:#f0cf82;border-color:rgba(226,192,110,.25);">Tema</span>
         </button>
         <div class="sidebar-status-line">
-          <span><span class="status-live-dot me-1"></span>Base Local Ativa</span>
-          <span style="font-family:var(--mol-font-mono);font-size:10px;">SAM v6.2</span>
+          <span><span class="status-live-dot me-1"></span>Nuvem Ativa</span>
+          <span style="font-family:var(--mol-font-mono);font-size:10px;">SAM v7.0</span>
         </div>
       </div>
     </aside>
@@ -5582,6 +5689,7 @@ html, body {
           </div>
         </div>
         <div class="mobile-bar-actions">
+          <button id="mobileCloudSyncBtn" class="mobile-icon-btn is-online" onclick="manualCloudSync()" title="Sincronizar Nuvem Agora"><i class="fa-solid fa-cloud"></i></button>
           <button class="mobile-icon-btn" onclick="openCommandPalette()" title="Buscar"><i class="fa-solid fa-magnifying-glass"></i></button>
           <button class="mobile-icon-btn" onclick="openDrawer('BEC')" title="Alertas BEC / CERT">
             <i class="fa-solid fa-bell" style="color:var(--mol-gold-dark);"></i>
@@ -5603,6 +5711,10 @@ html, body {
             <span class="status-live-dot"></span>
             <span>Ref. <strong id="topRefDateBadge">--</strong></span>
           </span>
+          <button type="button" id="cloudSyncPill" class="cloud-sync-pill is-online d-none d-md-inline-flex" onclick="manualCloudSync()" title="Sincronizar relatório diário, fotos e registros com a nuvem">
+            <i class="fa-solid fa-cloud"></i>
+            <span id="cloudSyncLabel">Nuvem Ativa</span>
+          </button>
           <span id="scopeBadge" class="badge bg-primary d-none" style="font-size:11px;padding:5px 10px;border-radius:999px;"></span>
           <span id="guestModePill" class="guest-topbar-pill d-none"><i class="fa-solid fa-eye me-1"></i>MODO CONVIDADO · SOMENTE LEITURA</span>
         </div>
@@ -5692,7 +5804,7 @@ html, body {
     <div class="mol-sheet-handle"></div>
     <div class="d-flex justify-content-between align-items-center mb-2">
       <div>
-        <div class="dash-eyebrow mb-0">Menu Completo · SAM 6.2</div>
+        <div class="dash-eyebrow mb-0">Menu Completo · SAM 7.0</div>
         <h6 class="fw-bold mb-0">Todas as Abas do Sistema</h6>
       </div>
       <button class="btn btn-sm btn-outline-secondary" onclick="closeMobileSheets()"><i class="fa-solid fa-xmark"></i></button>
@@ -14885,6 +14997,912 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
 })(window);
 
   </script>
+  <script data-inline="sam-cloud">
+/* ==========================================================================
+   SAM ASSESSORIA · CLOUD SYNC ENGINE (v7.0)
+   Supabase PostgreSQL + Storage (sa-east-1)
+   Sincronização automática em tempo real entre Portal Web, Android e Desktop
+   ========================================================================== */
+
+(function (global) {
+  'use strict';
+
+  const SUPABASE_URL = 'https://wtyagtccbnkyqzxajdns.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_9IndBmLDIwrd9zqSc6Hs6w_v1uf5vgY';
+  const CLIENT_INFO = 'sam-assessoria-app-v7';
+  const STORAGE_BUCKET = 'sam-fotos';
+  const POLL_INTERVAL_MS = 15000;
+  const DEFAULT_TIMEOUT_MS = 12000;
+
+  let syncInFlight = null;
+  let pollTimer = null;
+  let autoSyncCallbacks = null;
+  let listenersBound = false;
+
+  const cloudState = {
+    status: 'idle', // 'idle' | 'syncing' | 'online' | 'offline' | 'error' | 'disabled'
+    lastSyncAt: null,
+    cloudVersion: 0,
+    referenceDate: '',
+    updatedBy: '',
+    error: ''
+  };
+
+  function emitStatus(patch) {
+    Object.assign(cloudState, patch || {});
+    try {
+      global.dispatchEvent(new CustomEvent('sam-cloud-status', { detail: { ...cloudState } }));
+    } catch {}
+  }
+
+  function getState() {
+    return { ...cloudState };
+  }
+
+  function isCloudDisabled() {
+    if (global.__SAM_DISABLE_CLOUD__ === true) return true;
+    try {
+      const sp = new URLSearchParams(global.location?.search || '');
+      if (sp.has('offline') || sp.has('nocloud')) return true;
+    } catch {}
+    return false;
+  }
+
+  function isWriteBlocked() {
+    if (isCloudDisabled()) return true;
+    if (global.__SAM_DISABLE_CLOUD_WRITE__ === true) return true;
+    try {
+      const cu = typeof global.getSamCurrentUser === 'function' ? global.getSamCurrentUser() : global.currentUser;
+      if (cu && typeof global.isGuestUser === 'function' && global.isGuestUser(cu)) return true;
+    } catch {}
+    return false;
+  }
+
+  function canReadCloud() {
+    if (isCloudDisabled()) return false;
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) return false;
+    return true;
+  }
+
+  function baseHeaders(extra) {
+    return {
+      apikey: SUPABASE_KEY,
+      Authorization: `Bearer ${SUPABASE_KEY}`,
+      'x-client-info': CLIENT_INFO,
+      ...(extra || {})
+    };
+  }
+
+  async function fetchWithTimeout(url, options = {}, timeoutMs = DEFAULT_TIMEOUT_MS) {
+    const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(() => { try { ctrl.abort(); } catch {} }, timeoutMs) : null;
+    try {
+      const res = await fetch(url, {
+        cache: 'no-store',
+        ...(options || {}),
+        signal: ctrl ? ctrl.signal : undefined
+      });
+      return res;
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+  }
+
+  function safeSegment(val, fallback) {
+    const clean = String(val || '').replace(/[^a-zA-Z0-9_-]+/g, '_').replace(/^_+|_+$/g, '');
+    return clean || fallback || 'item';
+  }
+
+  function parseBrDateNum(dateStr) {
+    const m = String(dateStr || '').trim().match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+    if (!m) return 0;
+    return Number(`${m[3]}${m[2]}${m[1]}`) || 0;
+  }
+
+  function isoMs(val) {
+    const t = Date.parse(String(val || ''));
+    return Number.isFinite(t) ? t : 0;
+  }
+
+  function dataUrlToBlob(dataUrl) {
+    const str = String(dataUrl || '');
+    const m = str.match(/^data:([^;]+);base64,(.+)$/);
+    if (!m) throw new Error('DataURL inválida');
+    const mime = m[1] || 'image/jpeg';
+    const b64 = m[2];
+    const bin = atob(b64);
+    const len = bin.length;
+    const u8 = new Uint8Array(len);
+    for (let i = 0; i < len; i++) u8[i] = bin.charCodeAt(i);
+    return { blob: new Blob([u8], { type: mime }), mime };
+  }
+
+  function extFromMime(mime) {
+    if (mime === 'image/png') return 'png';
+    if (mime === 'image/webp') return 'webp';
+    return 'jpg';
+  }
+
+  // ==================== STORAGE DE FOTOS ====================
+  async function uploadPhotoDataUrl(chave, logId, photoObj) {
+    if (!photoObj) return photoObj;
+    if (photoObj.url && /^https?:\/\//i.test(photoObj.url)) return photoObj;
+    const rawData = String(photoObj.dataUrl || '');
+    if (!rawData.startsWith('data:image/')) return photoObj;
+    if (!canReadCloud() || isWriteBlocked()) return photoObj;
+
+    const { blob, mime } = dataUrlToBlob(rawData);
+    const ext = extFromMime(mime);
+    const photoId = safeSegment(photoObj.id, `ph-${Date.now()}`);
+    const objPath = `${safeSegment(chave, 'sem-chave')}/${safeSegment(logId, 'reg')}/${photoId}.${ext}`;
+    const endpoint = `${SUPABASE_URL}/storage/v1/object/${STORAGE_BUCKET}/${objPath}`;
+
+    const res = await fetchWithTimeout(endpoint, {
+      method: 'POST',
+      headers: baseHeaders({
+        'x-upsert': 'true',
+        'Content-Type': mime
+      }),
+      body: blob
+    }, 20000);
+
+    if (!res.ok) {
+      const txt = await res.text().catch(() => '');
+      throw new Error(`Upload foto HTTP ${res.status}: ${txt}`);
+    }
+
+    const publicUrl = `${SUPABASE_URL}/storage/v1/object/public/${STORAGE_BUCKET}/${objPath}`;
+    return {
+      id: photoObj.id || photoId,
+      url: publicUrl,
+      caption: photoObj.caption || 'Foto de campo',
+      takenAt: photoObj.takenAt || new Date().toISOString(),
+      source: photoObj.source || 'galeria'
+    };
+  }
+
+  async function ensurePhotosUploaded(chave, logId, photos) {
+    const arr = Array.isArray(photos) ? photos : [];
+    const out = [];
+    for (let i = 0; i < arr.length; i++) {
+      const ph = arr[i];
+      if (!ph) continue;
+      if (ph.url && /^https?:\/\//i.test(ph.url)) {
+        out.push({
+          id: ph.id || `ph-${i + 1}`,
+          url: ph.url,
+          caption: ph.caption || 'Foto de campo',
+          takenAt: ph.takenAt || new Date().toISOString(),
+          source: ph.source || 'galeria'
+        });
+        continue;
+      }
+      try {
+        const uploaded = await uploadPhotoDataUrl(chave, logId, ph);
+        out.push(uploaded);
+      } catch {
+        out.push(ph);
+      }
+    }
+    return out;
+  }
+
+  // ==================== MAPEAMENTOS TABELAS ====================
+  function registroToRow(entry, deleted = false) {
+    const nowIso = new Date().toISOString();
+    return {
+      id: String(entry.id),
+      chave: String(entry.chave || ''),
+      corban_nome: String(entry.corbanNome || ''),
+      ag: String(entry.ag || ''),
+      cidade: String(entry.cidade || ''),
+      uf: String(entry.uf || ''),
+      data: String(entry.data || ''),
+      horario: String(entry.horario || ''),
+      modalidade: String(entry.modalidade || 'Presencial'),
+      status: String(entry.status || 'Realizado'),
+      responsavel: String(entry.responsavel || ''),
+      observacoes: String(entry.observacoes || ''),
+      photos: Array.isArray(entry.photos) ? entry.photos : [],
+      deleted: !!deleted,
+      created_at: entry.createdAt || nowIso,
+      updated_at: entry.updatedAt || nowIso
+    };
+  }
+
+  function rowToRegistro(row) {
+    return {
+      id: String(row.id),
+      chave: String(row.chave || ''),
+      corbanNome: row.corban_nome || '',
+      ag: String(row.ag || ''),
+      cidade: row.cidade || '',
+      uf: row.uf || '',
+      data: row.data || '',
+      horario: row.horario || '',
+      modalidade: row.modalidade || 'Presencial',
+      status: row.status || 'Realizado',
+      responsavel: row.responsavel || '',
+      observacoes: row.observacoes || '',
+      photos: Array.isArray(row.photos) ? row.photos : [],
+      createdAt: row.created_at || new Date().toISOString(),
+      updatedAt: row.updated_at || row.created_at || new Date().toISOString(),
+      cloudSynced: true
+    };
+  }
+
+  function sugestaoToRow(entry, deleted = false) {
+    const nowIso = new Date().toISOString();
+    return {
+      id: String(entry.id),
+      titulo: String(entry.titulo || ''),
+      categoria: String(entry.categoria || 'Operacional'),
+      prioridade: String(entry.prioridade || 'Média'),
+      status: String(entry.status || 'Nova'),
+      autor: String(entry.autor || ''),
+      autor_role: String(entry.autorRole || ''),
+      descricao: String(entry.descricao || ''),
+      parecer: String(entry.parecer || ''),
+      chave: String(entry.chave || ''),
+      corban_nome: String(entry.corbanNome || ''),
+      ag: String(entry.ag || ''),
+      data: String(entry.data || ''),
+      votos: Number(entry.votos || 0),
+      resposta: String(entry.resposta || ''),
+      deleted: !!deleted,
+      created_at: entry.createdAt || nowIso,
+      updated_at: entry.updatedAt || nowIso
+    };
+  }
+
+  function rowToSugestao(row) {
+    return {
+      id: String(row.id),
+      titulo: row.titulo || '',
+      categoria: row.categoria || 'Operacional',
+      prioridade: row.prioridade || 'Média',
+      status: row.status || 'Nova',
+      autor: row.autor || '',
+      autorRole: row.autor_role || '',
+      descricao: row.descricao || '',
+      parecer: row.parecer || '',
+      chave: String(row.chave || ''),
+      corbanNome: row.corban_nome || '',
+      ag: String(row.ag || ''),
+      data: row.data || '',
+      votos: Number(row.votos || 0),
+      resposta: row.resposta || '',
+      createdAt: row.created_at || new Date().toISOString(),
+      updatedAt: row.updated_at || row.created_at || new Date().toISOString(),
+      cloudSynced: true
+    };
+  }
+
+  function tratamentoToRow(entry, deleted = false) {
+    const nowIso = new Date().toISOString();
+    return {
+      id: String(entry.id),
+      chave: String(entry.chave || ''),
+      corban_nome: String(entry.corbanNome || ''),
+      ag: String(entry.ag || ''),
+      cidade: String(entry.cidade || ''),
+      uf: String(entry.uf || ''),
+      cons: String(entry.cons || '---'),
+      data: String(entry.data || ''),
+      horario: String(entry.horario || ''),
+      interlocutor: String(entry.interlocutor || ''),
+      cargo_funcao: String(entry.cargoFuncao || ''),
+      assunto: String(entry.assunto || ''),
+      precisa_feedback: !!entry.precisaFeedback,
+      feedback_prazo: String(entry.feedbackPrazo || ''),
+      feedback_status: String(entry.feedbackStatus || 'Pendente'),
+      reivindicacoes: String(entry.reivindicacoes || ''),
+      responsavel: String(entry.responsavel || ''),
+      canal: String(entry.canal || ''),
+      status: String(entry.status || ''),
+      pauta: String(entry.pauta || ''),
+      feedback: String(entry.feedback || ''),
+      proximos_passos: String(entry.proximosPassos || ''),
+      deleted: !!deleted,
+      created_at: entry.createdAt || nowIso,
+      updated_at: entry.updatedAt || nowIso
+    };
+  }
+
+  function rowToTratamento(row) {
+    return {
+      id: String(row.id),
+      chave: String(row.chave || ''),
+      corbanNome: row.corban_nome || '',
+      ag: String(row.ag || ''),
+      cidade: row.cidade || '',
+      uf: row.uf || '',
+      cons: row.cons || '---',
+      data: row.data || '',
+      horario: row.horario || '',
+      interlocutor: row.interlocutor || '',
+      cargoFuncao: row.cargo_funcao || '',
+      assunto: row.assunto || '',
+      precisaFeedback: !!row.precisa_feedback,
+      feedbackPrazo: row.feedback_prazo || '',
+      feedbackStatus: row.feedback_status || (row.precisa_feedback ? 'Pendente' : 'Não requerido'),
+      reivindicacoes: row.reivindicacoes || '',
+      responsavel: row.responsavel || '',
+      createdAt: row.created_at || new Date().toISOString(),
+      updatedAt: row.updated_at || row.created_at || new Date().toISOString(),
+      cloudSynced: true
+    };
+  }
+
+  async function upsertTableRow(table, rowObj) {
+    const res = await fetchWithTimeout(`${SUPABASE_URL}/rest/v1/${table}?on_conflict=id`, {
+      method: 'POST',
+      headers: baseHeaders({
+        'Content-Type': 'application/json',
+        Prefer: 'resolution=merge-duplicates,return=representation'
+      }),
+      body: JSON.stringify(rowObj)
+    });
+    if (!res.ok) {
+      const txt = await res.text().catch(() => '');
+      throw new Error(`Upsert ${table} HTTP ${res.status}: ${txt}`);
+    }
+    const rows = await res.json().catch(() => []);
+    return Array.isArray(rows) ? rows[0] : rows;
+  }
+
+  async function softDeleteTableRow(table, id, baseObj = {}) {
+    if (!id || !canReadCloud() || isWriteBlocked()) return { ok: false, skipped: true };
+    const payload = {
+      ...baseObj,
+      id: String(id),
+      deleted: true,
+      updated_at: new Date().toISOString()
+    };
+    const res = await fetchWithTimeout(`${SUPABASE_URL}/rest/v1/${table}?on_conflict=id`, {
+      method: 'POST',
+      headers: baseHeaders({
+        'Content-Type': 'application/json',
+        Prefer: 'resolution=merge-duplicates,return=minimal'
+      }),
+      body: JSON.stringify(payload)
+    });
+    if (!res.ok) throw new Error(`Delete ${table} HTTP ${res.status}`);
+    return { ok: true };
+  }
+
+  // ==================== API OPERACIONAL PUBLICA ====================
+  async function pushRegistro(entry) {
+    if (!entry || !entry.id) return { ok: false, skipped: true };
+    entry.updatedAt = new Date().toISOString();
+    if (!canReadCloud() || isWriteBlocked()) {
+      entry.pendingSync = true;
+      return { ok: false, skipped: true, entry };
+    }
+    try {
+      emitStatus({ status: 'syncing' });
+      const uploadedPhotos = await ensurePhotosUploaded(entry.chave, entry.id, entry.photos);
+      entry.photos = uploadedPhotos;
+      const savedRow = await upsertTableRow('sam_registros', registroToRow(entry, false));
+      const allUploaded = uploadedPhotos.every((p) => !p.dataUrl || (p.url && /^https?:\/\//i.test(p.url)));
+      entry.pendingSync = !allUploaded;
+      entry.cloudSynced = true;
+      if (savedRow?.updated_at) entry.updatedAt = savedRow.updated_at;
+      emitStatus({ status: 'online', lastSyncAt: new Date().toISOString(), error: '' });
+      return { ok: true, entry };
+    } catch (err) {
+      entry.pendingSync = true;
+      emitStatus({ status: 'error', error: String(err?.message || err) });
+      return { ok: false, error: String(err?.message || err), entry };
+    }
+  }
+
+  async function deleteRegistro(id, existing) {
+    try {
+      const row = existing ? registroToRow(existing, true) : { id: String(id), deleted: true };
+      const r = await softDeleteTableRow('sam_registros', id, row);
+      if (r.ok) emitStatus({ status: 'online', lastSyncAt: new Date().toISOString(), error: '' });
+      return r;
+    } catch (err) {
+      emitStatus({ status: 'error', error: String(err?.message || err) });
+      return { ok: false, error: String(err?.message || err) };
+    }
+  }
+
+  async function pushSugestao(entry) {
+    if (!entry || !entry.id) return { ok: false, skipped: true };
+    entry.updatedAt = new Date().toISOString();
+    if (!canReadCloud() || isWriteBlocked()) {
+      entry.pendingSync = true;
+      return { ok: false, skipped: true, entry };
+    }
+    try {
+      const saved = await upsertTableRow('sam_sugestoes', sugestaoToRow(entry, false));
+      entry.pendingSync = false;
+      entry.cloudSynced = true;
+      if (saved?.updated_at) entry.updatedAt = saved.updated_at;
+      emitStatus({ status: 'online', lastSyncAt: new Date().toISOString(), error: '' });
+      return { ok: true, entry };
+    } catch (err) {
+      entry.pendingSync = true;
+      return { ok: false, error: String(err?.message || err), entry };
+    }
+  }
+
+  async function deleteSugestao(id, existing) {
+    try {
+      const row = existing ? sugestaoToRow(existing, true) : { id: String(id), deleted: true };
+      return await softDeleteTableRow('sam_sugestoes', id, row);
+    } catch (err) {
+      return { ok: false, error: String(err?.message || err) };
+    }
+  }
+
+  async function pushTratamento(entry) {
+    if (!entry || !entry.id) return { ok: false, skipped: true };
+    entry.updatedAt = new Date().toISOString();
+    if (!canReadCloud() || isWriteBlocked()) {
+      entry.pendingSync = true;
+      return { ok: false, skipped: true, entry };
+    }
+    try {
+      const saved = await upsertTableRow('sam_tratamentos', tratamentoToRow(entry, false));
+      entry.pendingSync = false;
+      entry.cloudSynced = true;
+      if (saved?.updated_at) entry.updatedAt = saved.updated_at;
+      emitStatus({ status: 'online', lastSyncAt: new Date().toISOString(), error: '' });
+      return { ok: true, entry };
+    } catch (err) {
+      entry.pendingSync = true;
+      return { ok: false, error: String(err?.message || err), entry };
+    }
+  }
+
+  async function deleteTratamento(id, existing) {
+    try {
+      const row = existing ? tratamentoToRow(existing, true) : { id: String(id), deleted: true };
+      return await softDeleteTableRow('sam_tratamentos', id, row);
+    } catch (err) {
+      return { ok: false, error: String(err?.message || err) };
+    }
+  }
+
+  // ==================== NETWORK STATE (RELATORIO DIARIO + BASE + USUARIOS) ====================
+  function extractNetworkPayload(db) {
+    return {
+      summary: db.summary || {},
+      agencias: Array.isArray(db.agencias) ? db.agencias : [],
+      corbans: Array.isArray(db.corbans) ? db.corbans : [],
+      bec: Array.isArray(db.bec) ? db.bec : [],
+      cert: Array.isArray(db.cert) ? db.cert : [],
+      checkins: Array.isArray(db.checkins) ? db.checkins : [],
+      consultantsReport: Array.isArray(db.consultantsReport) ? db.consultantsReport : [],
+      analiseContas: db.analiseContas || { total: 0, rows: [], porConsultor: [], porAgencia: [] },
+      analiseNegocios: db.analiseNegocios || { total: 0, rows: [], porConsultor: [], porAgencia: [] },
+      historicoDates: db.historicoDates || {},
+      uploads: Array.isArray(db.uploads) ? db.uploads.slice(0, 60) : [],
+      users: Array.isArray(db.users) ? db.users : []
+    };
+  }
+
+  function mergeUsersSafe(localUsers, remoteUsers) {
+    const localMap = new Map((localUsers || []).map((u) => [String(u.id), u]));
+    const merged = [];
+    const seen = new Set();
+
+    for (const ru of (remoteUsers || [])) {
+      const id = String(ru.id);
+      seen.add(id);
+      const lu = localMap.get(id);
+      if (!lu) {
+        merged.push(ru);
+        continue;
+      }
+      const rTime = isoMs(ru.passwordChangedAt);
+      const lTime = isoMs(lu.passwordChangedAt);
+      const preferLocalPass = (lTime > rTime) || (lTime === rTime && lu.mustChangePassword === false && ru.mustChangePassword !== false);
+      merged.push({
+        ...ru,
+        ...(preferLocalPass ? {
+          passwordHash: lu.passwordHash,
+          salt: lu.salt,
+          mustChangePassword: lu.mustChangePassword,
+          passwordChangedAt: lu.passwordChangedAt
+        } : {})
+      });
+    }
+    return merged;
+  }
+
+  function applyRemoteNetworkPayload(db, remoteRow) {
+    if (!db || !remoteRow?.payload) return false;
+    const p = remoteRow.payload;
+    const keys = [
+      'summary', 'agencias', 'corbans', 'bec', 'cert',
+      'checkins', 'consultantsReport', 'analiseContas', 'analiseNegocios',
+      'historicoDates', 'uploads'
+    ];
+    for (const k of keys) {
+      if (p[k] !== undefined) db[k] = p[k];
+    }
+    if (Array.isArray(p.users) && p.users.length) {
+      db.users = mergeUsersSafe(db.users, p.users);
+    }
+    db._cloudVersion = Number(remoteRow.version || 1);
+    db._cloudUpdatedAt = remoteRow.updated_at || new Date().toISOString();
+    db._cloudUpdatedBy = remoteRow.updated_by || '';
+    return true;
+  }
+
+  async function fetchNetworkMeta() {
+    const res = await fetchWithTimeout(
+      `${SUPABASE_URL}/rest/v1/sam_network_state?id=eq.main&select=id,version,reference_date,updated_by,updated_at`,
+      { headers: baseHeaders() }
+    );
+    if (!res.ok) throw new Error(`Meta HTTP ${res.status}`);
+    const rows = await res.json();
+    return Array.isArray(rows) ? (rows[0] || null) : rows;
+  }
+
+  async function fetchNetworkFull() {
+    const res = await fetchWithTimeout(
+      `${SUPABASE_URL}/rest/v1/sam_network_state?id=eq.main&select=id,version,reference_date,updated_by,updated_at,payload`,
+      { headers: baseHeaders() },
+      25000
+    );
+    if (!res.ok) throw new Error(`Network Full HTTP ${res.status}`);
+    const rows = await res.json();
+    return Array.isArray(rows) ? (rows[0] || null) : rows;
+  }
+
+  async function pushNetworkState(db, reason = '') {
+    if (!db) return { ok: false, skipped: true };
+    if (!canReadCloud() || isWriteBlocked()) return { ok: false, skipped: true };
+
+    const cuStart = typeof global.getSamCurrentUser === 'function' ? global.getSamCurrentUser() : global.currentUser;
+    const updatedBy = String(cuStart?.name || reason || 'SAM').slice(0, 80);
+
+    try {
+      emitStatus({ status: 'syncing' });
+      let serverVer = 0;
+      try {
+        const meta = await fetchNetworkMeta();
+        serverVer = Number(meta?.version || 0);
+      } catch {}
+
+      if (isWriteBlocked()) return { ok: false, skipped: true };
+
+      const nextVersion = Math.max(Number(db._cloudVersion || 0), serverVer) + 1;
+      const refDate = String(db.summary?.referenceDate || '');
+      const payload = extractNetworkPayload(db);
+
+      const res = await fetchWithTimeout(`${SUPABASE_URL}/rest/v1/sam_network_state?on_conflict=id`, {
+        method: 'POST',
+        headers: baseHeaders({
+          'Content-Type': 'application/json',
+          Prefer: 'resolution=merge-duplicates,return=representation'
+        }),
+        body: JSON.stringify({
+          id: 'main',
+          version: nextVersion,
+          reference_date: refDate,
+          updated_by: updatedBy,
+          payload
+        })
+      }, 25000);
+
+      if (!res.ok) {
+        const txt = await res.text().catch(() => '');
+        throw new Error(`Push rede HTTP ${res.status}: ${txt}`);
+      }
+      const rows = await res.json().catch(() => []);
+      const row = Array.isArray(rows) ? rows[0] : rows;
+
+      db._cloudVersion = Number(row?.version || nextVersion);
+      db._cloudUpdatedAt = row?.updated_at || new Date().toISOString();
+      db._cloudUpdatedBy = updatedBy;
+
+      emitStatus({
+        status: 'online',
+        lastSyncAt: new Date().toISOString(),
+        cloudVersion: db._cloudVersion,
+        referenceDate: refDate,
+        updatedBy,
+        error: ''
+      });
+      return { ok: true, version: db._cloudVersion, referenceDate: refDate };
+    } catch (err) {
+      emitStatus({ status: 'error', error: String(err?.message || err) });
+      return { ok: false, error: String(err?.message || err) };
+    }
+  }
+
+  // ==================== RECONCILIACAO COMPLETA (SYNC ALL) ====================
+  async function fetchAllRows(table) {
+    const res = await fetchWithTimeout(
+      `${SUPABASE_URL}/rest/v1/${table}?select=*&limit=5000`,
+      { headers: baseHeaders() },
+      18000
+    );
+    if (!res.ok) throw new Error(`Fetch ${table} HTTP ${res.status}`);
+    const rows = await res.json();
+    return Array.isArray(rows) ? rows : [];
+  }
+
+  async function reconcileCollection({ db, localKey, table, toRow, fromRow, isRegistro }) {
+    const localList = Array.isArray(db[localKey]) ? db[localKey] : [];
+    const serverRows = await fetchAllRows(table);
+
+    const serverMap = new Map();
+    const deletedIds = new Set();
+    for (const r of serverRows) {
+      const id = String(r.id);
+      if (r.deleted) deletedIds.add(id);
+      else serverMap.set(id, fromRow(r));
+    }
+
+    const canWrite = !isWriteBlocked();
+    const mergedMap = new Map(serverMap);
+
+    // 1. Subir registros locais que ainda nao existem no servidor (ou tem fotos base64 / edits pendentes)
+    for (const item of localList) {
+      if (!item || !item.id) continue;
+      const id = String(item.id);
+      if (deletedIds.has(id)) {
+        // Foi excluido na nuvem -> nao ressuscita
+        continue;
+      }
+      const srv = serverMap.get(id);
+      const hasInlinePhoto = isRegistro && Array.isArray(item.photos) && item.photos.some((p) => p && p.dataUrl && !p.url);
+      const localNewer = !srv || item.pendingSync === true || hasInlinePhoto;
+
+      if (localNewer && canWrite) {
+        if (isRegistro) {
+          item.photos = await ensurePhotosUploaded(item.chave, id, item.photos);
+        }
+        try {
+          const savedRow = await upsertTableRow(table, toRow(item, false));
+          const converted = savedRow ? fromRow(savedRow) : { ...item, cloudSynced: true, pendingSync: false };
+          mergedMap.set(id, converted);
+        } catch {
+          mergedMap.set(id, item);
+        }
+      } else if (!srv && !canWrite) {
+        mergedMap.set(id, item);
+      }
+    }
+
+    const nextList = Array.from(mergedMap.values()).sort((a, b) => {
+      const ka = `${a.data || ''} ${a.horario || ''} ${a.createdAt || ''}`;
+      const kb = `${b.data || ''} ${b.horario || ''} ${b.createdAt || ''}`;
+      return kb.localeCompare(ka);
+    });
+
+    const beforeSig = JSON.stringify(localList.map((x) => [x.id, x.updatedAt || x.createdAt || '', x.status || '', (x.photos || []).map((p) => p.url || p.id)]));
+    const afterSig = JSON.stringify(nextList.map((x) => [x.id, x.updatedAt || x.createdAt || '', x.status || '', (x.photos || []).map((p) => p.url || p.id)]));
+
+    db[localKey] = nextList;
+    return beforeSig !== afterSig;
+  }
+
+  async function syncAll({ db, force = false, silent = true, onUpdated } = {}) {
+    if (!db) return { ok: false, skipped: true };
+    if (isCloudDisabled()) {
+      emitStatus({ status: 'disabled' });
+      return { ok: false, skipped: true };
+    }
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      emitStatus({ status: 'offline' });
+      return { ok: false, offline: true };
+    }
+    if (syncInFlight) return syncInFlight;
+
+    syncInFlight = (async () => {
+      emitStatus({ status: 'syncing', error: '' });
+      try {
+        let reportUpdated = false;
+        let opsUpdated = false;
+
+        // 1. Verificar estado da rede (relatorio diario + base)
+        const meta = await fetchNetworkMeta();
+        if (meta) {
+          const remoteVer = Number(meta.version || 0);
+          const localVer = Number(db._cloudVersion || 0);
+          const isInitialSeed = remoteVer === 1 && meta.updated_by === 'seed';
+          const localHasNewerUpload = parseBrDateNum(db.summary?.referenceDate) > parseBrDateNum(meta.reference_date);
+
+          if (isInitialSeed && localHasNewerUpload && !isWriteBlocked()) {
+            // Resgata o relatorio mais novo que ja estava no PC do Alan antes da v7.0
+            await pushNetworkState(db, 'auto-migrate-local-report');
+          } else if (!force && isInitialSeed && localVer === 0 && parseBrDateNum(db.summary?.referenceDate) === parseBrDateNum(meta.reference_date)) {
+            // A base local ja possui exatamente o snapshot seed v1 — evita download redundante de 1.2 MB
+            db._cloudVersion = remoteVer;
+            db._cloudUpdatedAt = meta.updated_at || new Date().toISOString();
+            db._cloudUpdatedBy = meta.updated_by || 'seed';
+          } else if (force || remoteVer > localVer || localVer === 0) {
+            const full = await fetchNetworkFull();
+            if (full && full.payload) {
+              const prevRef = db.summary?.referenceDate || '';
+              applyRemoteNetworkPayload(db, full);
+              const newRef = db.summary?.referenceDate || '';
+              if (localVer > 0 || prevRef !== newRef || Number(full.version) > 1 || force) {
+                reportUpdated = true;
+              }
+            }
+          }
+        }
+
+        // 2. Sincronizar tabelas operacionais separadamente (nunca sobrescritas pelo relatorio diario!)
+        const chReg = await reconcileCollection({
+          db,
+          localKey: 'checkinLogs',
+          table: 'sam_registros',
+          toRow: registroToRow,
+          fromRow: rowToRegistro,
+          isRegistro: true
+        });
+        const chSug = await reconcileCollection({
+          db,
+          localKey: 'sugestoes',
+          table: 'sam_sugestoes',
+          toRow: sugestaoToRow,
+          fromRow: rowToSugestao,
+          isRegistro: false
+        });
+        const chTrt = await reconcileCollection({
+          db,
+          localKey: 'tratamentosExpressos',
+          table: 'sam_tratamentos',
+          toRow: tratamentoToRow,
+          fromRow: rowToTratamento,
+          isRegistro: false
+        });
+
+        opsUpdated = chReg || chSug || chTrt;
+
+        emitStatus({
+          status: 'online',
+          lastSyncAt: new Date().toISOString(),
+          cloudVersion: Number(db._cloudVersion || meta?.version || 1),
+          referenceDate: db.summary?.referenceDate || meta?.reference_date || '',
+          updatedBy: db._cloudUpdatedBy || meta?.updated_by || '',
+          error: ''
+        });
+
+        if (reportUpdated || opsUpdated) {
+          try {
+            if (global.molDesktop?.saveState) await global.molDesktop.saveState(db);
+          } catch {}
+          if (typeof onUpdated === 'function') {
+            onUpdated({
+              reportUpdated,
+              opsUpdated,
+              silent,
+              newRefDate: db.summary?.referenceDate || '',
+              updatedBy: db._cloudUpdatedBy || meta?.updated_by || ''
+            });
+          }
+        }
+
+        return { ok: true, reportUpdated, opsUpdated, cloudVersion: db._cloudVersion };
+      } catch (err) {
+        emitStatus({
+          status: (typeof navigator !== 'undefined' && navigator.onLine === false) ? 'offline' : 'error',
+          error: String(err?.message || err)
+        });
+        return { ok: false, error: String(err?.message || err) };
+      } finally {
+        syncInFlight = null;
+      }
+    })();
+
+    return syncInFlight;
+  }
+
+  // ==================== MESCLAR BACKUP (.JSON) PARA A NUVEM ====================
+  async function mergeBackupObjectToCloud(backupObj, targetDb) {
+    if (!backupObj || typeof backupObj !== 'object') {
+      throw new Error('Arquivo JSON inválido.');
+    }
+    if (isWriteBlocked()) {
+      throw new Error('Escrita na nuvem bloqueada neste modo.');
+    }
+
+    let uploadedRegistros = 0;
+    let uploadedFotos = 0;
+    let uploadedSugestoes = 0;
+    let uploadedTratamentos = 0;
+
+    const regs = Array.isArray(backupObj.checkinLogs) ? backupObj.checkinLogs : [];
+    for (const r of regs) {
+      if (!r || !r.id) continue;
+      const clone = { ...r, updatedAt: r.updatedAt || new Date().toISOString() };
+      const beforeInline = Array.isArray(clone.photos) ? clone.photos.length : 0;
+      clone.photos = await ensurePhotosUploaded(clone.chave, clone.id, clone.photos);
+      if (beforeInline > 0) uploadedFotos += clone.photos.length;
+      await upsertTableRow('sam_registros', registroToRow(clone, false));
+      uploadedRegistros++;
+    }
+
+    const sugs = Array.isArray(backupObj.sugestoes) ? backupObj.sugestoes : [];
+    for (const s of sugs) {
+      if (!s || !s.id) continue;
+      await upsertTableRow('sam_sugestoes', sugestaoToRow({ ...s, updatedAt: s.updatedAt || new Date().toISOString() }, false));
+      uploadedSugestoes++;
+    }
+
+    const trts = Array.isArray(backupObj.tratamentosExpressos) ? backupObj.tratamentosExpressos : [];
+    for (const t of trts) {
+      if (!t || !t.id) continue;
+      await upsertTableRow('sam_tratamentos', tratamentoToRow({ ...t, updatedAt: t.updatedAt || new Date().toISOString() }, false));
+      uploadedTratamentos++;
+    }
+
+    if (targetDb) {
+      await syncAll({ db: targetDb, force: false, silent: true });
+    }
+
+    return {
+      ok: true,
+      uploadedRegistros,
+      uploadedFotos,
+      uploadedSugestoes,
+      uploadedTratamentos
+    };
+  }
+
+  // ==================== AUTO-SYNC CONTINUO ====================
+  function startAutoSync({ getDb, onUpdated } = {}) {
+    autoSyncCallbacks = { getDb, onUpdated };
+    if (pollTimer) clearInterval(pollTimer);
+
+    const tick = () => {
+      if (isCloudDisabled()) return;
+      if (typeof document !== 'undefined' && document.visibilityState === 'hidden') return;
+      const currentDb = typeof autoSyncCallbacks?.getDb === 'function' ? autoSyncCallbacks.getDb() : null;
+      if (!currentDb) return;
+      syncAll({
+        db: currentDb,
+        force: false,
+        silent: false,
+        onUpdated: autoSyncCallbacks.onUpdated
+      });
+    };
+
+    pollTimer = setInterval(tick, POLL_INTERVAL_MS);
+
+    if (!listenersBound && typeof global !== 'undefined') {
+      listenersBound = true;
+      if (typeof document !== 'undefined') {
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible') setTimeout(tick, 250);
+        });
+      }
+      global.addEventListener('online', () => { setTimeout(tick, 400); });
+      global.addEventListener('offline', () => { emitStatus({ status: 'offline' }); });
+    }
+  }
+
+  global.SamCloud = {
+    getState,
+    isCloudDisabled,
+    isWriteBlocked,
+    uploadPhotoDataUrl,
+    ensurePhotosUploaded,
+    pushRegistro,
+    deleteRegistro,
+    pushSugestao,
+    deleteSugestao,
+    pushTratamento,
+    deleteTratamento,
+    pushNetworkState,
+    syncAll,
+    startAutoSync,
+    mergeBackupObjectToCloud
+  };
+})(window);
+
+  </script>
   <script data-inline="operations-hub">
 /* ==========================================================================
    SAM ASSESSORIA · OPERATIONS HUB (v6.0)
@@ -15427,6 +16445,10 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     }).sort((a, b) => `${b.data} ${b.horario}`.localeCompare(`${a.data} ${a.horario}`));
   }
 
+  function getPhotoSrc(ph) {
+    return String(ph?.url || ph?.dataUrl || '');
+  }
+
   function renderRecordPhotosStrip(it) {
     const photos = Array.isArray(it.photos) ? it.photos : [];
     if (!photos.length) {
@@ -15438,14 +16460,18 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     }
     const thumbs = photos.slice(0, 3).map((ph, idx) => `
       <button type="button" class="ops-photo-thumb-btn" onclick="SamOps.openPhotoLightbox('${esc(it.id)}', ${idx})" title="Visualizar foto ${idx + 1}">
-        <img src="${esc(ph.dataUrl)}" alt="Foto ${idx + 1}" class="ops-photo-thumb" />
+        <img src="${esc(getPhotoSrc(ph))}" alt="Foto ${idx + 1}" class="ops-photo-thumb" />
       </button>
     `).join('');
     const extra = photos.length > 3 ? `<span class="ops-photo-count-pill">+${photos.length - 3}</span>` : '';
+    const syncTag = it.pendingSync
+      ? `<span class="badge bg-warning text-dark" style="font-size:9px;" title="Aguardando envio para a nuvem"><i class="fa-solid fa-cloud-arrow-up"></i></span>`
+      : '';
     return `
       <div class="ops-photo-strip">
         ${thumbs}
         ${extra}
+        ${syncTag}
         <button type="button" class="ops-photo-add-mini" onclick="SamOps.quickAddPhotoToRecord('${esc(it.id)}')" title="Adicionar outra foto"><i class="fa-solid fa-plus"></i></button>
       </div>
     `;
@@ -15551,6 +16577,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
         </div>
         <div class="d-flex flex-wrap gap-2 no-print">
           <button type="button" class="btn btn-sm btn-outline-primary" onclick="navigate('checkin')"><i class="fa-solid fa-clipboard-check me-1"></i>Lote de Prioritários</button>
+          <button type="button" class="btn btn-sm btn-outline-success" onclick="openMergeCloudBackupPicker?.()"><i class="fa-solid fa-cloud-arrow-up me-1"></i>Mesclar Backup (.json)</button>
           <button type="button" class="btn btn-sm btn-outline-secondary" onclick="SamOps.exportCheckinOpCsv()"><i class="fa-solid fa-file-csv me-1"></i>Exportar CSV</button>
           <button type="button" class="btn btn-sm btn-outline-danger" onclick="exportScreenPdf()"><i class="fa-solid fa-file-pdf me-1"></i>PDF</button>
           <button type="button" class="btn btn-sm btn-primary" onclick="printCurrentScreen()"><i class="fa-solid fa-print me-1"></i>Imprimir</button>
@@ -15598,7 +16625,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
             <div id="ckopDraftPhotos" class="ops-photo-strip mt-2">
               ${activePhotos.length ? activePhotos.map((ph, idx) => `
                 <div class="ops-draft-photo-wrap">
-                  <img src="${esc(ph.dataUrl)}" alt="Prévia ${idx + 1}" class="ops-photo-thumb lg" />
+                  <img src="${esc(getPhotoSrc(ph))}" alt="Prévia ${idx + 1}" class="ops-photo-thumb lg" />
                   <button type="button" class="ops-draft-remove-btn" onclick="SamOps.removeDraftPhoto('${esc(ph.id)}')" title="Remover foto"><i class="fa-solid fa-xmark"></i></button>
                 </div>
               `).join('') : '<span class="text-muted" style="font-size:11px;">Nenhuma foto anexada no rascunho atual.</span>'}
@@ -15729,6 +16756,21 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     });
   }
 
+  function syncRegistroEntryToCloud(entry) {
+    if (!entry) return;
+    entry.updatedAt = new Date().toISOString();
+    if (global.SamCloud?.pushRegistro) {
+      global.SamCloud.pushRegistro(entry).then((res) => {
+        if (res?.ok) {
+          try {
+            if (global.molDesktop?.saveState && getDb()) global.molDesktop.saveState(getDb());
+          } catch {}
+          global.render?.();
+        }
+      }).catch(() => {});
+    }
+  }
+
   function commitPhotosToTarget(photoObjects) {
     if (!photoObjects.length) return;
     if (guardRo('Registrar foto do Expresso')) return;
@@ -15743,8 +16785,10 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       if (editing) {
         if (!Array.isArray(editing.photos)) editing.photos = [];
         editing.photos.push(...photoObjects);
+        editing.updatedAt = nowIso;
         global.saveDB?.();
-        global.showToast?.('Foto salva automaticamente em Registros', `${photoObjects.length} foto(s) anexada(s) ao Expresso ${editing.chave} · ${editing.corbanNome}.`, 'success');
+        syncRegistroEntryToCloud(editing);
+        global.showToast?.('Foto salva em Registros', `${photoObjects.length} foto(s) anexada(s) ao Expresso ${editing.chave} · ${editing.corbanNome}.`, 'success');
         global.render?.();
         return;
       }
@@ -15763,11 +16807,13 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
         responsavel: getCurrentUserObj()?.name || 'Alan Santos Borges',
         observacoes: document.getElementById('ckopObs')?.value.trim() || 'Registro fotográfico em campo do Expresso.',
         photos: [...photoObjects],
-        createdAt: nowIso
+        createdAt: nowIso,
+        updatedAt: nowIso
       };
       d.checkinLogs.unshift(newEntry);
       global.saveDB?.();
-      global.showToast?.('Foto salva automaticamente em Registros', `${newEntry.chave} · ${newEntry.corbanNome} registrado com ${photoObjects.length} foto(s).`, 'success');
+      syncRegistroEntryToCloud(newEntry);
+      global.showToast?.('Foto salva em Registros', `${newEntry.chave} · ${newEntry.corbanNome} registrado com ${photoObjects.length} foto(s).`, 'success');
       global.render?.();
       return;
     }
@@ -15959,7 +17005,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
           <button type="button" class="btn btn-sm btn-outline-light py-0 px-2" onclick="SamOps.closePhotoLightbox()"><i class="fa-solid fa-xmark"></i></button>
         </div>
         <div class="ops-lightbox-img-wrap">
-          <img src="${esc(ph.dataUrl)}" alt="Registro fotográfico" />
+          <img src="${esc(getPhotoSrc(ph))}" alt="Registro fotográfico" />
         </div>
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-3">
           <div class="d-flex gap-1">
@@ -15993,16 +17039,33 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     }
   }
 
-  function downloadLightboxPhoto() {
+  async function downloadLightboxPhoto() {
     const lb = state.ckopLightbox;
     if (!lb) return;
     const d = getDb();
     const item = (d?.checkinLogs || []).find((x) => x.id === lb.logId);
     const ph = item?.photos?.[lb.idx];
-    if (!ph?.dataUrl) return;
+    const src = getPhotoSrc(ph);
+    if (!src) return;
+    const filename = `Registro_${item.chave}_${item.data}_foto${lb.idx + 1}.jpg`;
+    if (/^https?:\/\//i.test(src)) {
+      try {
+        const res = await fetch(src);
+        const blob = await res.blob();
+        const blobUrl = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = blobUrl;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => { try { URL.revokeObjectURL(blobUrl); } catch {} }, 1500);
+        return;
+      } catch {}
+    }
     const a = document.createElement('a');
-    a.href = ph.dataUrl;
-    a.download = `Registro_${item.chave}_${item.data}_foto${lb.idx + 1}.jpg`;
+    a.href = src;
+    a.download = filename;
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -16016,7 +17079,9 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     const item = (d?.checkinLogs || []).find((x) => x.id === lb.logId);
     if (!item || !Array.isArray(item.photos)) return;
     item.photos.splice(lb.idx, 1);
+    item.updatedAt = new Date().toISOString();
     global.saveDB?.();
+    syncRegistroEntryToCloud(item);
     if (!item.photos.length) {
       closePhotoLightbox();
     } else {
@@ -16055,6 +17120,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     const corban = (d.corbans || []).find((c) => String(c.chave) === String(chave));
     const existing = state.ckopEditingId ? d.checkinLogs.find((x) => x.id === state.ckopEditingId) : null;
     const existingPhotos = Array.isArray(existing?.photos) ? existing.photos : [];
+    const nowIso = new Date().toISOString();
     const entry = {
       id: state.ckopEditingId || `ckop-${Date.now()}`,
       chave: String(chave),
@@ -16069,11 +17135,16 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       responsavel: existing?.responsavel || getCurrentUserObj()?.name || 'Alan Santos Borges',
       observacoes: document.getElementById('ckopObs')?.value.trim() || '',
       photos: existing ? existingPhotos : [...state.ckopDraftPhotos],
-      createdAt: existing?.createdAt || new Date().toISOString()
+      createdAt: existing?.createdAt || nowIso,
+      updatedAt: nowIso
     };
+    let finalEntry = entry;
     if (state.ckopEditingId) {
       const idx = d.checkinLogs.findIndex((x) => x.id === state.ckopEditingId);
-      if (idx >= 0) d.checkinLogs[idx] = { ...d.checkinLogs[idx], ...entry };
+      if (idx >= 0) {
+        d.checkinLogs[idx] = { ...d.checkinLogs[idx], ...entry };
+        finalEntry = d.checkinLogs[idx];
+      }
       state.ckopEditingId = null;
     } else {
       d.checkinLogs.unshift(entry);
@@ -16082,7 +17153,8 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     state.ckopDraftPhotos = [];
     pickerState.ckop.chave = '';
     global.saveDB?.();
-    global.showToast?.('Registro salvo', `${entry.chave} · ${entry.corbanNome} (${fmtDateBr(entry.data)}) gravado em Registros.`, 'success');
+    syncRegistroEntryToCloud(finalEntry);
+    global.showToast?.('Registro salvo', `${finalEntry.chave} · ${finalEntry.corbanNome} (${fmtDateBr(finalEntry.data)}) gravado em Registros.`, 'success');
     global.render?.();
   }
 
@@ -16107,15 +17179,18 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     if (!item) return;
     item.status = item.status === 'Realizado' ? 'Pendente' : 'Realizado';
     global.saveDB?.();
+    syncRegistroEntryToCloud(item);
     global.render?.();
   }
 
   function deleteCheckinOp(id) {
     if (guardRo('Excluir Registro')) return;
     const d = getDb();
+    const existing = (d?.checkinLogs || []).find((x) => x.id === id);
     d.checkinLogs = (d?.checkinLogs || []).filter((x) => x.id !== id);
     if (state.ckopEditingId === id) state.ckopEditingId = null;
     global.saveDB?.();
+    global.SamCloud?.deleteRegistro?.(id, existing);
     global.showToast?.('Registro removido', 'Item excluído do histórico de Registros.', 'info');
     global.render?.();
   }
@@ -16326,6 +17401,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     const chave = document.getElementById('sugExpressoSelect')?.value || pickerState.sug.chave || '';
     const corban = chave ? (d.corbans || []).find((c) => String(c.chave) === String(chave)) : null;
     const existing = state.sugEditingId ? d.sugestoes.find((x) => x.id === state.sugEditingId) : null;
+    const nowIso = new Date().toISOString();
     const entry = {
       id: existing?.id || `sug-${Date.now()}`,
       titulo: document.getElementById('sugTitulo')?.value.trim() || '',
@@ -16340,7 +17416,8 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       descricao: document.getElementById('sugDescricao')?.value.trim() || '',
       status: existing?.status || 'Nova',
       parecer: document.getElementById('sugParecer')?.value.trim() || '',
-      createdAt: existing?.createdAt || new Date().toISOString()
+      createdAt: existing?.createdAt || nowIso,
+      updatedAt: nowIso
     };
     if (existing) {
       const idx = d.sugestoes.findIndex((x) => x.id === existing.id);
@@ -16351,6 +17428,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     }
     pickerState.sug.chave = '';
     global.saveDB?.();
+    global.SamCloud?.pushSugestao?.(entry);
     global.showToast?.('Sugestão registrada', `"${entry.titulo}" salva com sucesso.`, 'success');
     global.render?.();
   }
@@ -16377,7 +17455,9 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     const item = (d?.sugestoes || []).find((x) => x.id === id);
     if (!item) return;
     item.status = newStatus;
+    item.updatedAt = new Date().toISOString();
     global.saveDB?.();
+    global.SamCloud?.pushSugestao?.(item);
     global.showToast?.('Status atualizado', `Sugestão marcada como "${newStatus}".`, 'info');
     global.render?.();
   }
@@ -16385,9 +17465,11 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   function deleteSugestao(id) {
     if (guardRo('Excluir Sugestão')) return;
     const d = getDb();
+    const existing = (d?.sugestoes || []).find((x) => x.id === id);
     d.sugestoes = (d?.sugestoes || []).filter((x) => x.id !== id);
     if (state.sugEditingId === id) state.sugEditingId = null;
     global.saveDB?.();
+    global.SamCloud?.deleteSugestao?.(id, existing);
     global.showToast?.('Sugestão removida', 'Item excluído da lista de sugestões.', 'info');
     global.render?.();
   }
@@ -16854,6 +17936,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     state.trtSelectedChave = '';
     pickerState.trt.chave = '';
     global.saveDB?.();
+    global.SamCloud?.pushTratamento?.(entry);
     global.showToast?.('Agenda atualizada', `Tratamento com ${entry.chave} (${entry.interlocutor}) salvo.`, 'success');
     global.render?.();
   }
@@ -16879,6 +17962,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     item.feedbackStatus = item.feedbackStatus === 'Concluído' ? 'Pendente' : 'Concluído';
     item.updatedAt = new Date().toISOString();
     global.saveDB?.();
+    global.SamCloud?.pushTratamento?.(item);
     global.showToast?.('Feedback atualizado', `Feedback de ${item.corbanNome} marcado como ${item.feedbackStatus}.`, 'success');
     global.render?.();
   }
@@ -16886,9 +17970,11 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   function deleteTratamento(id) {
     if (guardRo('Excluir Tratamento com Expresso')) return;
     const d = getDb();
+    const existing = (d?.tratamentosExpressos || []).find((x) => x.id === id);
     d.tratamentosExpressos = (d?.tratamentosExpressos || []).filter((x) => x.id !== id);
     if (state.trtEditingId === id) state.trtEditingId = null;
     global.saveDB?.();
+    global.SamCloud?.deleteTratamento?.(id, existing);
     global.showToast?.('Tratamento removido', 'Registro removido da agenda.', 'info');
     global.render?.();
   }
@@ -16909,12 +17995,83 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     global.downloadBlob?.([header.join(';'), ...rows].join('\n'), 'tratamento-expressos-agenda-sam.csv', 'text/csv;charset=utf-8;');
   }
 
+  function openQuickRegistroForCorbanState(chave) {
+    state.ckopEditingId = null;
+    state.ckopDraftPhotos = [];
+    state.ckopSelectedChave = String(chave || '');
+    pickerState.ckop.chave = String(chave || '');
+  }
+
+  function renderCorbanPhotosPanel(chave) {
+    const d = getDb();
+    ensureOpsCollections(d);
+    const strChave = String(chave || '').trim();
+    const logs = (d?.checkinLogs || [])
+      .filter((x) => String(x.chave || '') === strChave)
+      .sort((a, b) => `${b.data || ''} ${b.horario || ''}`.localeCompare(`${a.data || ''} ${a.horario || ''}`));
+    const logsWithPhotos = logs.filter((x) => Array.isArray(x.photos) && x.photos.length > 0);
+    const totalPhotos = logsWithPhotos.reduce((acc, x) => acc + x.photos.length, 0);
+
+    return `
+      <div class="mol-panel mt-3 mb-0" id="corbanCloudPhotosPanel">
+        <div class="mol-panel-head flex-wrap gap-2">
+          <span>
+            <i class="fa-solid fa-camera-retro me-2" style="color:var(--mol-gold-dark);"></i>
+            Galeria Fotográfica &amp; Registros de Campo (${totalPhotos} ${totalPhotos === 1 ? 'foto' : 'fotos'} · ${logs.length} ${logs.length === 1 ? 'registro' : 'registros'})
+          </span>
+          <button type="button" class="btn btn-sm btn-primary py-0 px-2 no-print" onclick="openQuickRegistroForCorban('${esc(strChave)}')" ${isReadOnly() ? 'disabled title="Bloqueado no Modo Convidado"' : ''}>
+            <i class="fa-solid fa-camera me-1"></i>Tirar / Anexar Foto deste Expresso
+          </button>
+        </div>
+        <div class="mol-panel-body">
+          ${logs.length === 0 ? `
+            <div class="small text-muted py-2">
+              Nenhuma foto ou registro de visita sincronizado para este Expresso ainda. Clique em <strong>"Tirar / Anexar Foto deste Expresso"</strong> para registrar e compartilhar com toda a equipe.
+            </div>
+          ` : `
+            <div class="d-grid gap-2">
+              ${logs.map((it) => {
+                const photos = Array.isArray(it.photos) ? it.photos : [];
+                return `
+                  <div class="border rounded-3 p-2 bg-light-subtle">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-1 small mb-1">
+                      <div>
+                        <span class="badge bg-dark text-white font-monospace">${fmtDateBr(it.data)} · ${esc(it.horario || '--')}</span>
+                        <span class="badge bg-light text-dark border ms-1">${esc(it.modalidade)}</span>
+                        <span class="ms-1 text-muted">${esc(it.responsavel || '')}</span>
+                      </div>
+                      <button type="button" class="btn btn-sm btn-outline-secondary py-0 px-2 no-print" style="font-size:10.5px;" onclick="SamOps.quickAddPhotoToRecord('${esc(it.id)}');navigate('checkin_op');">
+                        <i class="fa-solid fa-plus me-1"></i>Foto
+                      </button>
+                    </div>
+                    ${it.observacoes ? `<div class="small mb-2" style="color:var(--mol-ink-2);">${esc(it.observacoes)}</div>` : ''}
+                    ${photos.length ? `
+                      <div class="corban-photo-gallery-grid">
+                        ${photos.map((ph, idx) => `
+                          <button type="button" class="corban-photo-tile" onclick="SamOps.openPhotoLightbox('${esc(it.id)}', ${idx})" title="Ampliar foto ${idx + 1}">
+                            <img src="${esc(getPhotoSrc(ph))}" alt="Foto ${idx + 1} do Expresso ${esc(strChave)}" loading="lazy" />
+                          </button>
+                        `).join('')}
+                      </div>
+                    ` : '<div class="small text-muted fst-italic">Registro sem foto anexada.</div>'}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `}
+        </div>
+      </div>
+    `;
+  }
+
   global.SamOps = {
     ensureOpsCollections,
     getCounts,
     renderCheckinOp,
     renderSugestoes,
     renderTratamento,
+    renderCorbanPhotosPanel,
+    openQuickRegistroForCorbanState,
     onPickerSearch,
     clearPickerSearch,
     openPickerDropdown,
@@ -17219,6 +18376,134 @@ function saveDB() {
   if (isGuestUser(currentUser)) return Promise.resolve({ ok: false, readOnly: true });
   updateBadges();
   return window.molDesktop ? window.molDesktop.saveState(db) : Promise.resolve({ ok: true });
+}
+
+function updateCloudSyncUi(detail) {
+  const st = detail || window.SamCloud?.getState?.() || { status: 'idle' };
+  const pill = document.getElementById('cloudSyncPill');
+  const lbl = document.getElementById('cloudSyncLabel');
+  const mBtn = document.getElementById('mobileCloudSyncBtn');
+  const cls = st.status === 'syncing' ? 'is-syncing'
+    : (st.status === 'offline' || st.status === 'error') ? 'is-offline'
+    : 'is-online';
+  if (pill) {
+    pill.classList.remove('is-online', 'is-syncing', 'is-offline', 'is-error');
+    pill.classList.add(cls);
+  }
+  if (mBtn) {
+    mBtn.classList.remove('is-online', 'is-syncing', 'is-offline', 'is-error');
+    mBtn.classList.add(cls);
+  }
+  if (lbl) {
+    if (st.status === 'syncing') lbl.textContent = 'Sincronizando...';
+    else if (st.status === 'offline') lbl.textContent = 'Offline (Local)';
+    else if (st.status === 'error') lbl.textContent = 'Reconectar Nuvem';
+    else if (st.status === 'disabled') lbl.textContent = 'Base Local';
+    else lbl.textContent = 'Nuvem Ativa';
+  }
+}
+
+function handleCloudUpdated(info) {
+  if (!db) return;
+  if (currentUser) {
+    const updatedMe = (db.users || []).find((u) => String(u.id) === String(currentUser.id));
+    if (updatedMe) currentUser = updatedMe;
+  }
+  window.SamOps?.ensureOpsCollections?.(db);
+  updateBadges();
+  if (currentUser) {
+    if (info?.reportUpdated) {
+      if (!info?.silent) {
+        showToast('Relatório atualizado na nuvem', `Base sincronizada automaticamente · Ref. ${info.newRefDate || db.summary?.referenceDate || '--'}`, 'success');
+      }
+      render();
+    } else if (info?.opsUpdated) {
+      if (!info?.silent) {
+        showToast('Registros & Fotos sincronizados', 'Novos registros da equipe carregados da nuvem.', 'info');
+      }
+      if (['checkin_op', 'sugestoes', 'tratamento', 'corban_detail', 'dashnova'].includes(currentPage)) {
+        render();
+      }
+    }
+  }
+}
+
+async function syncCloudNow({ force = false, silent = true } = {}) {
+  if (!db || !window.SamCloud?.syncAll) return { ok: false };
+  const res = await window.SamCloud.syncAll({ db, force, silent, onUpdated: handleCloudUpdated });
+  updateCloudSyncUi();
+  return res;
+}
+
+async function manualCloudSync() {
+  if (!window.SamCloud) return;
+  showToast('Sincronizando nuvem...', 'Verificando relatórios diários, registros e fotos na equipe.', 'info');
+  const res = await syncCloudNow({ force: true, silent: true });
+  if (res?.ok) {
+    if (currentUser) render();
+    showToast('Nuvem sincronizada', `Base Ref. ${db?.summary?.referenceDate || '--'} · ${(db?.checkinLogs || []).length} registros compartilhados.`, 'success');
+  } else if (res?.offline) {
+    showToast('Sem conexão no momento', 'Os dados locais estão preservados e serão sincronizados ao reconectar.', 'warning');
+  } else if (!res?.skipped) {
+    showToast('Nuvem indisponível', res?.error || 'Tente novamente em alguns segundos.', 'warning');
+  }
+}
+
+async function pushNetworkToCloud(reason = 'sync', { showFeedback = false } = {}) {
+  if (!db || !window.SamCloud?.pushNetworkState) return { ok: false };
+  if (isGuestUser(currentUser)) return { ok: false, readOnly: true };
+  const res = await window.SamCloud.pushNetworkState(db, reason);
+  if (res?.ok) {
+    try { await saveDB(); } catch {}
+    if (showFeedback) {
+      showToast('Publicado na nuvem', `Todos os usuários já veem a base Ref. ${res.referenceDate || db.summary?.referenceDate || '--'}.`, 'success');
+    }
+  } else if (showFeedback && !res?.skipped) {
+    showToast('Salvo apenas localmente', 'Sem conexão com a nuvem agora — use "Sincronizar Nuvem" assim que reconectar.', 'warning');
+  }
+  return res;
+}
+
+function openQuickRegistroForCorban(chave) {
+  if (guardReadOnly('Registrar foto do Expresso')) return;
+  window.SamOps?.openQuickRegistroForCorbanState?.(chave);
+  navigate('checkin_op');
+}
+
+async function handleMergeCloudBackupFile(file) {
+  if (!file) return;
+  if (guardReadOnly('Mesclar Backup para a Nuvem')) return;
+  try {
+    const txt = await file.text();
+    const obj = JSON.parse(txt);
+    showToast('Mesclando backup na nuvem...', 'Enviando registros e fotos para o servidor compartilhado.', 'info');
+    const res = await window.SamCloud.mergeBackupObjectToCloud(obj, db);
+    await saveDB();
+    updateBadges();
+    render();
+    showToast('Backup mesclado na nuvem!', `${res.uploadedRegistros} registro(s), ${res.uploadedFotos} foto(s), ${res.uploadedSugestoes} sugestão(ões) e ${res.uploadedTratamentos} tratativa(s) compartilhados.`, 'success');
+  } catch (err) {
+    alert('Não foi possível mesclar o backup JSON: ' + (err?.message || err));
+  }
+}
+
+function openMergeCloudBackupPicker() {
+  if (guardReadOnly('Mesclar Backup para a Nuvem')) return;
+  let inp = document.getElementById('mergeCloudBackupInputGlobal');
+  if (!inp) {
+    inp = document.createElement('input');
+    inp.type = 'file';
+    inp.id = 'mergeCloudBackupInputGlobal';
+    inp.accept = '.json,application/json';
+    inp.className = 'd-none';
+    inp.addEventListener('change', () => {
+      const f = inp.files?.[0];
+      inp.value = '';
+      if (f) handleMergeCloudBackupFile(f);
+    });
+    document.body.appendChild(inp);
+  }
+  inp.click();
 }
 
 function parseBrNum(v) {
@@ -17882,6 +19167,7 @@ async function handleResetPasswordSubmit(e) {
   user.mustChangePassword = false;
   user.passwordChangedAt = new Date().toISOString();
   await saveDB();
+  pushNetworkToCloud('reset-password');
 
   const loginInp = document.getElementById('loginIdentity');
   if (loginInp) loginInp.value = user.email || user.login;
@@ -17926,6 +19212,7 @@ async function handleFirstAccessSubmit(e) {
   u.mustChangePassword = false;
   u.passwordChangedAt = new Date().toISOString();
   await saveDB();
+  pushNetworkToCloud('first-access-password');
 
   pendingFirstAccessUserId = null;
   currentUser = u;
@@ -17973,6 +19260,7 @@ async function handleSelfChangePassword(e) {
   currentUser.mustChangePassword = false;
   currentUser.passwordChangedAt = new Date().toISOString();
   await saveDB();
+  pushNetworkToCloud('self-change-password');
   bootstrap.Modal.getInstance(document.getElementById('changePassModal')).hide();
   showToast('Senha atualizada', 'Sua senha pessoal foi salva com segurança no disco.', 'success');
 }
@@ -18256,10 +19544,12 @@ function enterAuthenticatedApp() {
   document.getElementById('appShell').classList.remove('d-none');
   document.getElementById('edgeTabs').classList.remove('d-none');
   updateHeaderIdentity();
+  updateCloudSyncUi();
   window.SamCards?.applyBrandLogos?.();
   document.querySelectorAll('.mol-nav-link').forEach((el) => el.classList.toggle('active', el.dataset.page === 'dashnova'));
   render();
   window.scrollTo(0, 0);
+  syncCloudNow({ silent: false }).catch(() => {});
 }
 
 // ==================== CORE NAVIGATION & RENDER ====================
@@ -19671,6 +20961,7 @@ function saveAgencyDetails(e, cod) {
   a.emailAdm = document.getElementById('agEdEmAdm').value;
   agencyEditOpen = false;
   saveDB();
+  pushNetworkToCloud('agency-edit');
   showToast('Agência atualizada', `Cadastro da Agência ${a.cod} salvo com sucesso.`, 'success');
   render();
 }
@@ -20215,6 +21506,7 @@ function renderCorbanDetail() {
           </div>
         </div>
       </div>
+      ${window.SamOps?.renderCorbanPhotosPanel ? window.SamOps.renderCorbanPhotosPanel(c.chave) : ''}
     ` : corbanTab === 'extrato' ? `
       <div class="mol-panel mb-3">
         <div class="mol-panel-body py-2 px-3 small">
@@ -20252,7 +21544,8 @@ function renderCorbanDetail() {
       </div>
     ` : corbanTab === 'documentos' ? `
       <div class="alert alert-warning py-2 small fw-bold"><i class="fa-solid fa-triangle-exclamation me-2"></i>Atenção: Sempre confira os dados cadastrais do correspondente antes de imprimir.</div>
-      <div class="row g-3">
+      ${window.SamOps?.renderCorbanPhotosPanel ? window.SamOps.renderCorbanPhotosPanel(c.chave) : ''}
+      <div class="row g-3 mt-1">
         ${[
           { cat: 'TREINAMENTO', docs: [{ t: 'Termo Ciência - NOVA PLATAFORMA', v: 'Vigência: a partir de 05/24' }, { t: 'Termo Unificado de Treinamento', v: 'Vigência: a partir de 01/03/23 (assinatura digital no tablet desde abr/24)' }] },
           { cat: 'CERTIFICAÇÃO', docs: [{ t: 'Termo Renovação Certificação', v: 'Vigência: a partir de jun/19' }] },
@@ -20370,6 +21663,7 @@ function saveFullCorban(e, chave) {
   c.pts = calcPoints(c);
   recalculateAllMetrics();
   saveDB();
+  pushNetworkToCloud('corban-edit');
   showToast('Corban atualizado', `${c.nome} salvo (${Number(c.pts).toFixed(1)} pts recalculados).`, 'success');
   render();
 }
@@ -20382,6 +21676,7 @@ function attachCorbanFile(e, chave) {
   c.arquivos = c.arquivos || [];
   c.arquivos.push(f.name);
   saveDB();
+  pushNetworkToCloud('corban-file');
   render();
 }
 
@@ -20395,6 +21690,7 @@ function addCorbanContact(chave) {
   c.contatosLog = c.contatosLog || [];
   c.contatosLog.unshift({ tipo, data: new Date().toLocaleDateString('pt-BR'), resp: currentUser?.name || 'ALAN', desc });
   saveDB();
+  pushNetworkToCloud('corban-contact');
   render();
 }
 
@@ -20406,6 +21702,7 @@ function addCorbanTask(chave) {
   c.tarefas = c.tarefas || [];
   c.tarefas.unshift({ titulo, status: 'Pendente' });
   saveDB();
+  pushNetworkToCloud('corban-task');
   render();
 }
 
@@ -20414,6 +21711,7 @@ function toggleCorbanTask(chave, idx) {
   const c = db.corbans.find((x) => x.chave === chave);
   c.tarefas[idx].status = c.tarefas[idx].status === 'Concluída' ? 'Pendente' : 'Concluída';
   saveDB();
+  pushNetworkToCloud('corban-task');
   render();
 }
 
@@ -21655,6 +22953,8 @@ function renderUpload() {
         <div class="dash-subtitle">Arraste um ou mais arquivos (.csv, .xls, .xlsx, .html) para atualização automática com backup em disco garantido.</div>
       </div>
       <div class="d-flex flex-wrap gap-2 no-print">
+        <button class="btn btn-sm btn-primary" onclick="manualCloudSync()"><i class="fa-solid fa-cloud-arrow-down me-1"></i>Sincronizar Nuvem</button>
+        <button class="btn btn-sm btn-outline-success" onclick="openMergeCloudBackupPicker()"><i class="fa-solid fa-cloud-arrow-up me-1"></i>Mesclar Backup p/ Nuvem</button>
         <button class="btn btn-sm btn-outline-primary" onclick="downloadSampleXlsx()"><i class="fa-solid fa-file-excel me-1"></i>Modelo (.xlsx)</button>
         <button class="btn btn-sm btn-success" onclick="createManualDiskBackup()"><i class="fa-solid fa-shield-halved me-1"></i>Backup Agora</button>
         <button class="btn btn-sm btn-outline-secondary" onclick="exportJsonBackup()"><i class="fa-solid fa-download me-1"></i>Exportar (.json)</button>
@@ -22378,6 +23678,9 @@ async function processMultipleUploadFiles(fileList) {
   }
 
   await saveDB();
+  if (results.some((r) => r.ok && r.rows > 0)) {
+    await pushNetworkToCloud('daily-report-upload', { showFeedback: true });
+  }
   await refreshDiskBackupsList();
   lastUploadState = { results, manualFiles };
   render();
@@ -22404,6 +23707,7 @@ async function applyManualMapping(mIdx) {
     lastUploadState.manualFiles.splice(mIdx, 1);
     lastUploadState.results.push({ fileName: mf.fileName, ok: true, rows: stats.processed, msg: `${stats.processed} registros importados manualmente (Ref. ${stats.refDate})!` });
     await saveDB();
+    await pushNetworkToCloud('manual-report-upload', { showFeedback: true });
     await refreshDiskBackupsList();
   } else {
     alert('Nenhuma linha válida encontrada com esse mapeamento.');
@@ -22444,6 +23748,7 @@ async function restoreDiskBackup(fileName) {
   if (res?.ok && res.db) {
     db = res.db;
     if (await ensureUsersIntegrity(db)) await saveDB();
+    await pushNetworkToCloud('restore-disk-backup', { showFeedback: true });
     currentUser = (db.users || []).find((u) => String(u.id) === String(currentUser?.id)) || currentUser;
     await refreshDiskBackupsList();
     showToast('Backup restaurado', `Base restaurada a partir de ${fileName}.`, 'info');
@@ -22461,6 +23766,7 @@ async function importJsonBackupDesktop() {
   if (res?.ok && res.db) {
     db = res.db;
     if (await ensureUsersIntegrity(db)) await saveDB();
+    await pushNetworkToCloud('import-json-backup', { showFeedback: true });
     currentUser = (db.users || []).find((u) => String(u.id) === String(currentUser?.id)) || currentUser;
     await refreshDiskBackupsList();
     showToast('Backup JSON importado', 'Base carregada e salva no disco.', 'success');
@@ -22588,6 +23894,7 @@ async function createUser(e) {
     linkedAgencies: [], active: true, passwordHash, mustChangePassword: forceFirst, passwordChangedAt: null
   });
   await saveDB();
+  pushNetworkToCloud('create-user');
   showToast('Usuário cadastrado', `${name} (${role}) adicionado com sucesso.`, 'success');
   render();
 }
@@ -22709,6 +24016,7 @@ async function saveUserEdit(e, id) {
     syncActiveUserCardContact();
   }
   await saveDB();
+  pushNetworkToCloud('save-user-edit');
   showToast('Usuário atualizado', `Permissões de ${u.name} salvas no disco.`, 'success');
   render();
 }
@@ -22727,6 +24035,7 @@ async function resetUserPassword(id) {
   u.mustChangePassword = true;
   u.passwordChangedAt = null;
   await saveDB();
+  pushNetworkToCloud('reset-user-password');
   showToast('Senha provisória aplicada', `${u.name} precisará definir uma nova senha pessoal no próximo acesso.`, 'warning');
   render();
 }
@@ -22754,6 +24063,7 @@ async function toggleUserAgency(uid, cod) {
   }
   recalculateAllMetrics();
   await saveDB();
+  pushNetworkToCloud('toggle-user-agency');
   render();
 }
 
@@ -22838,6 +24148,7 @@ function addCheckins(e) {
   });
   recalculateAllMetrics();
   saveDB();
+  pushNetworkToCloud('add-checkins');
   showToast('Prioritários lançados', `${added} chave(s) adicionada(s) (duplicadas no mês ignoradas).`, 'success');
   render();
 }
@@ -22848,6 +24159,7 @@ function toggleCheckin(i) {
   db.checkins[i].status = db.checkins[i].status === 'REALIZADO' ? 'PENDENTE' : 'REALIZADO';
   recalculateAllMetrics();
   saveDB();
+  pushNetworkToCloud('toggle-checkin');
   render();
 }
 
@@ -22908,6 +24220,7 @@ function toggleBecField(idx, field, val) {
   if (!db.bec[idx]) return;
   db.bec[idx][field] = val !== undefined ? !!val : !db.bec[idx][field];
   saveDB();
+  pushNetworkToCloud('toggle-bec');
   openDrawer('BEC');
 }
 
@@ -22916,6 +24229,7 @@ function toggleCertRenovado(idx) {
   if (!db.cert[idx]) return;
   db.cert[idx].renovado = !db.cert[idx].renovado;
   saveDB();
+  pushNetworkToCloud('toggle-cert');
   openDrawer('CERT');
 }
 
@@ -23031,6 +24345,7 @@ async function resetDefaultDB() {
     if (res?.ok && res.db) {
       db = res.db;
       lastUploadState = null;
+      await pushNetworkToCloud('reset-default-seed');
       await refreshDiskBackupsList();
       alert('Base restaurada para os dados originais! Faça login novamente.');
       logout();
@@ -23041,6 +24356,7 @@ async function resetDefaultDB() {
 // ==================== BOOTSTRAP DESKTOP APP ====================
 async function bootstrapApp() {
   initTheme();
+  window.addEventListener('sam-cloud-status', (ev) => updateCloudSyncUi(ev.detail));
 
   window.addEventListener('keydown', (ev) => {
     if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'k') {
@@ -23070,7 +24386,7 @@ async function bootstrapApp() {
     await refreshDiskBackupsList();
     window.molDesktop.onMenuCommand(({ cmd, payload }) => {
       if (cmd === 'showAbout') {
-        alert(`SAM Assessoria e Treinamentos App v6.1.0\nSite: https://www.samassessoria.com.br\nBase atual: ${db?.summary?.referenceDate || '-'}\nPasta de dados: ${appInfo?.userDataPath || '-'}`);
+        alert(`SAM Assessoria e Treinamentos App v7.0.0\nSite: https://www.samassessoria.com.br\nBase atual: ${db?.summary?.referenceDate || '-'}\nPasta de dados: ${appInfo?.userDataPath || '-'}`);
         return;
       }
       if (cmd === 'toggleTheme') { toggleTheme(); return; }
@@ -23101,6 +24417,17 @@ async function bootstrapApp() {
     const lastEmail = localStorage.getItem(LAST_EMAIL_KEY);
     if (lastEmail) document.getElementById('loginIdentity').value = lastEmail;
   } catch {}
+
+  if (db) {
+    Promise.race([
+      syncCloudNow({ silent: true }),
+      new Promise((resolve) => setTimeout(resolve, 3500))
+    ]).catch(() => {});
+    window.SamCloud?.startAutoSync?.({
+      getDb: () => db,
+      onUpdated: handleCloudUpdated
+    });
+  }
 }
 
 bootstrapApp();
@@ -23109,13 +24436,15 @@ bootstrapApp();
   <script>
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       window.addEventListener('load', () => {
+        const hadController = !!navigator.serviceWorker.controller;
         navigator.serviceWorker.register('./sw.js').then((reg) => {
           try { reg.update(); } catch {}
         }).catch(() => {});
         navigator.serviceWorker.addEventListener('controllerchange', () => {
+          if (!hadController) return;
           try {
-            if (!sessionStorage.getItem('sam_sw_reloaded_620')) {
-              sessionStorage.setItem('sam_sw_reloaded_620', '1');
+            if (!sessionStorage.getItem('sam_sw_reloaded_700')) {
+              sessionStorage.setItem('sam_sw_reloaded_700', '1');
               location.reload();
             }
           } catch {}
