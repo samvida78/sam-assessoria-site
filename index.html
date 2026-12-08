@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>SAM Assessoria e Treinamentos · Executive Suite 7.4</title>
+  <title>SAM Assessoria e Treinamentos · Executive Suite 7.5</title>
   <meta name="description" content="SAM Assessoria e Treinamentos — Plataforma executiva de gestão de rede, agências, corbans, indicadores e relatórios." />
   <meta name="theme-color" content="#090c13" />
   <link rel="canonical" href="https://www.samassessoria.com.br/" />
@@ -4747,6 +4747,216 @@ html[data-theme="dark"] .cloud-sync-pill.is-error {
   pointer-events: none !important;
 }
 
+/* ==================== MONTHLY OPPORTUNITIES & CORRETOR HUB (v7.5) ==================== */
+.mr-strip-wrap {
+  width: 100%;
+}
+.mr-card {
+  background: var(--mol-surface);
+  border: 1px solid var(--mol-border);
+  border-radius: var(--mol-radius-lg);
+  overflow: hidden;
+  box-shadow: var(--mol-shadow-sm);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+.mr-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--mol-shadow-md);
+}
+.mr-ribbon {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  font-weight: 800;
+  font-size: 12.5px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.mr-ribbon-green {
+  background: linear-gradient(90deg, #047857 0%, #10b981 100%);
+  color: #ffffff;
+}
+.mr-ribbon-yellow {
+  background: linear-gradient(90deg, #f59e0b 0%, #fbbf24 100%);
+  color: #1f1400;
+}
+.mr-ribbon-indigo {
+  background: linear-gradient(90deg, #1d4ed8 0%, #4338ca 100%);
+  color: #ffffff;
+}
+.mr-ribbon-title {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mr-ribbon-badge {
+  font-family: var(--mol-font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  color: inherit;
+  flex-shrink: 0;
+}
+.mr-ribbon-yellow .mr-ribbon-badge {
+  background: rgba(31, 20, 0, 0.14);
+}
+.mr-card-body {
+  padding: 14px 16px;
+  flex: 1;
+}
+.mr-gap-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--mol-ink-muted);
+}
+.mr-gap-val {
+  font-size: 23px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  margin-top: 2px;
+}
+.mr-comp-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.mr-comp-cell {
+  background: var(--mol-surface-2);
+  border: 1px solid var(--mol-border);
+  border-radius: 10px;
+  padding: 7px 10px;
+  min-width: 0;
+}
+.mr-comp-lbl {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--mol-ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mr-comp-num {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--mol-ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mr-prog-track {
+  width: 100%;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--mol-surface-2);
+  border: 1px solid var(--mol-border);
+  overflow: hidden;
+}
+.mr-prog-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+.mr-top-list {
+  background: var(--mol-surface-2);
+  border: 1px solid var(--mol-border);
+  border-radius: 10px;
+  padding: 8px 10px;
+}
+.mr-top-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 2px;
+  font-size: 12px;
+  cursor: pointer;
+  border-radius: 6px;
+}
+.mr-top-item:hover {
+  background: rgba(148, 163, 184, 0.14);
+}
+.mr-top-name {
+  font-weight: 700;
+  color: var(--mol-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  flex: 1;
+}
+.mr-top-num {
+  font-family: var(--mol-font-mono);
+  font-weight: 800;
+  font-size: 11.5px;
+  color: var(--mol-ink);
+  flex-shrink: 0;
+}
+.mr-card-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--mol-border);
+}
+.mr-empty-box {
+  text-align: center;
+  padding: 12px 6px;
+}
+.mr-empty-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--mol-surface-2);
+  border: 1px solid var(--mol-border);
+  font-size: 18px;
+  color: var(--mol-gold-dark);
+  margin-bottom: 8px;
+}
+.mr-detail-hero {
+  background: linear-gradient(135deg, #090f1d 0%, #15223d 55%, #1e293b 100%);
+  color: #ffffff;
+  border-radius: var(--mol-radius-lg);
+  padding: 20px 22px;
+  box-shadow: var(--mol-shadow-md);
+}
+.mr-ag-bar-track {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--mol-surface-2);
+  border: 1px solid var(--mol-border);
+  overflow: hidden;
+}
+.mr-ag-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+
+@media (max-width: 576px) {
+  .mr-gap-val { font-size: 20px; }
+  .mr-card-body { padding: 12px; }
+  .mr-detail-hero { padding: 14px; }
+}
+
 </style>
 <style data-inline="mobile">
 /* ==========================================================================
@@ -5339,13 +5549,13 @@ html, body {
         </svg>
 
         <div class="auth-hero-content">
-          <div class="auth-ceo-kicker"><i class="fa-solid fa-crown"></i>COMANDO EXECUTIVO C-SUITE · SAM 7.4</div>
+          <div class="auth-ceo-kicker"><i class="fa-solid fa-crown"></i>COMANDO EXECUTIVO C-SUITE · SAM 7.5</div>
           <div class="auth-brand-row">
             <div class="sam-logo-pill-hero">
               <img data-sam-logo="full" alt="SAM Assessoria e Treinamento" />
             </div>
             <div>
-              <div class="auth-brand-title">EXECUTIVE SUITE <span class="brand-exec-pill ms-1">Web 7.4</span></div>
+              <div class="auth-brand-title">EXECUTIVE SUITE <span class="brand-exec-pill ms-1">Web 7.5</span></div>
               <div class="auth-brand-sub">Presidência &amp; Gestão de Rede Expresso · www.samassessoria.com.br</div>
             </div>
           </div>
@@ -5398,7 +5608,7 @@ html, body {
         <div class="mb-3">
           <img data-sam-logo="full" class="sam-logo-pill-form" alt="SAM Assessoria e Treinamento" />
           <div class="auth-vault-badge"><i class="fa-solid fa-shield-halved"></i>ACESSO EXECUTIVO PROTEGIDO</div>
-          <h4 class="fw-bold mb-1" style="color:var(--mol-ink);letter-spacing:-.025em;">Portal Executivo SAM 7.4</h4>
+          <h4 class="fw-bold mb-1" style="color:var(--mol-ink);letter-spacing:-.025em;">Portal Executivo SAM 7.5</h4>
           <p class="small mb-0" style="color:var(--mol-ink-muted);">Informe seu e-mail, login ou credencial de convidado para entrar.</p>
         </div>
 
@@ -5522,7 +5732,7 @@ html, body {
             <div class="sam-logo-pill-hero sm"><img data-sam-logo="full" alt="SAM Assessoria e Treinamento" /></div>
             <div>
               <div class="auth-brand-title">RECUPERAÇÃO SEGURA</div>
-              <div class="auth-brand-sub">Validação Cadastral Obrigatória · SAM 7.4</div>
+              <div class="auth-brand-sub">Validação Cadastral Obrigatória · SAM 7.5</div>
             </div>
           </div>
           <h2 class="auth-hero-headline" style="font-size:21px;">Valide sua <em>identidade</em> para redefinir.</h2>
@@ -5599,7 +5809,7 @@ html, body {
         <div class="mol-sidebar-top">
           <div class="mol-brand-inline">
             <div class="sam-logo-pill-sidebar"><img data-sam-logo="full" alt="SAM Assessoria e Treinamento" /></div>
-            <span class="brand-exec-pill">7.4</span>
+            <span class="brand-exec-pill">7.5</span>
           </div>
           <button class="btn btn-sm text-white-50 border-0 p-1" onclick="toggleSidebar()" title="Recolher menu"><i class="fa-solid fa-angles-left"></i></button>
         </div>
@@ -5682,7 +5892,7 @@ html, body {
         </button>
         <div class="sidebar-status-line">
           <span><span class="status-live-dot me-1"></span>Nuvem Ativa</span>
-          <span style="font-family:var(--mol-font-mono);font-size:10px;">SAM v7.4</span>
+          <span style="font-family:var(--mol-font-mono);font-size:10px;">SAM v7.5</span>
         </div>
       </div>
     </aside>
@@ -5821,7 +6031,7 @@ html, body {
     <div class="mol-sheet-handle"></div>
     <div class="d-flex justify-content-between align-items-center mb-2">
       <div>
-        <div class="dash-eyebrow mb-0">Menu Completo · SAM 7.4</div>
+        <div class="dash-eyebrow mb-0">Menu Completo · SAM 7.5</div>
         <h6 class="fw-bold mb-0">Todas as Abas do Sistema</h6>
       </div>
       <button class="btn btn-sm btn-outline-secondary" onclick="closeMobileSheets()"><i class="fa-solid fa-xmark"></i></button>
@@ -16270,6 +16480,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       consultantsReport: Array.isArray(db.consultantsReport) ? db.consultantsReport : [],
       analiseContas: db.analiseContas || { total: 0, rows: [], porConsultor: [], porAgencia: [] },
       analiseNegocios: db.analiseNegocios || { total: 0, rows: [], porConsultor: [], porAgencia: [] },
+      monthlyReports: db.monthlyReports || {},
       historicoDates: db.historicoDates || {},
       uploads: Array.isArray(db.uploads) ? db.uploads.slice(0, 60) : [],
       users: Array.isArray(db.users) ? db.users : []
@@ -16311,7 +16522,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     const keys = [
       'summary', 'agencias', 'corbans', 'bec', 'cert',
       'checkins', 'consultantsReport', 'analiseContas', 'analiseNegocios',
-      'historicoDates', 'uploads'
+      'monthlyReports', 'historicoDates', 'uploads'
     ];
     for (const k of keys) {
       if (p[k] !== undefined) db[k] = p[k];
@@ -19137,6 +19348,1904 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
 })(window);
 
   </script>
+  <script data-inline="monthly-reports">
+/* ==========================================================================
+   SAM ASSESSORIA · MONTHLY OPPORTUNITIES & CORRETOR REPORTS ENGINE (v7.5)
+   Oportunidade de Crédito (Tarja Verde) | Oportunidade de Conta (Barra Amarela) | Relatório Corretor
+   Desbloqueio automático OOXML Agile (codmult104) · Comparativo Mês Anterior x Mês Atual · Cloud Sync
+   ========================================================================== */
+
+(function (global) {
+  'use strict';
+
+  const DEFAULT_EXCEL_PASSWORD = 'codmult104';
+
+  const MONTH_ORDER = ['JAN', 'FEV', 'MAR', 'ABR', 'MAI', 'JUN', 'JUL', 'AGO', 'SET', 'OUT', 'NOV', 'DEZ'];
+  const MONTH_FULL_PT = {
+    JAN: 'Janeiro', FEV: 'Fevereiro', MAR: 'Março', ABR: 'Abril', MAI: 'Maio', JUN: 'Junho',
+    JUL: 'Julho', AGO: 'Agosto', SET: 'Setembro', OUT: 'Outubro', NOV: 'Novembro', DEZ: 'Dezembro'
+  };
+
+  const TYPE_META = {
+    credito: {
+      key: 'credito',
+      title: 'Oportunidade de Crédito',
+      shortTitle: 'Crédito',
+      ribbonClass: 'mr-ribbon-green',
+      cardClass: 'mr-card-credito',
+      accentHex: '#059669',
+      icon: 'fa-solid fa-sack-dollar',
+      unit: 'currency',
+      emptyHint: 'Importe o Excel mensal (ex.: Oportunidade Crédito - 104.xlsx) para comparar mês anterior x atual e acompanhar o saldo a avançar por loja.'
+    },
+    conta: {
+      key: 'conta',
+      title: 'Oportunidade de Conta',
+      shortTitle: 'Contas',
+      ribbonClass: 'mr-ribbon-yellow',
+      cardClass: 'mr-card-conta',
+      accentHex: '#d97706',
+      icon: 'fa-solid fa-wallet',
+      unit: 'integer',
+      emptyHint: 'Importe o Excel mensal (ex.: Oportunidade Conta - 104.xlsx) para acompanhar lojas sem abertura no mês atual e priorizar cobrança.'
+    },
+    corretor: {
+      key: 'corretor',
+      title: 'Relatório Corretor',
+      shortTitle: 'Corretor',
+      ribbonClass: 'mr-ribbon-indigo',
+      cardClass: 'mr-card-corretor',
+      accentHex: '#1d4ed8',
+      icon: 'fa-solid fa-user-tie',
+      unit: 'corretor',
+      emptyHint: 'Importe a planilha de Corretores/Correspondentes para acompanhar vínculos, produtos/planos preenchidos e evolução mensal.'
+    }
+  };
+
+  const detailState = {
+    activeType: 'credito',
+    q: '',
+    cons: '',
+    uf: '',
+    ag: '',
+    sit: '',
+    page: 1,
+    pageSize: 25,
+    uploadingType: null
+  };
+
+  // ==================== FORMATADORES & HELPERS ====================
+  const esc = (s) => String(s ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+
+  const norm = (s) => String(s ?? '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .trim();
+
+  const normKey = (s) => String(s ?? '').replace(/\.0+$/, '').trim().replace(/^0+/, '');
+
+  const BRL = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+  const INT_FMT = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 0 });
+  const brl = (v) => BRL.format(Number(v) || 0);
+  const intFmt = (v) => INT_FMT.format(Math.round(Number(v) || 0));
+  const pctStr = (a, b) => (b > 0 ? `${Math.min(999, (a / b) * 100).toFixed(1)}%` : '0%');
+
+  function parseNum(v) {
+    if (typeof v === 'number') return Number.isFinite(v) ? v : 0;
+    let s = String(v ?? '').trim();
+    if (!s || s === '-' || s === '--' || s === '---') return 0;
+    s = s.replace(/R\$/gi, '').replace(/\s+/g, '');
+    if (s.includes(',') && s.includes('.')) s = s.replace(/\./g, '').replace(',', '.');
+    else if (s.includes(',')) s = s.replace(',', '.');
+    const n = Number(s);
+    return Number.isFinite(n) ? n : 0;
+  }
+
+  function fmtMetric(type, val) {
+    return type === 'credito' ? brl(val) : intFmt(val);
+  }
+
+  function isGuestNow() {
+    try {
+      const cu = typeof global.getSamCurrentUser === 'function' ? global.getSamCurrentUser() : global.currentUser;
+      return !!(cu && typeof global.isGuestUser === 'function' && global.isGuestUser(cu));
+    } catch {
+      return false;
+    }
+  }
+
+  function guardGuestAction(label) {
+    try {
+      if (typeof global.guardReadOnly === 'function') return global.guardReadOnly(label);
+    } catch {}
+    return isGuestNow();
+  }
+
+  function guardGuestExportAction(label) {
+    try {
+      if (typeof global.guardGuestExport === 'function') return global.guardGuestExport(label, { allowInCardsOrApoio: false });
+    } catch {}
+    return isGuestNow();
+  }
+
+  function toastMsg(title, body, tone = 'info') {
+    if (typeof global.showToast === 'function') global.showToast(title, body, tone);
+  }
+
+  function maskOrFormatDoc(raw, { maskCpfIfGuest = true } = {}) {
+    const digits = String(raw ?? '').replace(/\D/g, '');
+    if (!digits) return '--';
+    if (digits.length > 11 && digits.length <= 14) {
+      const d = digits.padStart(14, '0');
+      return `${d.slice(0, 2)}.${d.slice(2, 5)}.${d.slice(5, 8)}/${d.slice(8, 12)}-${d.slice(12, 14)}`;
+    }
+    const cpf = digits.padStart(11, '0').slice(-11);
+    if (maskCpfIfGuest && isGuestNow()) {
+      return `***.${cpf.slice(3, 6)}.***-${cpf.slice(9, 11)}`;
+    }
+    return `${cpf.slice(0, 3)}.${cpf.slice(3, 6)}.${cpf.slice(6, 9)}-${cpf.slice(9, 11)}`;
+  }
+
+  function formatDocByType(raw, isCorbanCnpj) {
+    const digits = String(raw ?? '').replace(/\D/g, '');
+    if (!digits) return '--';
+    if (isCorbanCnpj || digits.length >= 12) {
+      const d = digits.padStart(14, '0').slice(-14);
+      return `${d.slice(0, 2)}.${d.slice(2, 5)}.${d.slice(5, 8)}/${d.slice(8, 12)}-${d.slice(12, 14)}`;
+    }
+    return maskOrFormatDoc(digits, { maskCpfIfGuest: true });
+  }
+
+  // ==================== DESCRIPTOGRAFIA OOXML AGILE PURE-JS (SHA-512 + AES-256-CBC) ====================
+  const SHA512_K_HI = new Uint32Array([
+    0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+    0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+    0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+    0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+    0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+    0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+    0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+    0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2,
+    0xca273ece, 0xd186b8c7, 0xeada7dd6, 0xf57d4f7f, 0x06f067aa, 0x0a637dc5, 0x113f9804, 0x1b710b35,
+    0x28db77f5, 0x32caab7b, 0x3c9ebe0a, 0x431d67c4, 0x4cc5d4be, 0x597f299c, 0x5fcb6fab, 0x6c44198c
+  ]);
+  const SHA512_K_LO = new Uint32Array([
+    0xd728ae22, 0x23ef65cd, 0xec4d3b2f, 0x8189dbbc, 0xf348b538, 0xb605d019, 0xaf194f9b, 0xda6d8118,
+    0xa3030242, 0x45706fbe, 0x4ee4b28c, 0xd5ffb4e2, 0xf27b896f, 0x3b1696b1, (0x25c71200 | 0x35), 0xcf692694,
+    0x9ef14ad2, 0x384f25e3, 0x8b8cd5b5, 0x77ac9c65, 0x592b0275, 0x6ea6e483, 0xbd41fbd4, 0x831153b5,
+    0xee66dfab, 0x2db43210, 0x98fb213f, 0xbeef0ee4, 0x3da88fc2, 0x930aa725, 0xe003826f, 0x0a0e6e70,
+    0x46d22ffc, 0x5c26c926, 0x5ac42aed, 0x9d95b3df, 0x8baf63de, 0x3c77b2a8, 0x47edaee6, 0x1482353b,
+    0x4cf10364, 0xbc423001, 0xd0f89791, 0x0654be30, 0xd6ef5218, 0x5565a910, 0x5771202a, 0x32bbd1b8,
+    0xb8d2d0c8, 0x5141ab53, 0xdf8eeb99, 0xe19b48a8, 0xc5c95a63, 0xe3418acb, 0x7763e373, 0xd6b2b8a3,
+    0x5defb2fc, 0x43172f60, 0xa1f0ab72, 0x1a6439ec, 0x23631e28, 0xde82bde9, 0xb2c67915, 0xe372532b,
+    0xea26619c, 0x21c0c207, 0xcde0eb1e, 0xee6ed178, 0x72176fba, 0xa2c898a6, 0xbef90dae, 0x131c471b,
+    0x23047d84, 0x40c72493, 0x15c9bebc, 0x9c100d4c, 0xcb3e42b6, 0xfc657e2a, 0x3ad6faec, 0x4a475817
+  ]);
+  const SHA512_IV_HI = new Uint32Array([0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19]);
+  const SHA512_IV_LO = new Uint32Array([0xf3bcc908, 0x84caa73b, 0xfe94f82b, 0x5f1d36f1, 0xade682d1, 0x2b3e6c1f, 0xfb41bd6b, 0x137e2179]);
+
+  function sha512Core(bytes, outBytes, scratch) {
+    const len = bytes.length;
+    const totalLen = Math.ceil((len + 17) / 128) * 128;
+    const block = scratch.block.length >= totalLen ? scratch.block : (scratch.block = new Uint8Array(totalLen));
+    block.fill(0, 0, totalLen);
+    block.set(bytes, 0);
+    block[len] = 0x80;
+    const bitLenLo = (len * 8) >>> 0;
+    const bitLenHi = Math.floor((len * 8) / 4294967296) >>> 0;
+    block[totalLen - 8] = (bitLenHi >>> 24) & 0xff;
+    block[totalLen - 7] = (bitLenHi >>> 16) & 0xff;
+    block[totalLen - 6] = (bitLenHi >>> 8) & 0xff;
+    block[totalLen - 5] = bitLenHi & 0xff;
+    block[totalLen - 4] = (bitLenLo >>> 24) & 0xff;
+    block[totalLen - 3] = (bitLenLo >>> 16) & 0xff;
+    block[totalLen - 2] = (bitLenLo >>> 8) & 0xff;
+    block[totalLen - 1] = bitLenLo & 0xff;
+
+    const H_hi = scratch.H_hi, H_lo = scratch.H_lo;
+    const W_hi = scratch.W_hi, W_lo = scratch.W_lo;
+    H_hi.set(SHA512_IV_HI);
+    H_lo.set(SHA512_IV_LO);
+
+    for (let off = 0; off < totalLen; off += 128) {
+      for (let t = 0; t < 16; t++) {
+        const idx = off + t * 8;
+        W_hi[t] = ((block[idx] << 24) | (block[idx + 1] << 16) | (block[idx + 2] << 8) | block[idx + 3]) >>> 0;
+        W_lo[t] = ((block[idx + 4] << 24) | (block[idx + 5] << 16) | (block[idx + 6] << 8) | block[idx + 7]) >>> 0;
+      }
+      for (let t = 16; t < 80; t++) {
+        const x15_h = W_hi[t - 15], x15_l = W_lo[t - 15];
+        const s0_h = ((x15_h >>> 1) | (x15_l << 31)) ^ ((x15_h >>> 8) | (x15_l << 24)) ^ (x15_h >>> 7);
+        const s0_l = ((x15_l >>> 1) | (x15_h << 31)) ^ ((x15_l >>> 8) | (x15_h << 24)) ^ ((x15_l >>> 7) | (x15_h << 25));
+
+        const x2_h = W_hi[t - 2], x2_l = W_lo[t - 2];
+        const s1_h = ((x2_h >>> 19) | (x2_l << 13)) ^ ((x2_l >>> 29) | (x2_h << 3)) ^ (x2_h >>> 6);
+        const s1_l = ((x2_l >>> 19) | (x2_h << 13)) ^ ((x2_h >>> 29) | (x2_l << 3)) ^ ((x2_l >>> 6) | (x2_h << 26));
+
+        const a_l = (W_lo[t - 16] >>> 0) + (s0_l >>> 0);
+        const a_h = (W_hi[t - 16] + s0_h + (a_l > 0xffffffff ? 1 : 0)) >>> 0;
+        const b_l = (a_l >>> 0) + (W_lo[t - 7] >>> 0);
+        const b_h = (a_h + W_hi[t - 7] + (b_l > 0xffffffff ? 1 : 0)) >>> 0;
+        const c_l = (b_l >>> 0) + (s1_l >>> 0);
+        const c_h = (b_h + s1_h + (c_l > 0xffffffff ? 1 : 0)) >>> 0;
+        W_hi[t] = c_h >>> 0;
+        W_lo[t] = c_l >>> 0;
+      }
+
+      let a_h = H_hi[0], a_l = H_lo[0];
+      let b_h = H_hi[1], b_l = H_lo[1];
+      let c_h = H_hi[2], c_l = H_lo[2];
+      let d_h = H_hi[3], d_l = H_lo[3];
+      let e_h = H_hi[4], e_l = H_lo[4];
+      let f_h = H_hi[5], f_l = H_lo[5];
+      let g_h = H_hi[6], g_l = H_lo[6];
+      let h_h = H_hi[7], h_l = H_lo[7];
+
+      for (let t = 0; t < 80; t++) {
+        const S1_h = ((e_h >>> 14) | (e_l << 18)) ^ ((e_h >>> 18) | (e_l << 14)) ^ ((e_l >>> 9) | (e_h << 23));
+        const S1_l = ((e_l >>> 14) | (e_h << 18)) ^ ((e_l >>> 18) | (e_h << 14)) ^ ((e_h >>> 9) | (e_l << 23));
+        const ch_h = (e_h & f_h) ^ ((~e_h) & g_h);
+        const ch_l = (e_l & f_l) ^ ((~e_l) & g_l);
+
+        let t1_l = (h_l >>> 0) + (S1_l >>> 0);
+        let t1_h = (h_h + S1_h + (t1_l > 0xffffffff ? 1 : 0)) >>> 0;
+        t1_l = (t1_l >>> 0) + (ch_l >>> 0);
+        t1_h = (t1_h + ch_h + (t1_l > 0xffffffff ? 1 : 0)) >>> 0;
+        t1_l = (t1_l >>> 0) + (SHA512_K_LO[t] >>> 0);
+        t1_h = (t1_h + SHA512_K_HI[t] + (t1_l > 0xffffffff ? 1 : 0)) >>> 0;
+        t1_l = (t1_l >>> 0) + (W_lo[t] >>> 0);
+        t1_h = (t1_h + W_hi[t] + (t1_l > 0xffffffff ? 1 : 0)) >>> 0;
+        t1_l >>>= 0;
+
+        const S0_h = ((a_h >>> 28) | (a_l << 4)) ^ ((a_l >>> 2) | (a_h << 30)) ^ ((a_l >>> 7) | (a_h << 25));
+        const S0_l = ((a_l >>> 28) | (a_h << 4)) ^ ((a_h >>> 2) | (a_l << 30)) ^ ((a_h >>> 7) | (a_l << 25));
+        const maj_h = (a_h & b_h) ^ (a_h & c_h) ^ (b_h & c_h);
+        const maj_l = (a_l & b_l) ^ (a_l & c_l) ^ (b_l & c_l);
+
+        let t2_l = (S0_l >>> 0) + (maj_l >>> 0);
+        const t2_h = (S0_h + maj_h + (t2_l > 0xffffffff ? 1 : 0)) >>> 0;
+        t2_l >>>= 0;
+
+        h_h = g_h; h_l = g_l;
+        g_h = f_h; g_l = f_l;
+        f_h = e_h; f_l = e_l;
+        const ne_l = (d_l >>> 0) + (t1_l >>> 0);
+        e_h = (d_h + t1_h + (ne_l > 0xffffffff ? 1 : 0)) >>> 0;
+        e_l = ne_l >>> 0;
+        d_h = c_h; d_l = c_l;
+        c_h = b_h; c_l = b_l;
+        b_h = a_h; b_l = a_l;
+        const na_l = (t1_l >>> 0) + (t2_l >>> 0);
+        a_h = (t1_h + t2_h + (na_l > 0xffffffff ? 1 : 0)) >>> 0;
+        a_l = na_l >>> 0;
+      }
+
+      const addPair = (i, vh, vl) => {
+        const nl = (H_lo[i] >>> 0) + (vl >>> 0);
+        H_hi[i] = (H_hi[i] + vh + (nl > 0xffffffff ? 1 : 0)) >>> 0;
+        H_lo[i] = nl >>> 0;
+      };
+      addPair(0, a_h, a_l); addPair(1, b_h, b_l); addPair(2, c_h, c_l); addPair(3, d_h, d_l);
+      addPair(4, e_h, e_l); addPair(5, f_h, f_l); addPair(6, g_h, g_l); addPair(7, h_h, h_l);
+    }
+
+    const res = outBytes || new Uint8Array(64);
+    for (let i = 0; i < 8; i++) {
+      const hi = H_hi[i], lo = H_lo[i], p = i * 8;
+      res[p] = (hi >>> 24) & 0xff; res[p + 1] = (hi >>> 16) & 0xff; res[p + 2] = (hi >>> 8) & 0xff; res[p + 3] = hi & 0xff;
+      res[p + 4] = (lo >>> 24) & 0xff; res[p + 5] = (lo >>> 16) & 0xff; res[p + 6] = (lo >>> 8) & 0xff; res[p + 7] = lo & 0xff;
+    }
+    return res;
+  }
+
+  function makeSha512Scratch() {
+    return {
+      block: new Uint8Array(256),
+      H_hi: new Uint32Array(8),
+      H_lo: new Uint32Array(8),
+      W_hi: new Uint32Array(80),
+      W_lo: new Uint32Array(80)
+    };
+  }
+
+  const AES_SBOX = new Uint8Array([
+    0x63,0x7c,0x77,0x7b,0xf2,0x6b,0x6f,0xc5,0x30,0x01,0x67,0x2b,0xfe,0xd7,0xab,0x76,
+    0xca,0x82,0xc9,0x7d,0xfa,0x59,0x47,0xf0,0xad,0xd4,0xa2,0xaf,0x9c,0xa4,0x72,0xc0,
+    0xb7,0xfd,0x93,0x26,0x36,0x3f,0xf7,0xcc,0x34,0xa5,0xe5,0xf1,0x71,0xd8,0x31,0x15,
+    0x04,0xc7,0x23,0xc3,0x18,0x96,0x05,0x9a,0x07,0x12,0x80,0xe2,0xeb,0x27,0xb2,0x75,
+    0x09,0x83,0x2c,0x1a,0x1b,0x6e,0x5a,0xa0,0x52,0x3b,0xd6,0xb3,0x29,0xe3,0x2f,0x84,
+    0x53,0xd1,0x00,0xed,0x20,0xfc,0xb1,0x5b,0x6a,0xcb,0xbe,0x39,0x4a,0x4c,0x58,0xcf,
+    0xd0,0xef,0xaa,0xfb,0x43,0x4d,0x33,0x85,0x45,0xf9,0x02,0x7f,0x50,0x3c,0x9f,0xa8,
+    0x51,0xa3,0x40,0x8f,0x92,0x9d,0x38,0xf5,0xbc,0xb6,0xda,0x21,0x10,0xff,0xf3,0xd2,
+    0xcd,0x0c,0x13,0xec,0x5f,0x97,0x44,0x17,0xc4,0xa7,0x7e,0x3d,0x64,0x5d,0x19,0x73,
+    0x60,0x81,0x4f,0xdc,0x22,0x2a,0x90,0x88,0x46,0xee,0xb8,0x14,0xde,0x5e,0x0b,0xdb,
+    0xe0,0x32,0x3a,0x0a,0x49,0x06,0x24,0x5c,0xc2,0xd3,0xac,0x62,0x91,0x95,0xe4,0x79,
+    0xe7,0xc8,0x37,0x6d,0x8d,0xd5,0x4e,0xa9,0x6c,0x56,0xf4,0xea,0x65,0x7a,0xae,0x08,
+    0xba,0x78,0x25,0x2e,0x1c,0xa6,0xb4,0xc6,0xe8,0xdd,0x74,0x1f,0x4b,0xbd,0x8b,0x8a,
+    0x70,0x3e,0xb5,0x66,0x48,0x03,0xf6,0x0e,0x61,0x35,0x57,0xb9,0x86,0xc1,0x1d,0x9e,
+    0xe1,0xf8,0x98,0x11,0x69,0xd9,0x8e,0x94,0x9b,0x1e,0x87,0xe9,0xce,0x55,0x28,0xdf,
+    0x8c,0xa1,0x89,0x0d,0xbf,0xe6,0x42,0x68,0x41,0x99,0x2d,0x0f,0xb0,0x54,0xbb,0x16
+  ]);
+  const AES_INV_SBOX = new Uint8Array(256);
+  for (let i = 0; i < 256; i++) AES_INV_SBOX[AES_SBOX[i]] = i;
+
+  const GF_MUL = (a, b) => {
+    let p = 0;
+    for (let i = 0; i < 8; i++) {
+      if (b & 1) p ^= a;
+      const hi = a & 0x80;
+      a = (a << 1) & 0xff;
+      if (hi) a ^= 0x1b;
+      b >>>= 1;
+    }
+    return p;
+  };
+  const GM09 = new Uint8Array(256);
+  const GM11 = new Uint8Array(256);
+  const GM13 = new Uint8Array(256);
+  const GM14 = new Uint8Array(256);
+  for (let i = 0; i < 256; i++) {
+    GM09[i] = GF_MUL(i, 9);
+    GM11[i] = GF_MUL(i, 11);
+    GM13[i] = GF_MUL(i, 13);
+    GM14[i] = GF_MUL(i, 14);
+  }
+  const AES_RCON = [0x01, 0x02, 0x04, 0x08, 0x10, 0x20, 0x40, 0x80, 0x1b, 0x36];
+
+  function aesExpandKey(keyBytes) {
+    const Nk = keyBytes.length >>> 2;
+    const Nr = Nk + 6;
+    const w = new Uint8Array(4 * 4 * (Nr + 1));
+    w.set(keyBytes);
+    for (let i = Nk; i < 4 * (Nr + 1); i++) {
+      const prev = (i - 1) * 4;
+      let t0 = w[prev], t1 = w[prev + 1], t2 = w[prev + 2], t3 = w[prev + 3];
+      if (i % Nk === 0) {
+        const tmp = t0;
+        t0 = AES_SBOX[t1] ^ AES_RCON[(i / Nk - 1) | 0];
+        t1 = AES_SBOX[t2];
+        t2 = AES_SBOX[t3];
+        t3 = AES_SBOX[tmp];
+      } else if (Nk > 6 && i % Nk === 4) {
+        t0 = AES_SBOX[t0]; t1 = AES_SBOX[t1]; t2 = AES_SBOX[t2]; t3 = AES_SBOX[t3];
+      }
+      const base = i * 4, old = (i - Nk) * 4;
+      w[base] = w[old] ^ t0;
+      w[base + 1] = w[old + 1] ^ t1;
+      w[base + 2] = w[old + 2] ^ t2;
+      w[base + 3] = w[old + 3] ^ t3;
+    }
+    return { rk: w, Nr };
+  }
+
+  function aesCbcDecryptRaw(keyBytes, ivBytes, cipherBytes) {
+    const { rk, Nr } = aesExpandKey(keyBytes);
+    const out = new Uint8Array(cipherBytes.length);
+    const s = new Uint8Array(16);
+    const inv = AES_INV_SBOX;
+    let prev = ivBytes;
+    for (let off = 0; off + 16 <= cipherBytes.length; off += 16) {
+      for (let i = 0; i < 16; i++) s[i] = cipherBytes[off + i] ^ rk[Nr * 16 + i];
+      for (let r = Nr - 1; r >= 1; r--) {
+        // InvShiftRows
+        let t = s[13]; s[13] = s[9]; s[9] = s[5]; s[5] = s[1]; s[1] = t;
+        t = s[2]; s[2] = s[10]; s[10] = t; t = s[6]; s[6] = s[14]; s[14] = t;
+        t = s[3]; s[3] = s[7]; s[7] = s[11]; s[11] = s[15]; s[15] = t;
+        const rkOff = r * 16;
+        for (let i = 0; i < 16; i++) s[i] = inv[s[i]] ^ rk[rkOff + i];
+        // InvMixColumns
+        for (let c = 0; c < 16; c += 4) {
+          const a0 = s[c], a1 = s[c + 1], a2 = s[c + 2], a3 = s[c + 3];
+          s[c]     = GM14[a0] ^ GM11[a1] ^ GM13[a2] ^ GM09[a3];
+          s[c + 1] = GM09[a0] ^ GM14[a1] ^ GM11[a2] ^ GM13[a3];
+          s[c + 2] = GM13[a0] ^ GM09[a1] ^ GM14[a2] ^ GM11[a3];
+          s[c + 3] = GM11[a0] ^ GM13[a1] ^ GM09[a2] ^ GM14[a3];
+        }
+      }
+      let t = s[13]; s[13] = s[9]; s[9] = s[5]; s[5] = s[1]; s[1] = t;
+      t = s[2]; s[2] = s[10]; s[10] = t; t = s[6]; s[6] = s[14]; s[14] = t;
+      t = s[3]; s[3] = s[7]; s[7] = s[11]; s[11] = s[15]; s[15] = t;
+      for (let i = 0; i < 16; i++) out[off + i] = (inv[s[i]] ^ rk[i]) ^ prev[i];
+      prev = cipherBytes.subarray(off, off + 16);
+    }
+    return out;
+  }
+
+  function b64ToBytes(b64) {
+    if (typeof Buffer !== 'undefined') return new Uint8Array(Buffer.from(b64, 'base64'));
+    const bin = atob(b64);
+    const out = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+
+  function fitBytes(buf, len, padByte = 0x36) {
+    const out = new Uint8Array(len);
+    out.fill(padByte);
+    out.set(buf.subarray(0, Math.min(buf.length, len)));
+    return out;
+  }
+
+  function utf16leBytes(str) {
+    const out = new Uint8Array(str.length * 2);
+    for (let i = 0; i < str.length; i++) {
+      const c = str.charCodeAt(i);
+      out[i * 2] = c & 0xff;
+      out[i * 2 + 1] = (c >>> 8) & 0xff;
+    }
+    return out;
+  }
+
+  function concatBytes(...arrs) {
+    const total = arrs.reduce((s, a) => s + a.length, 0);
+    const out = new Uint8Array(total);
+    let off = 0;
+    for (const a of arrs) { out.set(a, off); off += a.length; }
+    return out;
+  }
+
+  function decryptExcelBuffer(u8Input, password = DEFAULT_EXCEL_PASSWORD) {
+    const XLSX = global.XLSX;
+    if (!XLSX?.CFB) throw new Error('SheetJS CFB não disponível.');
+    const u8 = u8Input instanceof Uint8Array ? u8Input : new Uint8Array(u8Input);
+    const cfb = XLSX.CFB.read(u8, { type: 'array' });
+    const eiEntry = XLSX.CFB.find(cfb, '/EncryptionInfo');
+    const epEntry = XLSX.CFB.find(cfb, '/EncryptedPackage');
+    if (!eiEntry || !epEntry) return u8;
+
+    const eiBytes = new Uint8Array(eiEntry.content);
+    const xml = new TextDecoder('utf-8').decode(eiBytes.subarray(8));
+    const getAttr = (tag, attr) => {
+      const tm = xml.match(new RegExp(`<[^>]*${tag}\\b([^>]*)>`, 'i'));
+      if (!tm) return '';
+      const am = tm[1].match(new RegExp(`${attr}="([^"]*)"`, 'i'));
+      return am ? am[1] : '';
+    };
+
+    const kdSalt = b64ToBytes(getAttr('keyData', 'saltValue'));
+    const kdBlock = Number(getAttr('keyData', 'blockSize') || 16);
+    const kdKeyBytes = Number(getAttr('keyData', 'keyBits') || 256) / 8;
+
+    const ekSpin = Number(getAttr('encryptedKey', 'spinCount') || 100000);
+    const ekSalt = b64ToBytes(getAttr('encryptedKey', 'saltValue'));
+    const ekBlock = Number(getAttr('encryptedKey', 'blockSize') || 16);
+    const ekKeyBytes = Number(getAttr('encryptedKey', 'keyBits') || 256) / 8;
+    const encVerInput = b64ToBytes(getAttr('encryptedKey', 'encryptedVerifierHashInput'));
+    const encVerVal = b64ToBytes(getAttr('encryptedKey', 'encryptedVerifierHashValue'));
+    const encKeyVal = b64ToBytes(getAttr('encryptedKey', 'encryptedKeyValue'));
+
+    const scratch = makeSha512Scratch();
+    const initBuf = concatBytes(ekSalt, utf16leBytes(String(password ?? '')));
+    const h = new Uint8Array(64);
+    sha512Core(initBuf, h, scratch);
+
+    const iterBuf = new Uint8Array(4 + 64);
+    for (let i = 0; i < ekSpin; i++) {
+      iterBuf[0] = i & 0xff;
+      iterBuf[1] = (i >>> 8) & 0xff;
+      iterBuf[2] = (i >>> 16) & 0xff;
+      iterBuf[3] = (i >>> 24) & 0xff;
+      iterBuf.set(h, 4);
+      sha512Core(iterBuf, h, scratch);
+    }
+
+    const deriveEkKey = (bk) => {
+      const tmp = concatBytes(h, new Uint8Array(bk));
+      return fitBytes(sha512Core(tmp, new Uint8Array(64), scratch), ekKeyBytes, 0x36);
+    };
+
+    const ivEk = fitBytes(ekSalt, ekBlock, 0x36);
+    const kVerInput = deriveEkKey([0xfe, 0xa7, 0xd2, 0x76, 0x3b, 0x4b, 0x9e, 0x79]);
+    const kVerVal = deriveEkKey([0xd7, 0xaa, 0x0f, 0x6d, 0x30, 0x61, 0x34, 0x4e]);
+    const kKeyVal = deriveEkKey([0x14, 0x6e, 0x0b, 0xe7, 0xab, 0xac, 0xd0, 0xd6]);
+
+    const verInput = aesCbcDecryptRaw(kVerInput, ivEk, encVerInput);
+    const verCalc = sha512Core(verInput, new Uint8Array(64), scratch);
+    const verExp = aesCbcDecryptRaw(kVerVal, ivEk, encVerVal);
+    for (let i = 0; i < verCalc.length; i++) {
+      if (verCalc[i] !== verExp[i]) {
+        const err = new Error('Senha incorreta para o arquivo Excel.');
+        err.code = 'WRONG_PASSWORD';
+        throw err;
+      }
+    }
+
+    const secretKey = aesCbcDecryptRaw(kKeyVal, ivEk, encKeyVal).subarray(0, kdKeyBytes);
+    const epBytes = new Uint8Array(epEntry.content);
+    const dv = new DataView(epBytes.buffer, epBytes.byteOffset, 8);
+    const totalSize = dv.getUint32(0, true) + dv.getUint32(4, true) * 4294967296;
+    const payload = epBytes.subarray(8);
+    const out = new Uint8Array(totalSize);
+    const segHashIn = new Uint8Array(kdSalt.length + 4);
+    segHashIn.set(kdSalt, 0);
+    const segHashOut = new Uint8Array(64);
+
+    let outPos = 0;
+    for (let seg = 0, off = 0; off < payload.length && outPos < totalSize; seg++, off += 4096) {
+      const p = kdSalt.length;
+      segHashIn[p] = seg & 0xff;
+      segHashIn[p + 1] = (seg >>> 8) & 0xff;
+      segHashIn[p + 2] = (seg >>> 16) & 0xff;
+      segHashIn[p + 3] = (seg >>> 24) & 0xff;
+      const ivSeg = fitBytes(sha512Core(segHashIn, segHashOut, scratch), kdBlock, 0x36);
+      const chunk = payload.subarray(off, Math.min(off + 4096, payload.length));
+      const dec = aesCbcDecryptRaw(secretKey, ivSeg, chunk);
+      const take = Math.min(dec.length, totalSize - outPos);
+      out.set(dec.subarray(0, take), outPos);
+      outPos += take;
+    }
+    return out;
+  }
+
+  function isEncryptedOle2(u8) {
+    if (!u8 || u8.length < 8) return false;
+    if (u8[0] !== 0xd0 || u8[1] !== 0xcf || u8[2] !== 0x11 || u8[3] !== 0xe0) return false;
+    try {
+      const cfb = global.XLSX?.CFB?.read(u8, { type: 'array' });
+      return !!(cfb && global.XLSX.CFB.find(cfb, '/EncryptionInfo'));
+    } catch {
+      return false;
+    }
+  }
+
+  function xlsxReadQuiet(bufOrArr) {
+    const origErr = console.error;
+    console.error = (...args) => {
+      if (typeof args[0] === 'string' && args[0].startsWith('Bad uncompressed size:')) return;
+      return origErr.apply(console, args);
+    };
+    try {
+      return global.XLSX.read(bufOrArr, { type: 'array', cellDates: true });
+    } finally {
+      console.error = origErr;
+    }
+  }
+
+  async function readWorkbookSmart(fileOrBuffer, fileName = '', explicitPassword = '') {
+    if (!global.XLSX) throw new Error('Biblioteca SheetJS (XLSX) não carregada.');
+    const rawBuf = fileOrBuffer instanceof ArrayBuffer
+      ? fileOrBuffer
+      : (fileOrBuffer instanceof Uint8Array
+        ? fileOrBuffer.buffer.slice(fileOrBuffer.byteOffset, fileOrBuffer.byteOffset + fileOrBuffer.byteLength)
+        : await fileOrBuffer.arrayBuffer());
+    const u8 = new Uint8Array(rawBuf);
+
+    if (isEncryptedOle2(u8)) {
+      let pass = explicitPassword || DEFAULT_EXCEL_PASSWORD;
+      let dec = null;
+      try {
+        dec = decryptExcelBuffer(u8, pass);
+      } catch (err) {
+        if (err?.code === 'WRONG_PASSWORD' && typeof global.prompt === 'function') {
+          const typed = global.prompt(`O arquivo "${fileName || 'Excel'}" exige senha diferente da padrão. Informe a senha:`);
+          if (!typed) throw new Error('Leitura cancelada: senha não informada.');
+          dec = decryptExcelBuffer(u8, typed);
+        } else {
+          throw err;
+        }
+      }
+      return xlsxReadQuiet(dec);
+    }
+
+    try {
+      return xlsxReadQuiet(u8);
+    } catch (err) {
+      if (/password/i.test(String(err?.message || ''))) {
+        const dec = decryptExcelBuffer(u8, explicitPassword || DEFAULT_EXCEL_PASSWORD);
+        return xlsxReadQuiet(dec);
+      }
+      throw err;
+    }
+  }
+
+  // ==================== PARSERS MENSAIS ====================
+  function detectMonthlyReportType(fileName = '', headers = []) {
+    const tok = (v) => norm(v).replace(/[^a-z0-9]+/g, ' ').trim();
+    const fn = tok(fileName);
+    const normHeaders = (headers || []).map(tok);
+    const hs = normHeaders.join(' | ');
+    const isDailyProd = normHeaders.some((h) =>
+      h.includes('trxcontabil') || h === 'status analise' || h.includes('consignado') || h.includes('vlr credito parcel') || h === 'data ult transacao'
+    );
+    if (isDailyProd) return null;
+
+    if (fn.includes('corretor') || hs.includes('cpf cnpj corretor') || hs.includes('cnpj correspondente')) return 'corretor';
+
+    const hasCredMonthCol = normHeaders.some((h) => /^credito (jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez|\d{2})\b/.test(h));
+    if ((fn.includes('oportunidade') && fn.includes('credito')) || hasCredMonthCol || (fn.includes('credito') && !fn.includes('qualidade'))) return 'credito';
+
+    const hasContaMonthCol = normHeaders.some((h) => /^contas? (jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez|\d{2})\b/.test(h));
+    if ((fn.includes('oportunidade') && fn.includes('conta')) || hasContaMonthCol) return 'conta';
+
+    return null;
+  }
+
+  function extractMonthToken(headerText) {
+    const raw = String(headerText || '').trim();
+    const upper = raw.toUpperCase();
+    for (const m of MONTH_ORDER) {
+      if (new RegExp(`(^|[^A-Z])${m}([^A-Z]|$)`).test(upper)) return m;
+    }
+    const dm = raw.match(/(\d{2})\/(\d{4})/);
+    if (dm) {
+      const idx = Number(dm[1]) - 1;
+      return MONTH_ORDER[idx] || raw;
+    }
+    return raw || '';
+  }
+
+  function extractPeriodFromFilename(fileName = '') {
+    const br = String(fileName || '').match(/(\d{2})[_.-](\d{2})[_.-](\d{4})/);
+    if (br) {
+      const refDate = `${br[1]}/${br[2]}/${br[3]}`;
+      const mIdx = Number(br[2]) - 1;
+      const mCode = MONTH_ORDER[mIdx] || br[2];
+      return {
+        refDate,
+        periodKey: `${br[3]}-${br[2]}`,
+        monthLabel: `${mCode}/${br[3]}`
+      };
+    }
+    const iso = String(fileName || '').match(/(\d{4})[_.-](\d{2})[_.-](\d{2})/);
+    if (iso) {
+      const refDate = `${iso[3]}/${iso[2]}/${iso[1]}`;
+      const mIdx = Number(iso[2]) - 1;
+      const mCode = MONTH_ORDER[mIdx] || iso[2];
+      return {
+        refDate,
+        periodKey: `${iso[1]}-${iso[2]}`,
+        monthLabel: `${mCode}/${iso[1]}`
+      };
+    }
+    const now = new Date();
+    const dd = String(now.getDate()).padStart(2, '0');
+    const mm = String(now.getMonth() + 1).padStart(2, '0');
+    const yyyy = now.getFullYear();
+    return {
+      refDate: `${dd}/${mm}/${yyyy}`,
+      periodKey: `${yyyy}-${mm}`,
+      monthLabel: `${MONTH_ORDER[now.getMonth()] || mm}/${yyyy}`
+    };
+  }
+
+  function findHeaderRowIdx(matrix) {
+    const kws = ['chave', 'nome', 'municipio', 'ag', 'status', 'credito', 'conta', 'cnpj', 'razao', 'corretor', 'produto', 'plano'];
+    let bestIdx = 0;
+    let bestScore = -1;
+    for (let i = 0; i < Math.min(20, matrix.length); i++) {
+      const row = matrix[i] || [];
+      let sc = 0;
+      for (const c of row) {
+        const t = norm(c);
+        if (t && kws.some((k) => t.includes(k))) sc++;
+      }
+      if (sc > bestScore) { bestScore = sc; bestIdx = i; }
+    }
+    return bestScore >= 2 ? bestIdx : 0;
+  }
+
+  function inferPrevCurrCols(headers, rows, type) {
+    const metricPrefix = type === 'credito' ? 'credito' : 'conta';
+    const candidates = [];
+    headers.forEach((h, i) => {
+      const nh = norm(h);
+      if (nh.includes(metricPrefix) || MONTH_ORDER.some((m) => new RegExp(`\\b${m.toLowerCase()}\\b`).test(nh))) {
+        candidates.push(i);
+      }
+    });
+    if (candidates.length >= 2) {
+      return { prevIdx: candidates[candidates.length - 2], currIdx: candidates[candidates.length - 1] };
+    }
+    return { prevIdx: Math.max(0, headers.length - 2), currIdx: Math.max(0, headers.length - 1) };
+  }
+
+  function parseOpportunityMatrix(matrix, type, fileName = '') {
+    const headerIdx = findHeaderRowIdx(matrix);
+    const headers = (matrix[headerIdx] || []).map((h) => String(h ?? '').trim());
+    const colIdx = (aliases) => {
+      for (const a of aliases) {
+        const idx = headers.findIndex((h) => norm(h) === a);
+        if (idx >= 0) return idx;
+      }
+      for (const a of aliases) {
+        const idx = headers.findIndex((h) => norm(h).includes(a));
+        if (idx >= 0) return idx;
+      }
+      return -1;
+    };
+
+    const iChave = colIdx(['chave loja', 'chave_loja', 'chave', 'cod loja']);
+    const iNome = colIdx(['nome loja', 'nome_loja', 'estabelecimento', 'nome']);
+    const iMun = colIdx(['municipio', 'cidade']);
+    const iUf = colIdx(['uf']);
+    const iCodAg = colIdx(['cod ag', 'cod_ag', 'ag']);
+    const iNomeAg = colIdx(['nome ag', 'nome_ag', 'agencia']);
+    const iStatus = colIdx(['status']);
+    const dataRows = matrix.slice(headerIdx + 1);
+    const { prevIdx, currIdx } = inferPrevCurrCols(headers, dataRows, type);
+    const prevHeader = headers[prevIdx] || 'Mês Ant.';
+    const currHeader = headers[currIdx] || 'Mês Atual';
+    const prevLabel = extractMonthToken(prevHeader) || 'Mês Ant.';
+    const currLabel = extractMonthToken(currHeader) || 'Mês Atual';
+    const fPeriod = extractPeriodFromFilename(fileName);
+    const periodKey = `${prevLabel}_${currLabel}`;
+
+    const rows = [];
+    for (const r of dataRows) {
+      const chave = String((iChave >= 0 ? r[iChave] : r[0]) ?? '').replace(/\.0+$/, '').trim();
+      if (!chave || !/\d/.test(chave) || /total/i.test(chave)) continue;
+      const prev = parseNum(r[prevIdx]);
+      const curr = parseNum(r[currIdx]);
+      rows.push({
+        chave,
+        nome: String((iNome >= 0 ? r[iNome] : r[1]) ?? '').trim(),
+        cidade: String((iMun >= 0 ? r[iMun] : r[2]) ?? '').trim(),
+        uf: String((iUf >= 0 ? r[iUf] : r[3]) ?? '').trim().toUpperCase(),
+        ag: String((iCodAg >= 0 ? r[iCodAg] : r[4]) ?? '').replace(/\.0+$/, '').trim(),
+        nomeAg: String((iNomeAg >= 0 ? r[iNomeAg] : r[5]) ?? '').trim(),
+        status: String((iStatus >= 0 ? r[iStatus] : r[8]) ?? '').trim().toUpperCase(),
+        prev,
+        curr
+      });
+    }
+
+    if (!rows.length) {
+      throw new Error('Nenhuma loja válida encontrada na planilha mensal.');
+    }
+
+    const prevTotal = rows.reduce((s, r) => s + r.prev, 0);
+    const currTotal = rows.reduce((s, r) => s + r.curr, 0);
+    const gapTotal = rows.reduce((s, r) => s + Math.max(0, r.prev - r.curr), 0);
+
+    return {
+      fileName,
+      uploadedAt: new Date().toISOString(),
+      uploadedBy: String(global.currentUser?.name || global.getSamCurrentUser?.()?.name || 'Usuário'),
+      refDate: fPeriod.refDate,
+      prevLabel,
+      currLabel,
+      prevHeader,
+      currHeader,
+      periodKey,
+      rows,
+      summarySnapshot: {
+        periodKey,
+        label: `${prevLabel} → ${currLabel}`,
+        prevLabel,
+        currLabel,
+        prevTotal,
+        currTotal,
+        gapTotal,
+        totalLojas: rows.length,
+        updatedAt: new Date().toISOString()
+      }
+    };
+  }
+
+  function parseCorretorMatrix(matrix, fileName = '') {
+    const headerIdx = findHeaderRowIdx(matrix);
+    const headers = (matrix[headerIdx] || []).map((h) => String(h ?? '').trim());
+    const colIdx = (aliases) => {
+      for (const a of aliases) {
+        const idx = headers.findIndex((h) => norm(h) === a);
+        if (idx >= 0) return idx;
+      }
+      for (const a of aliases) {
+        const idx = headers.findIndex((h) => norm(h).includes(a));
+        if (idx >= 0) return idx;
+      }
+      return -1;
+    };
+
+    const iCnpjCorb = colIdx(['cnpj correspondente', 'cnpj_correspondente']);
+    const iRazCorb = colIdx(['razao social correspondente', 'razao_social_correspondente']);
+    const iCnpjLoja = colIdx(['cnpj loja', 'cnpj_loja']);
+    const iRazLoja = colIdx(['razao social loja', 'razao_social_loja']);
+    const iCpfCorr = colIdx(['cpf cnpj corretor', 'cpf_cnpj_corretor', 'corretor']);
+    const iProduto = colIdx(['produto']);
+    const iPlano = colIdx(['plano']);
+
+    const fPeriod = extractPeriodFromFilename(fileName);
+    const rows = [];
+    for (let i = headerIdx + 1; i < matrix.length; i++) {
+      const r = matrix[i] || [];
+      const cnpjCorb = String((iCnpjCorb >= 0 ? r[iCnpjCorb] : r[0]) ?? '').replace(/\D/g, '');
+      const razaoCorb = String((iRazCorb >= 0 ? r[iRazCorb] : r[1]) ?? '').trim();
+      const cnpjLoja = String((iCnpjLoja >= 0 ? r[iCnpjLoja] : r[2]) ?? '').replace(/\D/g, '');
+      const razaoLoja = String((iRazLoja >= 0 ? r[iRazLoja] : r[3]) ?? '').trim();
+      const docCorretor = String((iCpfCorr >= 0 ? r[iCpfCorr] : r[4]) ?? '').replace(/\D/g, '');
+      const produto = String((iProduto >= 0 ? r[iProduto] : r[5]) ?? '').trim();
+      const plano = String((iPlano >= 0 ? r[iPlano] : r[6]) ?? '').trim();
+      if (!cnpjCorb && !razaoCorb && !docCorretor && !cnpjLoja && !razaoLoja) continue;
+      rows.push({ cnpjCorb, razaoCorb, cnpjLoja, razaoLoja, docCorretor, produto, plano });
+    }
+
+    if (!rows.length) {
+      throw new Error('Nenhum registro válido encontrado no Relatório Corretor.');
+    }
+
+    const uniqueCorbans = new Set(rows.map((r) => r.cnpjCorb || r.razaoCorb).filter(Boolean)).size;
+    const uniqueCorretores = new Set(rows.map((r) => r.docCorretor).filter(Boolean)).size;
+    const comProduto = rows.filter((r) => r.produto || r.plano).length;
+
+    return {
+      fileName,
+      uploadedAt: new Date().toISOString(),
+      uploadedBy: String(global.currentUser?.name || global.getSamCurrentUser?.()?.name || 'Usuário'),
+      refDate: fPeriod.refDate,
+      monthLabel: fPeriod.monthLabel,
+      periodKey: fPeriod.periodKey,
+      rows,
+      summarySnapshot: {
+        periodKey: fPeriod.periodKey,
+        monthLabel: fPeriod.monthLabel,
+        refDate: fPeriod.refDate,
+        totalVinculos: rows.length,
+        uniqueCorbans,
+        uniqueCorretores,
+        comProduto,
+        semProduto: rows.length - comProduto,
+        updatedAt: new Date().toISOString()
+      }
+    };
+  }
+
+  function ensureMonthlyDb(db) {
+    if (!db) return null;
+    if (!db.monthlyReports || typeof db.monthlyReports !== 'object') {
+      db.monthlyReports = {};
+    }
+    return db.monthlyReports;
+  }
+
+  function upsertHistory(prevHistory, snapshot) {
+    const arr = Array.isArray(prevHistory) ? prevHistory.filter(Boolean).map((x) => ({ ...x })) : [];
+    const idx = arr.findIndex((x) => x.periodKey === snapshot.periodKey);
+    if (idx >= 0) arr[idx] = snapshot;
+    else arr.push(snapshot);
+    arr.sort((a, b) => String(a.periodKey || '').localeCompare(String(b.periodKey || '')));
+    return arr.slice(-24);
+  }
+
+  function saveParsedReport(db, type, parsed) {
+    const mr = ensureMonthlyDb(db);
+    if (!mr) return;
+    const existing = mr[type] || {};
+    const history = upsertHistory(existing.history, parsed.summarySnapshot);
+    const { summarySnapshot, ...rest } = parsed;
+    mr[type] = {
+      ...rest,
+      targetGoal: Number(existing.targetGoal || 0),
+      history
+    };
+  }
+
+  async function importFromFile(file, forcedType = null) {
+    const db = typeof global.getSamDb === 'function' ? global.getSamDb() : null;
+    if (!db) throw new Error('Base local não carregada.');
+    const wb = await readWorkbookSmart(file, file.name);
+    let bestRows = [];
+    for (const sn of wb.SheetNames) {
+      const r = global.XLSX.utils.sheet_to_json(wb.Sheets[sn], { header: 1, defval: '' });
+      if (r.length > bestRows.length) bestRows = r;
+    }
+    const matrix = bestRows.map((r) => r.map((v) => (v instanceof Date ? v.toISOString().slice(0, 10) : String(v ?? '').trim())));
+    if (!matrix.length) throw new Error('Planilha vazia.');
+    const hIdx = findHeaderRowIdx(matrix);
+    const detected = forcedType || detectMonthlyReportType(file.name, matrix[hIdx] || []);
+    if (!detected) throw new Error('Formato não reconhecido como Crédito, Conta ou Corretor.');
+
+    const parsed = detected === 'corretor'
+      ? parseCorretorMatrix(matrix, file.name)
+      : parseOpportunityMatrix(matrix, detected, file.name);
+
+    saveParsedReport(db, detected, parsed);
+    if (Array.isArray(db.uploads)) {
+      const meta = TYPE_META[detected];
+      db.uploads.unshift({
+        fileName: file.name,
+        type: `MENSAL_${detected.toUpperCase()}`,
+        rows: parsed.rows.length,
+        info: `${meta.title} (${detected === 'corretor' ? parsed.monthLabel : `${parsed.prevLabel} → ${parsed.currLabel}`}) · por ${parsed.uploadedBy}`,
+        date: new Date().toLocaleString('pt-BR')
+      });
+    }
+    return { type: detected, parsed };
+  }
+
+  function importFromMatrix(db, type, matrix, fileName = '') {
+    const parsed = type === 'corretor'
+      ? parseCorretorMatrix(matrix, fileName)
+      : parseOpportunityMatrix(matrix, type, fileName);
+    saveParsedReport(db, type, parsed);
+    return parsed;
+  }
+
+  // ==================== VISÃO ENRIQUECIDA & COMPARATIVO ====================
+  function buildCorbanLookup(vis) {
+    const db = typeof global.getSamDb === 'function' ? global.getSamDb() : null;
+    const allCorbans = db?.corbans || vis?.corbans || [];
+    const byExact = new Map();
+    const byNoZero = new Map();
+    allCorbans.forEach((c) => {
+      const k = String(c.chave || '').trim();
+      byExact.set(k, c);
+      byNoZero.set(normKey(k), c);
+    });
+    return { byExact, byNoZero };
+  }
+
+  function getScopedOpportunityView(type, vis) {
+    const db = typeof global.getSamDb === 'function' ? global.getSamDb() : null;
+    const rep = db?.monthlyReports?.[type] || null;
+    if (!rep || !Array.isArray(rep.rows)) {
+      return { hasData: false, type, meta: TYPE_META[type] };
+    }
+    const { byExact, byNoZero } = buildCorbanLookup(vis);
+    const allowedAgs = vis?.isScoped ? new Set((vis.agencias || []).map((a) => String(a.cod).trim())) : null;
+    const allowedKeys = vis?.isScoped ? new Set((vis.corbans || []).map((c) => normKey(c.chave))) : null;
+    const curUser = typeof global.getSamCurrentUser === 'function' ? global.getSamCurrentUser() : global.currentUser;
+    const userSig = vis?.isScoped ? String(curUser?.sigla || '').trim().toUpperCase() : '';
+
+    const enriched = [];
+    for (const r of rep.rows) {
+      const cMatch = byExact.get(String(r.chave)) || byNoZero.get(normKey(r.chave)) || null;
+      const cons = String(cMatch?.cons || '---').trim();
+      if (vis?.isScoped) {
+        const agOk = allowedAgs?.has(String(r.ag).trim());
+        const keyOk = allowedKeys?.has(normKey(r.chave));
+        const consOk = userSig && userSig !== '---' && cons.toUpperCase() === userSig;
+        if (!agOk && !keyOk && !consOk) continue;
+      }
+      const prev = Number(r.prev) || 0;
+      const curr = Number(r.curr) || 0;
+      const gap = Math.max(0, prev - curr);
+      const diff = curr - prev;
+      const liveVal = type === 'credito'
+        ? (Number(cMatch?.consig || 0) + Number(cMatch?.lime || 0) + Number(cMatch?.credParc || 0))
+        : (Number(cMatch?.ctaComDep || 0) + Number(cMatch?.ctaSemDep || 0));
+      const sit = curr === 0 && prev > 0 ? 'zerada' : (curr >= prev ? 'avancou' : 'parcial');
+      enriched.push({
+        ...r,
+        cons,
+        liveVal,
+        gap,
+        diff,
+        sit,
+        pctLoja: prev > 0 ? Math.min(200, (curr / prev) * 100) : (curr > 0 ? 100 : 0)
+      });
+    }
+
+    enriched.sort((a, b) => b.gap - a.gap || b.prev - a.prev || a.nome.localeCompare(b.nome, 'pt-BR'));
+
+    const prevTotal = enriched.reduce((s, r) => s + r.prev, 0);
+    const currTotal = enriched.reduce((s, r) => s + r.curr, 0);
+    const gapTotal = enriched.reduce((s, r) => s + r.gap, 0);
+    const overallRemaining = Math.max(0, prevTotal - currTotal);
+    const achievedPct = prevTotal > 0 ? Math.min(100, (currTotal / prevTotal) * 100) : (currTotal > 0 ? 100 : 0);
+    const zeradasCount = enriched.filter((r) => r.sit === 'zerada').length;
+    const parcialCount = enriched.filter((r) => r.sit === 'parcial').length;
+    const avancaramCount = enriched.filter((r) => r.sit === 'avancou').length;
+
+    const byAgMap = new Map();
+    const byConsMap = new Map();
+    const ufs = new Set();
+    enriched.forEach((r) => {
+      if (r.uf) ufs.add(r.uf);
+      const agKey = `${r.ag} — ${r.nomeAg || 'Ag.'}`;
+      if (!byAgMap.has(agKey)) byAgMap.set(agKey, { ag: r.ag, label: agKey, prev: 0, curr: 0, gap: 0, count: 0 });
+      const agObj = byAgMap.get(agKey);
+      agObj.prev += r.prev; agObj.curr += r.curr; agObj.gap += r.gap; agObj.count++;
+
+      const ck = r.cons || '---';
+      if (!byConsMap.has(ck)) byConsMap.set(ck, { cons: ck, prev: 0, curr: 0, gap: 0, count: 0 });
+      const cObj = byConsMap.get(ck);
+      cObj.prev += r.prev; cObj.curr += r.curr; cObj.gap += r.gap; cObj.count++;
+    });
+
+    const topAgencies = Array.from(byAgMap.values()).sort((a, b) => b.gap - a.gap || b.prev - a.prev).slice(0, 8);
+    const consultants = Array.from(byConsMap.values()).sort((a, b) => b.gap - a.gap || b.prev - a.prev);
+
+    return {
+      hasData: true,
+      type,
+      meta: TYPE_META[type],
+      rep,
+      rows: enriched,
+      prevTotal,
+      currTotal,
+      gapTotal,
+      overallRemaining,
+      achievedPct,
+      zeradasCount,
+      parcialCount,
+      avancaramCount,
+      topAgencies,
+      consultants,
+      agenciesList: Array.from(byAgMap.values()).sort((a, b) => a.label.localeCompare(b.label, 'pt-BR')),
+      ufs: Array.from(ufs).sort(),
+      history: Array.isArray(rep.history) ? rep.history : []
+    };
+  }
+
+  function getCorretorView() {
+    const db = typeof global.getSamDb === 'function' ? global.getSamDb() : null;
+    const rep = db?.monthlyReports?.corretor || null;
+    if (!rep || !Array.isArray(rep.rows)) {
+      return { hasData: false, type: 'corretor', meta: TYPE_META.corretor };
+    }
+    const rows = rep.rows;
+    const totalVinculos = rows.length;
+    const uniqueCorbans = new Set(rows.map((r) => r.cnpjCorb || r.razaoCorb).filter(Boolean)).size;
+    const uniqueCorretores = new Set(rows.map((r) => r.docCorretor).filter(Boolean)).size;
+    const comProduto = rows.filter((r) => r.produto || r.plano).length;
+    const semProduto = totalVinculos - comProduto;
+    const history = Array.isArray(rep.history) ? rep.history : [];
+    const prevHist = history.length >= 2 ? history[history.length - 2] : null;
+    const targetGoal = Number(rep.targetGoal || 0);
+    const referenceTarget = targetGoal > 0 ? targetGoal : (prevHist ? Number(prevHist.totalVinculos || 0) : 0);
+    const gapTarget = referenceTarget > 0 ? Math.max(0, referenceTarget - totalVinculos) : 0;
+    const deltaPrev = prevHist ? (totalVinculos - Number(prevHist.totalVinculos || 0)) : 0;
+    const achievedPct = referenceTarget > 0 ? Math.min(100, (totalVinculos / referenceTarget) * 100) : (comProduto > 0 ? (comProduto / Math.max(1, totalVinculos)) * 100 : 100);
+
+    return {
+      hasData: true,
+      type: 'corretor',
+      meta: TYPE_META.corretor,
+      rep,
+      rows,
+      totalVinculos,
+      uniqueCorbans,
+      uniqueCorretores,
+      comProduto,
+      semProduto,
+      history,
+      prevHist,
+      targetGoal,
+      referenceTarget,
+      gapTarget,
+      deltaPrev,
+      achievedPct
+    };
+  }
+
+  // ==================== CARDS DA TELA INICIAL ====================
+  function renderOpportunityHomeCard(type, vis) {
+    const meta = TYPE_META[type];
+    const isGuest = isGuestNow();
+    const view = getScopedOpportunityView(type, vis);
+    const cardId = type === 'credito' ? 'mrCardCredito' : 'mrCardConta';
+
+    if (!view.hasData) {
+      return `
+        <div class="col-12 col-lg-4 d-flex">
+          <div id="${cardId}" class="mr-card ${meta.cardClass} w-100">
+            <div class="mr-ribbon ${meta.ribbonClass}">
+              <span class="mr-ribbon-title"><i class="${meta.icon} me-2"></i>${esc(meta.title)}</span>
+              <span class="mr-ribbon-badge">Mensal · Excel</span>
+            </div>
+            <div class="mr-card-body d-flex flex-column justify-content-between">
+              <div class="mr-empty-box">
+                <div class="mr-empty-icon"><i class="fa-regular fa-file-excel"></i></div>
+                <div class="fw-bold small mb-1" style="color:var(--mol-ink);">Aguardando planilha mensal</div>
+                <div class="small" style="color:var(--mol-ink-muted);">${esc(meta.emptyHint)}</div>
+              </div>
+              <div class="mr-card-foot">
+                <button type="button" class="btn btn-sm btn-outline-secondary" onclick="SamMonthly.openDetail('${type}')"><i class="fa-solid fa-chart-simple me-1"></i>Ver Painel</button>
+                ${isGuest ? '' : `<button type="button" id="mrImportBtn_${type}" class="btn btn-sm ${type === 'credito' ? 'btn-success' : 'btn-warning fw-bold'}" onclick="SamMonthly.triggerUpload('${type}')"><i class="fa-solid fa-file-arrow-up me-1"></i>Importar Excel</button>`}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    const r = view.rep;
+    const prevName = MONTH_FULL_PT[r.prevLabel] || r.prevLabel;
+    const currName = MONTH_FULL_PT[r.currLabel] || r.currLabel;
+    const top2 = view.rows.slice(0, 2);
+    const pctNum = Math.round(view.achievedPct * 10) / 10;
+
+    return `
+      <div class="col-12 col-lg-4 d-flex">
+        <div id="${cardId}" class="mr-card ${meta.cardClass} w-100">
+          <div class="mr-ribbon ${meta.ribbonClass}">
+            <span class="mr-ribbon-title"><i class="${meta.icon} me-2"></i>${esc(meta.title)}</span>
+            <span class="mr-ribbon-badge">${esc(r.prevLabel)} → ${esc(r.currLabel)}</span>
+          </div>
+          <div class="mr-card-body d-flex flex-column justify-content-between">
+            <div>
+              <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                <div>
+                  <div class="mr-gap-kicker">Falta Avançar vs. ${esc(prevName)}</div>
+                  <div id="mrGapVal_${type}" class="mr-gap-val" style="color:${meta.accentHex};">${fmtMetric(type, view.gapTotal)}</div>
+                </div>
+                <div class="text-end">
+                  <span class="badge bg-dark-subtle text-body border font-monospace">${view.rows.length} lojas</span>
+                  <div class="small mt-1" style="font-size:10.5px;color:var(--mol-ink-muted);">${view.zeradasCount} zeradas · ${view.avancaramCount} bateram</div>
+                </div>
+              </div>
+
+              <div class="mr-comp-grid mb-2">
+                <div class="mr-comp-cell">
+                  <div class="mr-comp-lbl">${esc(prevName)} (Ant.)</div>
+                  <div class="mr-comp-num">${fmtMetric(type, view.prevTotal)}</div>
+                </div>
+                <div class="mr-comp-cell">
+                  <div class="mr-comp-lbl">${esc(currName)} (Atual)</div>
+                  <div class="mr-comp-num">${fmtMetric(type, view.currTotal)}</div>
+                </div>
+              </div>
+
+              <div class="d-flex justify-content-between align-items-center mb-1" style="font-size:11px;font-weight:700;">
+                <span style="color:var(--mol-ink-muted);">Progresso do Mês</span>
+                <span style="color:${meta.accentHex};">${pctNum}% atingido</span>
+              </div>
+              <div class="mr-prog-track mb-2">
+                <div class="mr-prog-fill" style="width:${Math.min(100, pctNum)}%;background:${meta.accentHex};"></div>
+              </div>
+
+              ${top2.length ? `
+                <div class="mr-top-list">
+                  <div style="font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mol-ink-muted);margin-bottom:4px;">Maiores Gaps Prioritários</div>
+                  ${top2.map((it) => `
+                    <div class="mr-top-item" onclick="openCorban('${esc(it.chave)}')" title="Abrir Corban ${esc(it.chave)}">
+                      <span class="mr-top-name">${esc(it.nome)} <span class="text-muted">(${esc(it.uf || '--')})</span></span>
+                      <span class="mr-top-num">${fmtMetric(type, it.gap)}</span>
+                    </div>
+                  `).join('')}
+                </div>
+              ` : ''}
+            </div>
+
+            <div class="mr-card-foot mt-2">
+              <button type="button" class="btn btn-sm btn-dark flex-grow-1" onclick="SamMonthly.openDetail('${type}')"><i class="fa-solid fa-magnifying-glass-chart me-1"></i>Abrir Painel</button>
+              ${isGuest ? '' : `<button type="button" id="mrImportBtn_${type}" class="btn btn-sm btn-outline-secondary" onclick="SamMonthly.triggerUpload('${type}')" title="Atualizar planilha (${esc(r.fileName)})"><i class="fa-solid fa-file-arrow-up me-1"></i>Atualizar</button>`}
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderCorretorHomeCard() {
+    const meta = TYPE_META.corretor;
+    const isGuest = isGuestNow();
+    const view = getCorretorView();
+
+    if (!view.hasData) {
+      return `
+        <div class="col-12 col-lg-4 d-flex">
+          <div id="mrCardCorretor" class="mr-card ${meta.cardClass} w-100">
+            <div class="mr-ribbon ${meta.ribbonClass}">
+              <span class="mr-ribbon-title"><i class="${meta.icon} me-2"></i>${esc(meta.title)}</span>
+              <span class="mr-ribbon-badge">Mensal · Excel</span>
+            </div>
+            <div class="mr-card-body d-flex flex-column justify-content-between">
+              <div class="mr-empty-box">
+                <div class="mr-empty-icon"><i class="fa-solid fa-id-card-clip"></i></div>
+                <div class="fw-bold small mb-1" style="color:var(--mol-ink);">Aguardando Relatório Corretor</div>
+                <div class="small" style="color:var(--mol-ink-muted);">${esc(meta.emptyHint)}</div>
+              </div>
+              <div class="mr-card-foot">
+                <button type="button" class="btn btn-sm btn-outline-secondary" onclick="SamMonthly.openDetail('corretor')"><i class="fa-solid fa-chart-simple me-1"></i>Ver Painel</button>
+                ${isGuest ? '' : `<button type="button" id="mrImportBtn_corretor" class="btn btn-sm btn-primary" onclick="SamMonthly.triggerUpload('corretor')"><i class="fa-solid fa-file-arrow-up me-1"></i>Importar Excel</button>`}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    const r = view.rep;
+    const prevTxt = view.prevHist
+      ? `${intFmt(view.prevHist.totalVinculos)} (${view.prevHist.monthLabel})`
+      : (view.targetGoal > 0 ? `Meta ${intFmt(view.targetGoal)}` : '1º mês base');
+    const gapLabel = view.referenceTarget > 0
+      ? `Falta p/ ${view.targetGoal > 0 ? 'Meta' : view.prevHist?.monthLabel}: ${intFmt(view.gapTarget)}`
+      : `${view.comProduto} com produto · ${view.semProduto} sem produto`;
+    const pctNum = Math.round(view.achievedPct * 10) / 10;
+
+    return `
+      <div class="col-12 col-lg-4 d-flex">
+        <div id="mrCardCorretor" class="mr-card ${meta.cardClass} w-100">
+          <div class="mr-ribbon ${meta.ribbonClass}">
+            <span class="mr-ribbon-title"><i class="${meta.icon} me-2"></i>${esc(meta.title)}</span>
+            <span class="mr-ribbon-badge">Ref. ${esc(r.refDate || r.monthLabel)}</span>
+          </div>
+          <div class="mr-card-body d-flex flex-column justify-content-between">
+            <div>
+              <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                <div>
+                  <div class="mr-gap-kicker">Vínculos Ativos (${esc(r.monthLabel)})</div>
+                  <div id="mrCorretorTotalVal" class="mr-gap-val" style="color:${meta.accentHex};">${intFmt(view.totalVinculos)} <span style="font-size:13px;font-weight:700;color:var(--mol-ink-muted);">correspondente(s)</span></div>
+                </div>
+                <span class="badge bg-primary-subtle text-primary-emphasis border font-monospace">${view.uniqueCorretores} corretor(es)</span>
+              </div>
+
+              <div class="mr-comp-grid mb-2">
+                <div class="mr-comp-cell">
+                  <div class="mr-comp-lbl">Mês Ant. / Ref.</div>
+                  <div class="mr-comp-num">${esc(prevTxt)}</div>
+                </div>
+                <div class="mr-comp-cell">
+                  <div class="mr-comp-lbl">C/ Produto · Pend.</div>
+                  <div class="mr-comp-num">${view.comProduto} · ${view.semProduto}</div>
+                </div>
+              </div>
+
+              <div class="d-flex justify-content-between align-items-center mb-1" style="font-size:11px;font-weight:700;">
+                <span style="color:var(--mol-ink-muted);">${esc(gapLabel)}</span>
+                <span style="color:${meta.accentHex};">${pctNum}%</span>
+              </div>
+              <div class="mr-prog-track mb-2">
+                <div class="mr-prog-fill" style="width:${Math.min(100, pctNum)}%;background:${meta.accentHex};"></div>
+              </div>
+
+              <div class="mr-top-list">
+                <div style="font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mol-ink-muted);margin-bottom:4px;">Correspondentes no Arquivo</div>
+                ${view.rows.slice(0, 2).map((it) => `
+                  <div class="mr-top-item" onclick="SamMonthly.openDetail('corretor')">
+                    <span class="mr-top-name">${esc(it.razaoCorb || it.razaoLoja || '--')}</span>
+                    <span class="mr-top-num text-primary font-monospace" style="font-size:11px;">${esc(formatDocByType(it.cnpjCorb, true))}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="mr-card-foot mt-2">
+              <button type="button" class="btn btn-sm btn-dark flex-grow-1" onclick="SamMonthly.openDetail('corretor')"><i class="fa-solid fa-magnifying-glass-chart me-1"></i>Abrir Painel</button>
+              ${isGuest ? '' : `<button type="button" id="mrImportBtn_corretor" class="btn btn-sm btn-outline-secondary" onclick="SamMonthly.triggerUpload('corretor')" title="Atualizar planilha (${esc(r.fileName)})"><i class="fa-solid fa-file-arrow-up me-1"></i>Atualizar</button>`}
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderHomeStrip(vis) {
+    return `
+      <section id="monthlyHomeStrip" class="mr-strip-wrap mb-3" aria-label="Oportunidades Mensais e Relatório Corretor">
+        <div class="d-flex align-items-center justify-content-between gap-2 flex-wrap mb-2">
+          <div class="exec-zone-label mb-0">Acompanhamento Mensal · Oportunidades &amp; Corretor</div>
+          <span class="small" style="color:var(--mol-ink-muted);"><i class="fa-solid fa-lock-open me-1 text-success"></i>Importação Excel com senha automática</span>
+        </div>
+        <div class="row g-3">
+          ${renderOpportunityHomeCard('credito', vis)}
+          ${renderOpportunityHomeCard('conta', vis)}
+          ${renderCorretorHomeCard()}
+        </div>
+      </section>
+    `;
+  }
+
+  // ==================== PAINEL DETALHADO (CRÉDITO / CONTA / CORRETOR) ====================
+  function openDetail(type = 'credito') {
+    detailState.activeType = TYPE_META[type] ? type : 'credito';
+    detailState.q = '';
+    detailState.cons = '';
+    detailState.uf = '';
+    detailState.ag = '';
+    detailState.sit = '';
+    detailState.page = 1;
+    if (typeof global.navigate === 'function') {
+      global.navigate('monthly_report');
+    }
+  }
+
+  function setDetailTab(type) {
+    if (!TYPE_META[type]) return;
+    detailState.activeType = type;
+    detailState.q = '';
+    detailState.cons = '';
+    detailState.uf = '';
+    detailState.ag = '';
+    detailState.sit = '';
+    detailState.page = 1;
+    if (typeof global.render === 'function') global.render();
+  }
+
+  function setFilter(key, val) {
+    detailState[key] = String(val ?? '');
+    detailState.page = 1;
+    if (typeof global.render === 'function') global.render();
+  }
+
+  function clearFilters() {
+    detailState.q = '';
+    detailState.cons = '';
+    detailState.uf = '';
+    detailState.ag = '';
+    detailState.sit = '';
+    detailState.page = 1;
+    if (typeof global.render === 'function') global.render();
+  }
+
+  function setPage(p) {
+    detailState.page = Math.max(1, Number(p) || 1);
+    if (typeof global.render === 'function') global.render();
+  }
+
+  function ensureHiddenFileInput() {
+    let inp = document.getElementById('mrHiddenExcelInput');
+    if (!inp) {
+      inp = document.createElement('input');
+      inp.type = 'file';
+      inp.id = 'mrHiddenExcelInput';
+      inp.accept = '.xlsx,.xls,.xlsm';
+      inp.className = 'ops-visually-hidden-file';
+      inp.addEventListener('change', async () => {
+        const files = Array.from(inp.files || []);
+        inp.value = '';
+        if (!files.length) return;
+        await handleFilesUpload(files, detailState.uploadingType);
+      });
+      document.body.appendChild(inp);
+    }
+    return inp;
+  }
+
+  function prepareUploadInput(forcedType = null) {
+    detailState.uploadingType = forcedType;
+    return ensureHiddenFileInput();
+  }
+
+  function triggerUpload(forcedType = null) {
+    if (guardGuestAction('Importar Relatório Mensal Excel')) return;
+    const inp = prepareUploadInput(forcedType);
+    inp.click();
+  }
+
+  async function handleFilesUpload(files, forcedType = null) {
+    if (guardGuestAction('Importar Relatório Mensal Excel')) return;
+    const db = typeof global.getSamDb === 'function' ? global.getSamDb() : null;
+    if (!db) return;
+
+    let lastOkType = null;
+    for (const file of files) {
+      try {
+        toastMsg('Lendo Excel mensal...', `Desbloqueando e processando "${file.name}".`, 'info');
+        const { type, parsed } = await importFromFile(file, forcedType);
+        lastOkType = type;
+        const meta = TYPE_META[type];
+        toastMsg(
+          `${meta.title} atualizado!`,
+          `${parsed.rows.length} registro(s) importado(s) (${type === 'corretor' ? parsed.monthLabel : `${parsed.prevLabel} → ${parsed.currLabel}`}).`,
+          'success'
+        );
+      } catch (err) {
+        toastMsg('Erro ao ler Excel', `${file.name}: ${err?.message || err}`, 'danger');
+      }
+    }
+
+    if (lastOkType) {
+      try { if (typeof global.saveDB === 'function') await global.saveDB(); } catch {}
+      try { if (typeof global.pushNetworkToCloud === 'function') await global.pushNetworkToCloud('monthly-report-upload', { showFeedback: true }); } catch {}
+      if (global.currentPage === 'monthly_report') {
+        detailState.activeType = lastOkType;
+      }
+      if (typeof global.render === 'function') global.render();
+    }
+  }
+
+  async function updateCorretorGoal() {
+    if (guardGuestAction('Definir Meta Mensal Corretor')) return;
+    const db = typeof global.getSamDb === 'function' ? global.getSamDb() : null;
+    const inp = document.getElementById('mrCorretorGoalInput');
+    if (!db?.monthlyReports?.corretor || !inp) return;
+    db.monthlyReports.corretor.targetGoal = Math.max(0, Math.round(Number(inp.value) || 0));
+    try { if (typeof global.saveDB === 'function') await global.saveDB(); } catch {}
+    try { if (typeof global.pushNetworkToCloud === 'function') await global.pushNetworkToCloud('corretor-goal-update', { showFeedback: true }); } catch {}
+    if (typeof global.render === 'function') global.render();
+  }
+
+  function filterOpportunityRows(rows) {
+    const q = norm(detailState.q);
+    return rows.filter((r) => {
+      if (detailState.cons && r.cons !== detailState.cons) return false;
+      if (detailState.uf && r.uf !== detailState.uf) return false;
+      if (detailState.ag && r.ag !== detailState.ag) return false;
+      if (detailState.sit && r.sit !== detailState.sit) return false;
+      if (q) {
+        const hay = norm(`${r.chave} ${r.nome} ${r.cidade} ${r.uf} ${r.ag} ${r.nomeAg} ${r.cons}`);
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }
+
+  function exportCsv(type) {
+    if (guardGuestExportAction(`Exportar CSV (${TYPE_META[type]?.title || type})`)) return;
+    const vis = typeof global.getVisibleData === 'function' ? global.getVisibleData() : null;
+    let lines = [];
+    let outName = `sam_${type}.csv`;
+
+    if (type === 'corretor') {
+      const view = getCorretorView();
+      if (!view.hasData) return;
+      lines.push(['cnpj_correspondente', 'razao_social_correspondente', 'cnpj_loja', 'razao_social_loja', 'cpf_cnpj_corretor', 'produto', 'plano'].join(';'));
+      view.rows.forEach((r) => {
+        lines.push([r.cnpjCorb, `"${(r.razaoCorb || '').replace(/"/g, '""')}"`, r.cnpjLoja, `"${(r.razaoLoja || '').replace(/"/g, '""')}"`, r.docCorretor, r.produto, r.plano].join(';'));
+      });
+      outName = `relatorio_corretor_${view.rep.periodKey || 'atual'}.csv`;
+    } else {
+      const view = getScopedOpportunityView(type, vis);
+      if (!view.hasData) return;
+      const filtered = filterOpportunityRows(view.rows);
+      lines.push(['chave_loja', 'nome_loja', 'municipio', 'uf', 'cod_ag', 'nome_ag', 'consultor', 'status', view.rep.prevLabel, view.rep.currLabel, 'falta_avancar', 'situacao'].join(';'));
+      filtered.forEach((r) => {
+        lines.push([r.chave, `"${r.nome.replace(/"/g, '""')}"`, `"${r.cidade.replace(/"/g, '""')}"`, r.uf, r.ag, `"${r.nomeAg.replace(/"/g, '""')}"`, r.cons, r.status, r.prev, r.curr, r.gap, r.sit].join(';'));
+      });
+      outName = `oportunidade_${type}_${view.rep.prevLabel}_${view.rep.currLabel}.csv`;
+    }
+
+    const blob = new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = outName;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    toastMsg('CSV exportado', `${outName} gerado com sucesso.`, 'success');
+  }
+
+  function renderComparisonBarSvg(type, prevLabel, currLabel, prevVal, currVal, accentHex) {
+    const maxV = Math.max(1, prevVal, currVal);
+    const wPrev = Math.max(4, Math.round((prevVal / maxV) * 100));
+    const wCurr = Math.max(currVal > 0 ? 4 : 0, Math.round((currVal / maxV) * 100));
+    return `
+      <div class="mr-svg-comp">
+        <div class="mb-3">
+          <div class="d-flex justify-content-between small fw-bold mb-1">
+            <span>${esc(MONTH_FULL_PT[prevLabel] || prevLabel)} (Base Mês Anterior)</span>
+            <span class="tabular-nums">${fmtMetric(type, prevVal)}</span>
+          </div>
+          <div class="mr-ag-bar-track" style="height:14px;">
+            <div class="mr-ag-bar-fill" style="width:${wPrev}%;background:#64748b;"></div>
+          </div>
+        </div>
+        <div>
+          <div class="d-flex justify-content-between small fw-bold mb-1">
+            <span>${esc(MONTH_FULL_PT[currLabel] || currLabel)} (Produção Mês Atual)</span>
+            <span class="tabular-nums" style="color:${accentHex};">${fmtMetric(type, currVal)} (${pctStr(currVal, prevVal)})</span>
+          </div>
+          <div class="mr-ag-bar-track" style="height:14px;">
+            <div class="mr-ag-bar-fill" style="width:${wCurr}%;background:${accentHex};"></div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function sendGapWhatsapp(type, chave) {
+    const db = typeof global.getSamDb === 'function' ? global.getSamDb() : null;
+    const vis = typeof global.getVisibleData === 'function' ? global.getVisibleData() : null;
+    const view = getScopedOpportunityView(type, vis);
+    const row = view.rows?.find((r) => String(r.chave) === String(chave));
+    if (!row) return;
+    const corb = db?.corbans?.find((c) => normKey(c.chave) === normKey(chave));
+    const phone = corb && global.SamCards?.extractBestPhone ? global.SamCards.extractBestPhone(corb) : '';
+    const metricWord = type === 'credito' ? 'Crédito (Consignado / LIME / Parcelado)' : 'Abertura de Contas';
+    const msg = [
+      `Olá! Tudo bem? Aqui é da equipe SAM Assessoria / Bradesco Expresso.`,
+      `Passando para acompanhar a oportunidade de *${metricWord}* na loja *${row.nome}* (Chave ${row.chave}).`,
+      `• Em *${view.rep.prevLabel}*: ${fmtMetric(type, row.prev)}`,
+      `• Em *${view.rep.currLabel}* até agora: ${fmtMetric(type, row.curr)}`,
+      `• Potencial para avançar este mês: *${fmtMetric(type, row.gap)}*`,
+      `Contem com o nosso apoio para impulsionar os negócios na loja!`
+    ].join('\n');
+    const digits = String(phone || '').replace(/\D/g, '');
+    const waUrl = digits
+      ? `https://wa.me/${digits.startsWith('55') ? digits : '55' + digits}?text=${encodeURIComponent(msg)}`
+      : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+    if (typeof global.openExternalSafe === 'function') global.openExternalSafe(waUrl);
+    else global.open(waUrl, '_blank');
+  }
+
+  function renderOpportunityDetailBody(view) {
+    const type = view.type;
+    const isGuest = isGuestNow();
+    if (!view.hasData) {
+      return `
+        <div class="mol-panel">
+          <div class="mol-panel-body text-center py-5">
+            <div class="mr-empty-icon mx-auto mb-3"><i class="${view.meta.icon}"></i></div>
+            <h5 class="fw-bold mb-2">${esc(view.meta.title)} ainda não alimentado</h5>
+            <p class="small text-muted mx-auto mb-3" style="max-width:540px;">${esc(view.meta.emptyHint)}</p>
+            ${isGuest ? '' : `<button type="button" class="btn btn-dark" onclick="SamMonthly.triggerUpload('${type}')"><i class="fa-solid fa-file-arrow-up me-2"></i>Importar Planilha Excel (Senha Automática)</button>`}
+          </div>
+        </div>
+      `;
+    }
+
+    const r = view.rep;
+    const filtered = filterOpportunityRows(view.rows);
+    const totalPages = Math.max(1, Math.ceil(filtered.length / detailState.pageSize));
+    if (detailState.page > totalPages) detailState.page = totalPages;
+    const startIdx = (detailState.page - 1) * detailState.pageSize;
+    const pageRows = filtered.slice(startIdx, startIdx + detailState.pageSize);
+    const maxAgGap = Math.max(1, ...(view.topAgencies || []).map((a) => a.gap));
+
+    return `
+      <div class="row g-3 mb-3">
+        <div class="col-6 col-xl-3">
+          <div class="mol-panel h-100 mb-0">
+            <div class="mol-panel-body">
+              <div class="small fw-bold text-uppercase" style="color:var(--mol-ink-muted);">${esc(MONTH_FULL_PT[r.prevLabel] || r.prevLabel)} (Mês Ant.)</div>
+              <div class="fs-3 fw-bold tabular-nums mt-1">${fmtMetric(type, view.prevTotal)}</div>
+              <div class="small text-muted">${view.rows.length} lojas avaliadas</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-xl-3">
+          <div class="mol-panel h-100 mb-0">
+            <div class="mol-panel-body">
+              <div class="small fw-bold text-uppercase" style="color:var(--mol-ink-muted);">${esc(MONTH_FULL_PT[r.currLabel] || r.currLabel)} (Mês Atual)</div>
+              <div class="fs-3 fw-bold tabular-nums mt-1" style="color:${view.meta.accentHex};">${fmtMetric(type, view.currTotal)}</div>
+              <div class="small text-muted">${pctStr(view.currTotal, view.prevTotal)} do mês anterior</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-xl-3">
+          <div class="mol-panel h-100 mb-0" style="border-top:3px solid ${view.meta.accentHex};">
+            <div class="mol-panel-body">
+              <div class="small fw-bold text-uppercase" style="color:var(--mol-ink-muted);">Falta Avançar (Gap Total)</div>
+              <div class="fs-3 fw-bold tabular-nums mt-1" style="color:${view.meta.accentHex};">${fmtMetric(type, view.gapTotal)}</div>
+              <div class="small text-muted">Meta mínima para empatar lojas</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-xl-3">
+          <div class="mol-panel h-100 mb-0">
+            <div class="mol-panel-body">
+              <div class="small fw-bold text-uppercase" style="color:var(--mol-ink-muted);">Situação da Carteira</div>
+              <div class="d-flex flex-wrap gap-1 mt-2">
+                <span class="badge bg-danger">${view.zeradasCount} zeradas</span>
+                <span class="badge bg-warning text-dark">${view.parcialCount} parciais</span>
+                <span class="badge bg-success">${view.avancaramCount} bateram</span>
+              </div>
+              <div class="small text-muted mt-2">Atualizado: ${esc(r.fileName)}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-3 mb-3">
+        <div class="col-12 col-lg-5">
+          <div class="mol-panel h-100 mb-0">
+            <div class="mol-panel-head">
+              <span><i class="fa-solid fa-code-compare me-2"></i>Comparativo Mensal (${esc(r.prevLabel)} × ${esc(r.currLabel)})</span>
+            </div>
+            <div class="mol-panel-body">
+              ${renderComparisonBarSvg(type, r.prevLabel, r.currLabel, view.prevTotal, view.currTotal, view.meta.accentHex)}
+              ${view.consultants.length ? `
+                <div class="mt-3 pt-3 border-top">
+                  <div class="small fw-bold text-uppercase mb-2" style="color:var(--mol-ink-muted);font-size:10.5px;">Gap por Consultor (clique para filtrar)</div>
+                  <div class="d-flex flex-wrap gap-1">
+                    ${view.consultants.map((c) => `
+                      <button type="button" class="btn btn-xs ${detailState.cons === c.cons ? 'btn-dark' : 'btn-outline-secondary'}" onclick="SamMonthly.setFilter('cons', '${detailState.cons === c.cons ? '' : esc(c.cons)}')">
+                        ${esc(c.cons)}: <strong>${fmtMetric(type, c.gap)}</strong> (${c.count})
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-7">
+          <div class="mol-panel h-100 mb-0">
+            <div class="mol-panel-head">
+              <span><i class="fa-solid fa-building-columns me-2"></i>Top 8 Agências com Maior Oportunidade</span>
+              <span class="badge bg-light text-dark border">Ordenado por Gap</span>
+            </div>
+            <div class="mol-panel-body">
+              ${view.topAgencies.map((a) => `
+                <div class="mb-2" style="cursor:pointer;" onclick="SamMonthly.setFilter('ag', '${detailState.ag === a.ag ? '' : esc(a.ag)}')">
+                  <div class="d-flex justify-content-between small mb-1">
+                    <span class="fw-semibold text-truncate" style="max-width:65%;">${esc(a.label)} <span class="text-muted">(${a.count})</span></span>
+                    <span class="tabular-nums fw-bold" style="color:${view.meta.accentHex};">${fmtMetric(type, a.gap)}</span>
+                  </div>
+                  <div class="mr-ag-bar-track">
+                    <div class="mr-ag-bar-fill" style="width:${Math.max(4, Math.round((a.gap / maxAgGap) * 100))}%;background:${view.meta.accentHex};"></div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mol-panel">
+        <div class="mol-panel-head flex-wrap gap-2">
+          <span><i class="fa-solid fa-table-list me-2"></i>Detalhamento por Corban (${filtered.length} de ${view.rows.length})</span>
+          <div class="d-flex gap-2 flex-wrap no-print">
+            ${isGuest ? '' : `<button type="button" class="btn btn-sm btn-outline-success" onclick="SamMonthly.exportCsv('${type}')"><i class="fa-solid fa-file-csv me-1"></i>Exportar CSV</button>`}
+          </div>
+        </div>
+        <div class="mol-panel-body">
+          <div class="row g-2 mb-3">
+            <div class="col-12 col-md-4">
+              <input type="text" class="form-control form-control-sm" placeholder="Buscar chave, loja, cidade ou consultor..." value="${esc(detailState.q)}" oninput="SamMonthly.setFilter('q', this.value)" />
+            </div>
+            <div class="col-6 col-md-2">
+              <select class="form-select form-select-sm" onchange="SamMonthly.setFilter('uf', this.value)">
+                <option value="">UF (Todas)</option>
+                ${view.ufs.map((u) => `<option value="${esc(u)}" ${detailState.uf === u ? 'selected' : ''}>${esc(u)}</option>`).join('')}
+              </select>
+            </div>
+            <div class="col-6 col-md-2">
+              <select class="form-select form-select-sm" onchange="SamMonthly.setFilter('sit', this.value)">
+                <option value="">Situação (Todas)</option>
+                <option value="zerada" ${detailState.sit === 'zerada' ? 'selected' : ''}>Zeradas no mês</option>
+                <option value="parcial" ${detailState.sit === 'parcial' ? 'selected' : ''}>Em evolução</option>
+                <option value="avancou" ${detailState.sit === 'avancou' ? 'selected' : ''}>Bateram mês ant.</option>
+              </select>
+            </div>
+            <div class="col-8 col-md-3">
+              <select class="form-select form-select-sm" onchange="SamMonthly.setFilter('ag', this.value)">
+                <option value="">Agência (Todas)</option>
+                ${view.agenciesList.map((a) => `<option value="${esc(a.ag)}" ${detailState.ag === a.ag ? 'selected' : ''}>${esc(a.label)}</option>`).join('')}
+              </select>
+            </div>
+            <div class="col-4 col-md-1 d-grid">
+              <button type="button" class="btn btn-sm btn-outline-secondary" onclick="SamMonthly.clearFilters()" title="Limpar filtros"><i class="fa-solid fa-eraser"></i></button>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="table table-sm table-hover align-middle mb-2" style="font-size:12.5px;">
+              <thead>
+                <tr>
+                  <th>Chave / Loja</th>
+                  <th>Município / UF</th>
+                  <th>Agência</th>
+                  <th>Cons.</th>
+                  <th class="text-end">${esc(r.prevLabel)} (Ant.)</th>
+                  <th class="text-end">${esc(r.currLabel)} (Atual)</th>
+                  <th class="text-end">Falta Avançar</th>
+                  <th class="text-end">Base Diária</th>
+                  <th class="text-end no-print">Ações</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${pageRows.length ? pageRows.map((it) => `
+                  <tr>
+                    <td>
+                      <div class="fw-bold">${esc(it.nome)}</div>
+                      <div class="small text-muted font-monospace">Chave ${esc(it.chave)} · ${esc(it.status || '--')}</div>
+                    </td>
+                    <td>${esc(it.cidade)} / <strong>${esc(it.uf)}</strong></td>
+                    <td><span class="font-monospace">${esc(it.ag)}</span> · ${esc(it.nomeAg)}</td>
+                    <td><span class="badge bg-dark-subtle text-body border">${esc(it.cons)}</span></td>
+                    <td class="text-end tabular-nums">${fmtMetric(type, it.prev)}</td>
+                    <td class="text-end tabular-nums">${fmtMetric(type, it.curr)}</td>
+                    <td class="text-end tabular-nums fw-bold" style="color:${it.gap > 0 ? view.meta.accentHex : '#059669'};">${fmtMetric(type, it.gap)}</td>
+                    <td class="text-end tabular-nums text-muted">${fmtMetric(type, it.liveVal)}</td>
+                    <td class="text-end text-nowrap no-print">
+                      <button type="button" class="btn btn-xs btn-outline-primary me-1" onclick="openCorban('${esc(it.chave)}')" title="Abrir Ficha do Corban"><i class="fa-solid fa-store"></i></button>
+                      <button type="button" class="btn btn-xs btn-outline-success" onclick="SamMonthly.sendGapWhatsapp('${type}', '${esc(it.chave)}')" title="Cobrar por WhatsApp"><i class="fa-brands fa-whatsapp"></i></button>
+                    </td>
+                  </tr>
+                `).join('') : '<tr><td colspan="9" class="text-center text-muted py-4">Nenhuma loja encontrada para os filtros selecionados.</td></tr>'}
+              </tbody>
+            </table>
+          </div>
+
+          ${totalPages > 1 ? `
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+              <span class="small text-muted">Página ${detailState.page} de ${totalPages}</span>
+              <div class="btn-group btn-group-sm">
+                <button type="button" class="btn btn-outline-secondary" ${detailState.page <= 1 ? 'disabled' : ''} onclick="SamMonthly.setPage(${detailState.page - 1})">Anterior</button>
+                <button type="button" class="btn btn-outline-secondary" ${detailState.page >= totalPages ? 'disabled' : ''} onclick="SamMonthly.setPage(${detailState.page + 1})">Próxima</button>
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      </div>
+    `;
+  }
+
+  function renderCorretorDetailBody(view) {
+    const isGuest = isGuestNow();
+    if (!view.hasData) {
+      return `
+        <div class="mol-panel">
+          <div class="mol-panel-body text-center py-5">
+            <div class="mr-empty-icon mx-auto mb-3"><i class="fa-solid fa-user-tie"></i></div>
+            <h5 class="fw-bold mb-2">Relatório Corretor ainda não alimentado</h5>
+            <p class="small text-muted mx-auto mb-3" style="max-width:540px;">${esc(view.meta.emptyHint)}</p>
+            ${isGuest ? '' : `<button type="button" class="btn btn-primary" onclick="SamMonthly.triggerUpload('corretor')"><i class="fa-solid fa-file-arrow-up me-2"></i>Importar Planilha Relatório Corretor</button>`}
+          </div>
+        </div>
+      `;
+    }
+
+    const r = view.rep;
+    const q = norm(detailState.q);
+    const filtered = view.rows.filter((row) => {
+      if (!q) return true;
+      return norm(`${row.razaoCorb} ${row.cnpjCorb} ${row.razaoLoja} ${row.cnpjLoja} ${row.produto} ${row.plano}`).includes(q);
+    });
+
+    return `
+      <div class="row g-3 mb-3">
+        <div class="col-6 col-xl-3">
+          <div class="mol-panel h-100 mb-0">
+            <div class="mol-panel-body">
+              <div class="small fw-bold text-uppercase" style="color:var(--mol-ink-muted);">Correspondentes (${esc(r.monthLabel)})</div>
+              <div class="fs-3 fw-bold tabular-nums mt-1 text-primary">${intFmt(view.totalVinculos)}</div>
+              <div class="small text-muted">${view.uniqueCorbans} CNPJ(s) único(s)</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-xl-3">
+          <div class="mol-panel h-100 mb-0">
+            <div class="mol-panel-body">
+              <div class="small fw-bold text-uppercase" style="color:var(--mol-ink-muted);">Mês Anterior / Referência</div>
+              <div class="fs-3 fw-bold tabular-nums mt-1">${view.prevHist ? intFmt(view.prevHist.totalVinculos) : (view.targetGoal > 0 ? intFmt(view.targetGoal) : '--')}</div>
+              <div class="small text-muted">${view.prevHist ? `Mês ${esc(view.prevHist.monthLabel)} (Δ ${view.deltaPrev >= 0 ? '+' : ''}${view.deltaPrev})` : (view.targetGoal > 0 ? 'Meta mensal definida' : '1º mês registrado')}</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-xl-3">
+          <div class="mol-panel h-100 mb-0" style="border-top:3px solid #1d4ed8;">
+            <div class="mol-panel-body">
+              <div class="small fw-bold text-uppercase" style="color:var(--mol-ink-muted);">Falta Avançar</div>
+              <div class="fs-3 fw-bold tabular-nums mt-1 text-primary">${view.referenceTarget > 0 ? intFmt(view.gapTarget) : intFmt(view.semProduto)}</div>
+              <div class="small text-muted">${view.referenceTarget > 0 ? `Meta/Ref. ${intFmt(view.referenceTarget)}` : 'Itens pendentes de produto/plano'}</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-xl-3">
+          <div class="mol-panel h-100 mb-0">
+            <div class="mol-panel-body">
+              <div class="small fw-bold text-uppercase" style="color:var(--mol-ink-muted);">Meta Mensal (Opcional)</div>
+              <div class="d-flex gap-1 mt-2">
+                <input type="number" id="mrCorretorGoalInput" class="form-control form-control-sm" min="0" value="${esc(view.targetGoal)}" ${isGuest ? 'disabled' : ''} placeholder="Meta vínculos" />
+                ${isGuest ? '' : `<button type="button" class="btn btn-sm btn-dark" onclick="SamMonthly.updateCorretorGoal()">Salvar</button>`}
+              </div>
+              <div class="small text-muted mt-1">Ref. arquivo: ${esc(r.refDate)}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      ${view.history.length > 0 ? `
+        <div class="mol-panel mb-3">
+          <div class="mol-panel-head">
+            <span><i class="fa-solid fa-calendar-days me-2"></i>Histórico &amp; Comparativo Mensal (${view.history.length} período(s))</span>
+          </div>
+          <div class="mol-panel-body table-responsive">
+            <table class="table table-sm align-middle mb-0" style="font-size:12.5px;">
+              <thead><tr><th>Mês / Período</th><th>Referência</th><th class="text-end">Vínculos</th><th class="text-end">Corbans Únicos</th><th class="text-end">C/ Produto/Plano</th><th class="text-end">Sem Produto/Plano</th></tr></thead>
+              <tbody>
+                ${view.history.map((h) => `
+                  <tr>
+                    <td class="fw-bold">${esc(h.monthLabel)}</td>
+                    <td>${esc(h.refDate)}</td>
+                    <td class="text-end tabular-nums fw-bold">${intFmt(h.totalVinculos)}</td>
+                    <td class="text-end tabular-nums">${intFmt(h.uniqueCorbans)}</td>
+                    <td class="text-end tabular-nums text-success">${intFmt(h.comProduto)}</td>
+                    <td class="text-end tabular-nums text-warning">${intFmt(h.semProduto)}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      ` : ''}
+
+      <div class="mol-panel">
+        <div class="mol-panel-head flex-wrap gap-2">
+          <span><i class="fa-solid fa-table-list me-2"></i>Correspondentes &amp; Corretores (${filtered.length} de ${view.rows.length})</span>
+          <div class="d-flex gap-2 align-items-center no-print">
+            <input type="text" class="form-control form-control-sm" style="min-width:220px;" placeholder="Buscar razão social, CNPJ, produto..." value="${esc(detailState.q)}" oninput="SamMonthly.setFilter('q', this.value)" />
+            ${isGuest ? '' : `<button type="button" class="btn btn-sm btn-outline-primary" onclick="SamMonthly.exportCsv('corretor')"><i class="fa-solid fa-file-csv me-1"></i>CSV</button>`}
+          </div>
+        </div>
+        <div class="mol-panel-body table-responsive">
+          <table class="table table-sm table-hover align-middle mb-0" style="font-size:12.5px;">
+            <thead>
+              <tr>
+                <th>CNPJ Correspondente</th>
+                <th>Razão Social Correspondente</th>
+                <th>CNPJ Loja</th>
+                <th>Razão Social Loja</th>
+                <th>CPF/CNPJ Corretor</th>
+                <th>Produto</th>
+                <th>Plano</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${filtered.length ? filtered.map((row) => `
+                <tr>
+                  <td class="font-monospace">${esc(formatDocByType(row.cnpjCorb, true))}</td>
+                  <td class="fw-bold">${esc(row.razaoCorb || '--')}</td>
+                  <td class="font-monospace">${esc(row.cnpjLoja ? formatDocByType(row.cnpjLoja, true) : '--')}</td>
+                  <td>${esc(row.razaoLoja || '--')}</td>
+                  <td class="font-monospace">${esc(formatDocByType(row.docCorretor, false))}</td>
+                  <td>${row.produto ? `<span class="badge bg-success">${esc(row.produto)}</span>` : '<span class="badge bg-secondary-subtle text-body border">Pendente</span>'}</td>
+                  <td>${esc(row.plano || '--')}</td>
+                </tr>
+              `).join('') : '<tr><td colspan="7" class="text-center text-muted py-4">Nenhum registro encontrado.</td></tr>'}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderDetailPage(vis) {
+    const active = detailState.activeType || 'credito';
+    const meta = TYPE_META[active];
+    const isGuest = isGuestNow();
+
+    const bodyHtml = active === 'corretor'
+      ? renderCorretorDetailBody(getCorretorView())
+      : renderOpportunityDetailBody(getScopedOpportunityView(active, vis));
+
+    return `
+      <div class="mr-detail-hero mb-3" style="border-top:5px solid ${meta.accentHex};">
+        <div class="d-flex justify-content-between align-items-center gap-2 flex-wrap mb-3">
+          <button type="button" id="mrBackHomeBtn" class="btn btn-sm btn-outline-light" onclick="navigate('dashnova')">
+            <i class="fa-solid fa-arrow-left me-1"></i>Voltar à Tela Inicial
+          </button>
+          <div class="d-flex gap-2 flex-wrap no-print">
+            ${isGuest ? '' : `<button type="button" id="mrDetailUploadBtn" class="btn btn-sm btn-warning fw-bold" onclick="SamMonthly.triggerUpload('${active}')"><i class="fa-solid fa-file-arrow-up me-1"></i>Importar / Atualizar Excel (${esc(meta.shortTitle)})</button>`}
+          </div>
+        </div>
+        <h3 class="dash-title mb-1 text-white"><i class="${meta.icon} me-2"></i>${esc(meta.title)}</h3>
+        <div class="small" style="color:rgba(241,237,228,.82);">Painel mensal automático · desbloqueio transparente com senha padrão · comparativo Mês Anterior × Mês Atual.</div>
+        <div class="d-flex gap-2 flex-wrap mt-3 no-print">
+          <button type="button" id="mrTabCredito" class="btn btn-sm ${active === 'credito' ? 'btn-success fw-bold' : 'btn-outline-light'}" onclick="SamMonthly.setDetailTab('credito')">
+            <i class="fa-solid fa-sack-dollar me-1"></i>Oportunidade de Crédito
+          </button>
+          <button type="button" id="mrTabConta" class="btn btn-sm ${active === 'conta' ? 'btn-warning fw-bold' : 'btn-outline-light'}" onclick="SamMonthly.setDetailTab('conta')">
+            <i class="fa-solid fa-wallet me-1"></i>Oportunidade de Conta
+          </button>
+          <button type="button" id="mrTabCorretor" class="btn btn-sm ${active === 'corretor' ? 'btn-primary fw-bold' : 'btn-outline-light'}" onclick="SamMonthly.setDetailTab('corretor')">
+            <i class="fa-solid fa-user-tie me-1"></i>Relatório Corretor
+          </button>
+        </div>
+      </div>
+      ${bodyHtml}
+    `;
+  }
+
+  global.SamMonthly = {
+    DEFAULT_EXCEL_PASSWORD,
+    TYPE_META,
+    isEncryptedOle2,
+    decryptExcelBuffer,
+    readWorkbookSmart,
+    detectMonthlyReportType,
+    importFromFile,
+    importFromMatrix,
+    getScopedOpportunityView,
+    getCorretorView,
+    renderHomeStrip,
+    renderDetailPage,
+    openDetail,
+    setDetailTab,
+    setFilter,
+    clearFilters,
+    setPage,
+    prepareUploadInput,
+    triggerUpload,
+    updateCorretorGoal,
+    exportCsv,
+    sendGapWhatsapp
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+  </script>
   <script data-inline="app">
 // ==================== DESKTOP STATE & AUTH ====================
 let db = null;
@@ -19409,6 +21518,11 @@ function openDataFolderSafe() {
 
 window.isGuestExportAllowedContext = isGuestExportAllowedContext;
 window.guardGuestExport = guardGuestExport;
+window.getSamDb = getSamDb;
+window.getSamCurrentUser = getSamCurrentUser;
+window.saveDB = saveDB;
+window.pushNetworkToCloud = pushNetworkToCloud;
+window.getVisibleData = getVisibleData;
 
 function saveDB() {
   if (!db) return Promise.resolve({ ok: false });
@@ -20624,6 +22738,7 @@ function getPageDisplayTitle() {
     sugestoes: 'Sugestões',
     tratamento: 'Tratamento com Expressos',
     apoio: 'Material de Apoio',
+    monthly_report: 'Oportunidades Mensais & Corretor',
     recursos: 'Recursos · Junho/25'
   };
   return labels[currentPage] || 'Painel Executivo';
@@ -20827,6 +22942,7 @@ function render() {
   else if (currentPage === 'sugestoes') pageHtml = window.SamOps ? window.SamOps.renderSugestoes() : '';
   else if (currentPage === 'tratamento') pageHtml = window.SamOps ? window.SamOps.renderTratamento() : '';
   else if (currentPage === 'apoio') pageHtml = renderApoio();
+  else if (currentPage === 'monthly_report') pageHtml = window.SamMonthly ? window.SamMonthly.renderDetailPage(getVisibleData()) : '';
   else if (currentPage === 'recursos') pageHtml = renderRecursos();
   el.innerHTML = guestBanner + pageHtml;
   window.SamCards?.applyBrandLogos?.(el);
@@ -20961,7 +23077,7 @@ function renderDashnova() {
       <button type="button" class="mqt-pill" onclick="navigate('checkin_op')"><i class="fa-solid fa-camera-retro me-1"></i>Registros</button>
       <button type="button" class="mqt-pill" onclick="navigate('tratamento')"><i class="fa-solid fa-calendar-check me-1"></i>Tratamento</button>
       <button type="button" class="mqt-pill" onclick="navigate('sugestoes')"><i class="fa-solid fa-lightbulb me-1"></i>Sugestões</button>
-      <button type="button" class="mqt-pill" onclick="navigate('apoio')"><i class="fa-solid fa-graduation-cap me-1"></i>Apoio (13)</button>
+      <button type="button" class="mqt-pill" onclick="navigate('apoio')"><i class="fa-solid fa-graduation-cap me-1"></i>Apoio (${window.SamTraining?.getTopicCount?.() || 14})</button>
       <button type="button" class="mqt-pill" onclick="navigate('relatorios')"><i class="fa-solid fa-file-lines me-1"></i>Relatórios</button>
       <button type="button" class="mqt-pill" onclick="navigate('upload')"><i class="fa-solid fa-cloud-arrow-up me-1"></i>Upload</button>
     </div>
@@ -20969,7 +23085,7 @@ function renderDashnova() {
     <div class="dash-sovereign-hero ceo-masthead">
       <div class="hero-top-row">
         <div>
-          <div class="ceo-suite-pill"><i class="fa-solid fa-crown"></i>${isGuest ? 'APRESENTAÇÃO EXECUTIVA · SOMENTE LEITURA' : 'COMANDO EXECUTIVO C-SUITE · SAM 6.2'}</div>
+          <div class="ceo-suite-pill"><i class="fa-solid fa-crown"></i>${isGuest ? 'APRESENTAÇÃO EXECUTIVA · SOMENTE LEITURA' : 'COMANDO EXECUTIVO C-SUITE · SAM 7.5'}</div>
           <div class="hero-eyebrow">${greeting}, ${esc(firstName)} · ${esc(currentUser?.role || '')}</div>
           <h2 class="hero-title">Cockpit Executivo <em>SAM Assessoria</em></h2>
           <div class="hero-sub">Governança consolidada de referência <strong>${s.referenceDate}</strong> · ${vis.agencias.length} agências · ${s.totalBase} correspondentes</div>
@@ -20987,7 +23103,7 @@ function renderDashnova() {
         <button type="button" class="ceo-jump-btn" onclick="navigate('tratamento')"><i class="fa-solid fa-calendar-check"></i>Tratamento com Expressos</button>
         <button type="button" class="ceo-jump-btn" onclick="navigate('checkin_op')"><i class="fa-solid fa-camera-retro"></i>Registros</button>
         <button type="button" class="ceo-jump-btn" onclick="navigate('sugestoes')"><i class="fa-solid fa-lightbulb"></i>Sugestões</button>
-        <button type="button" class="ceo-jump-btn" onclick="navigate('apoio')"><i class="fa-solid fa-graduation-cap"></i>Material de Apoio (13)</button>
+        <button type="button" class="ceo-jump-btn" onclick="navigate('apoio')"><i class="fa-solid fa-graduation-cap"></i>Material de Apoio (${window.SamTraining?.getTopicCount?.() || 14})</button>
         <button type="button" class="ceo-jump-btn" onclick="navigate('cards')"><i class="fa-brands fa-whatsapp"></i>Central de Cards</button>
       </div>
 
@@ -21018,6 +23134,8 @@ function renderDashnova() {
         </div>
       </div>
     </div>
+
+    ${window.SamMonthly ? window.SamMonthly.renderHomeStrip(vis) : ''}
 
     <!-- Zona 1: KPIs Monólito C-Suite -->
     <div class="row g-3 mb-3">
@@ -24299,13 +26417,15 @@ async function parseSpreadsheetMatrix(file) {
   if (isHtml) return parseHtmlTableMatrix(decodeTextSmart(uint8));
   if (/\.(csv|txt)$/i.test(file.name)) return parseCsvMatrix(decodeTextSmart(uint8));
   if (!window.XLSX) throw new Error('Biblioteca SheetJS (XLSX) não carregada.');
-  const wb = XLSX.read(buf, { type: 'array' });
+  const wb = window.SamMonthly?.readWorkbookSmart
+    ? await window.SamMonthly.readWorkbookSmart(buf, file.name)
+    : XLSX.read(buf, { type: 'array' });
   let bestRows = [];
   for (const name of wb.SheetNames) {
     const r = XLSX.utils.sheet_to_json(wb.Sheets[name], { header: 1, defval: '' });
     if (r.length > bestRows.length) bestRows = r;
   }
-  return bestRows.map((r) => r.map((v) => String(v ?? '').trim()));
+  return bestRows.map((r) => r.map((v) => (v instanceof Date ? v.toISOString().slice(0, 10) : String(v ?? '').trim())));
 }
 
 function findHeaderAndDate(matrix) {
@@ -24502,7 +26622,7 @@ function resolveConsultantForAgency(agCod) {
 function resolveCorbanCoords(cidade, uf, agCod, chave, coordsByCity, coordsByAg) {
   const ufCentroids = {
     MG: [-19.8, -43.9], BA: [-12.9, -41.7], ES: [-19.2, -40.3],
-    SE: [-10.6, -37.4], AL: [-9.6, -36.6], PE: [-8.4, -37.9]
+    SE: [-10.6, -37.5], AL: [-9.6, -36.6], PE: [-8.4, -37.9]
   };
   const ufUp = String(uf || '').trim().toUpperCase();
   const cityKey = `${normToken(cidade)}|${ufUp}`;
@@ -24763,6 +26883,28 @@ async function processMultipleUploadFiles(fileList) {
         continue;
       }
       const { headerIdx, headers, detectedDate } = findHeaderAndDate(matrix);
+      const monthlyType = selectedType === 'AUTO' && window.SamMonthly
+        ? window.SamMonthly.detectMonthlyReportType(file.name, matrix[headerIdx] || headers)
+        : null;
+      if (monthlyType) {
+        const parsedM = window.SamMonthly.importFromMatrix(db, monthlyType, matrix, file.name);
+        const mTitle = window.SamMonthly.TYPE_META?.[monthlyType]?.title || monthlyType;
+        const mInfo = monthlyType === 'corretor' ? parsedM.monthLabel : `${parsedM.prevLabel} → ${parsedM.currLabel}`;
+        db.uploads.unshift({
+          fileName: file.name,
+          type: `MENSAL_${monthlyType.toUpperCase()}`,
+          rows: parsedM.rows.length,
+          info: `${mTitle} (${mInfo}) · por ${currentUser?.name || 'Usuário'}`,
+          date: new Date().toLocaleString('pt-BR')
+        });
+        results.push({
+          fileName: file.name,
+          ok: true,
+          rows: parsedM.rows.length,
+          msg: `${mTitle}: ${parsedM.rows.length} registros importados (${mInfo}).`
+        });
+        continue;
+      }
       const colMap = matchColumnMap(headers);
       const uploadType = detectUploadType(selectedType, file.name, colMap);
       if (colMap.chave === undefined) {
@@ -25516,7 +27658,7 @@ async function bootstrapApp() {
     await refreshDiskBackupsList();
     window.molDesktop.onMenuCommand(({ cmd, payload }) => {
       if (cmd === 'showAbout') {
-        alert(`SAM Assessoria e Treinamentos App v7.4.0\nSite: https://www.samassessoria.com.br\nBase atual: ${db?.summary?.referenceDate || '-'}\nPasta de dados: ${appInfo?.userDataPath || '-'}`);
+        alert(`SAM Assessoria e Treinamentos App v7.5.0\nSite: https://www.samassessoria.com.br\nBase atual: ${db?.summary?.referenceDate || '-'}\nPasta de dados: ${appInfo?.userDataPath || '-'}`);
         return;
       }
       if (cmd === 'toggleTheme') { toggleTheme(); return; }
@@ -25573,8 +27715,8 @@ bootstrapApp();
         navigator.serviceWorker.addEventListener('controllerchange', () => {
           if (!hadController) return;
           try {
-            if (!sessionStorage.getItem('sam_sw_reloaded_740')) {
-              sessionStorage.setItem('sam_sw_reloaded_740', '1');
+            if (!sessionStorage.getItem('sam_sw_reloaded_750')) {
+              sessionStorage.setItem('sam_sw_reloaded_750', '1');
               location.reload();
             }
           } catch {}
