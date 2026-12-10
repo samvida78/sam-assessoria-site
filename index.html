@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>SAM Assessoria e Treinamentos · Executive Suite 7.7</title>
+  <title>SAM Assessoria e Treinamentos · Executive Suite 7.8</title>
   <meta name="description" content="SAM Assessoria e Treinamentos — Plataforma executiva de gestão de rede, agências, corbans, indicadores e relatórios." />
   <meta name="theme-color" content="#090c13" />
   <link rel="canonical" href="https://www.samassessoria.com.br/" />
@@ -5277,6 +5277,77 @@ button.prod-linha-link:hover .prod-link-ico {
   overflow-x: auto;
 }
 
+/* ==================== UPLOAD PERIOD MODAL & PARCIAL/FINAL BADGES (v7.8) ==================== */
+.upload-period-modal {
+  max-width: 520px;
+}
+
+.upload-kind-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 480px) {
+  .upload-kind-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.upload-kind-btn {
+  appearance: none;
+  text-align: left;
+  background: var(--mol-surface-2);
+  border: 2px solid var(--mol-border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  cursor: pointer;
+  color: var(--mol-ink);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.upload-kind-btn:hover {
+  border-color: rgba(148, 163, 184, 0.7);
+}
+
+.upload-kind-btn.active.is-parcial {
+  border-color: #d97706;
+  background: rgba(217, 119, 6, 0.08);
+  box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.22);
+}
+
+.upload-kind-btn.active.is-final {
+  border-color: #059669;
+  background: rgba(5, 150, 105, 0.09);
+  box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.22);
+}
+
+.ref-kind-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-family: var(--mol-font-mono);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+
+.ref-kind-parcial {
+  background: rgba(217, 119, 6, 0.16);
+  color: #b45309;
+  border: 1px solid rgba(217, 119, 6, 0.35);
+}
+
+.ref-kind-final {
+  background: rgba(5, 150, 105, 0.16);
+  color: #047857;
+  border: 1px solid rgba(5, 150, 105, 0.35);
+}
+
 </style>
 <style data-inline="mobile">
 /* ==========================================================================
@@ -5869,13 +5940,13 @@ html, body {
         </svg>
 
         <div class="auth-hero-content">
-          <div class="auth-ceo-kicker"><i class="fa-solid fa-crown"></i>COMANDO EXECUTIVO C-SUITE · SAM 7.7</div>
+          <div class="auth-ceo-kicker"><i class="fa-solid fa-crown"></i>COMANDO EXECUTIVO C-SUITE · SAM 7.8</div>
           <div class="auth-brand-row">
             <div class="sam-logo-pill-hero">
               <img data-sam-logo="full" alt="SAM Assessoria e Treinamento" />
             </div>
             <div>
-              <div class="auth-brand-title">EXECUTIVE SUITE <span class="brand-exec-pill ms-1">Web 7.7</span></div>
+              <div class="auth-brand-title">EXECUTIVE SUITE <span class="brand-exec-pill ms-1">Web 7.8</span></div>
               <div class="auth-brand-sub">Presidência &amp; Gestão de Rede Expresso · www.samassessoria.com.br</div>
             </div>
           </div>
@@ -5928,7 +5999,7 @@ html, body {
         <div class="mb-3">
           <img data-sam-logo="full" class="sam-logo-pill-form" alt="SAM Assessoria e Treinamento" />
           <div class="auth-vault-badge"><i class="fa-solid fa-shield-halved"></i>ACESSO EXECUTIVO PROTEGIDO</div>
-          <h4 class="fw-bold mb-1" style="color:var(--mol-ink);letter-spacing:-.025em;">Portal Executivo SAM 7.7</h4>
+          <h4 class="fw-bold mb-1" style="color:var(--mol-ink);letter-spacing:-.025em;">Portal Executivo SAM 7.8</h4>
           <p class="small mb-0" style="color:var(--mol-ink-muted);">Informe seu e-mail, login ou credencial de convidado para entrar.</p>
         </div>
 
@@ -6052,7 +6123,7 @@ html, body {
             <div class="sam-logo-pill-hero sm"><img data-sam-logo="full" alt="SAM Assessoria e Treinamento" /></div>
             <div>
               <div class="auth-brand-title">RECUPERAÇÃO SEGURA</div>
-              <div class="auth-brand-sub">Validação Cadastral Obrigatória · SAM 7.7</div>
+              <div class="auth-brand-sub">Validação Cadastral Obrigatória · SAM 7.8</div>
             </div>
           </div>
           <h2 class="auth-hero-headline" style="font-size:21px;">Valide sua <em>identidade</em> para redefinir.</h2>
@@ -6129,7 +6200,7 @@ html, body {
         <div class="mol-sidebar-top">
           <div class="mol-brand-inline">
             <div class="sam-logo-pill-sidebar"><img data-sam-logo="full" alt="SAM Assessoria e Treinamento" /></div>
-            <span class="brand-exec-pill">7.7</span>
+            <span class="brand-exec-pill">7.8</span>
           </div>
           <button class="btn btn-sm text-white-50 border-0 p-1" onclick="toggleSidebar()" title="Recolher menu"><i class="fa-solid fa-angles-left"></i></button>
         </div>
@@ -6215,7 +6286,7 @@ html, body {
         </button>
         <div class="sidebar-status-line">
           <span><span class="status-live-dot me-1"></span>Nuvem Ativa</span>
-          <span style="font-family:var(--mol-font-mono);font-size:10px;">SAM v7.7</span>
+          <span style="font-family:var(--mol-font-mono);font-size:10px;">SAM v7.8</span>
         </div>
       </div>
     </aside>
@@ -6354,7 +6425,7 @@ html, body {
     <div class="mol-sheet-handle"></div>
     <div class="d-flex justify-content-between align-items-center mb-2">
       <div>
-        <div class="dash-eyebrow mb-0">Menu Completo · SAM 7.7</div>
+        <div class="dash-eyebrow mb-0">Menu Completo · SAM 7.8</div>
         <h6 class="fw-bold mb-0">Todas as Abas do Sistema</h6>
       </div>
       <button class="btn btn-sm btn-outline-secondary" onclick="closeMobileSheets()"><i class="fa-solid fa-xmark"></i></button>
@@ -16809,6 +16880,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       analiseNegocios: db.analiseNegocios || { total: 0, rows: [], porConsultor: [], porAgencia: [] },
       monthlyReports: db.monthlyReports || {},
       historicoDates: db.historicoDates || {},
+      histSnapshots: db.histSnapshots || {},
       uploads: Array.isArray(db.uploads) ? db.uploads.slice(0, 60) : [],
       users: Array.isArray(db.users) ? db.users : []
     };
@@ -16849,7 +16921,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     const keys = [
       'summary', 'agencias', 'corbans', 'bec', 'cert',
       'checkins', 'consultantsReport', 'analiseContas', 'analiseNegocios',
-      'monthlyReports', 'historicoDates', 'uploads'
+      'monthlyReports', 'historicoDates', 'histSnapshots', 'uploads'
     ];
     for (const k of keys) {
       if (p[k] !== undefined) db[k] = p[k];
@@ -20918,7 +20990,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     ensureLedgerSynced(db);
   }
 
-  async function importFromFile(file, forcedType = null) {
+  async function importFromFile(file, forcedType = null, options = {}) {
     const db = typeof global.getSamDb === 'function' ? global.getSamDb() : null;
     if (!db) throw new Error('Base local não carregada.');
     const wb = await readWorkbookSmart(file, file.name);
@@ -20933,9 +21005,13 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     const detected = forcedType || detectMonthlyReportType(file.name, matrix[hIdx] || []);
     if (!detected) throw new Error('Formato não reconhecido como Crédito, Conta ou Corretor.');
 
+    const refHint = options?.overrideRefDate || db?.summary?.referenceDate;
     const parsed = detected === 'corretor'
       ? parseCorretorMatrix(matrix, file.name)
-      : parseOpportunityMatrix(matrix, detected, file.name, parseRefDateToMonthKey(db?.summary?.referenceDate));
+      : parseOpportunityMatrix(matrix, detected, file.name, parseRefDateToMonthKey(refHint));
+
+    if (options?.overrideRefDate) parsed.refDate = options.overrideRefDate;
+    if (options?.reportKind) parsed.reportKind = String(options.reportKind).toUpperCase();
 
     saveParsedReport(db, detected, parsed);
     if (Array.isArray(db.uploads)) {
@@ -20943,22 +21019,26 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       const mInfo = detected === 'corretor'
         ? parsed.monthLabel
         : (parsed.monthsImported?.map((m) => m.code).join(' · ') || `${parsed.prevLabel} → ${parsed.currLabel}`);
+      const kindSuffix = parsed.reportKind ? ` · ${parsed.refDate} - ${parsed.reportKind}` : '';
       db.uploads.unshift({
         fileName: file.name,
         type: `MENSAL_${detected.toUpperCase()}`,
         rows: parsed.rows.length,
-        info: `${meta.title} (${mInfo}) · por ${parsed.uploadedBy}`,
+        info: `${meta.title} (${mInfo}${kindSuffix}) · por ${parsed.uploadedBy}`,
         date: new Date().toLocaleString('pt-BR')
       });
     }
     return { type: detected, parsed };
   }
 
-  function importFromMatrix(db, type, matrix, fileName = '') {
-    const refMonthKey = parseRefDateToMonthKey(db?.summary?.referenceDate);
+  function importFromMatrix(db, type, matrix, fileName = '', options = {}) {
+    const refHint = options?.overrideRefDate || db?.summary?.referenceDate;
+    const refMonthKey = parseRefDateToMonthKey(refHint);
     const parsed = type === 'corretor'
       ? parseCorretorMatrix(matrix, fileName)
       : parseOpportunityMatrix(matrix, type, fileName, refMonthKey);
+    if (options?.overrideRefDate) parsed.refDate = options.overrideRefDate;
+    if (options?.reportKind) parsed.reportKind = String(options.reportKind).toUpperCase();
     saveParsedReport(db, type, parsed);
     return parsed;
   }
@@ -21624,11 +21704,22 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     const db = typeof global.getSamDb === 'function' ? global.getSamDb() : null;
     if (!db) return;
 
+    const periodChoice = await promptUploadPeriod({
+      files,
+      currentRefDateBr: db?.summary?.referenceDate || '',
+      allowHistoricalOnly: false,
+      title: 'Confirmar Data e Tipo do Relatório Mensal'
+    });
+    if (!periodChoice) return;
+
     let lastOkType = null;
     for (const file of files) {
       try {
-        toastMsg('Lendo Excel mensal...', `Desbloqueando e integrando "${file.name}" ao histórico 6M.`, 'info');
-        const { type, parsed } = await importFromFile(file, forcedType);
+        toastMsg('Lendo Excel mensal...', `Desbloqueando e integrando "${file.name}" (${periodChoice.refDateBr} · ${periodChoice.kindLabel}).`, 'info');
+        const { type, parsed } = await importFromFile(file, forcedType, {
+          overrideRefDate: periodChoice.refDateBr,
+          reportKind: periodChoice.kindLabel
+        });
         lastOkType = type;
         const meta = TYPE_META[type];
         const mInfo = type === 'corretor'
@@ -21636,7 +21727,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
           : (parsed.monthsImported?.map((m) => m.code).join(' · ') || `${parsed.prevLabel} → ${parsed.currLabel}`);
         toastMsg(
           `${meta.title} atualizado!`,
-          `${parsed.rows.length} registro(s) importado(s) (${mInfo}).`,
+          `${parsed.rows.length} registro(s) importado(s) (${mInfo} · ${periodChoice.refDateBr} ${periodChoice.kindLabel}).`,
           'success'
         );
       } catch (err) {
@@ -23086,6 +23177,213 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     document.body.appendChild(wrap);
   }
 
+  // ==================== MODAL DE DATA & TIPO DO RELATÓRIO (PARCIAL / FINAL) ====================
+  let pendingUploadPeriodResolve = null;
+
+  function parseBrToIsoDate(brStr) {
+    const m = String(brStr || '').trim().match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+    return m ? `${m[3]}-${m[2]}-${m[1]}` : '';
+  }
+
+  function isoToBrDate(isoStr) {
+    const m = String(isoStr || '').trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    return m ? `${m[3]}/${m[2]}/${m[1]}` : '';
+  }
+
+  function isLastDayOfMonth(isoStr) {
+    const m = String(isoStr || '').trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (!m) return false;
+    const y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+    const lastDay = new Date(y, mo, 0).getDate();
+    return d === lastDay;
+  }
+
+  function guessDateFromFiles(files, fallbackBr = '') {
+    const arr = Array.from(files || []);
+    for (const f of arr) {
+      const fn = String(f?.name || '');
+      const rangeM = fn.match(/\d{4}-\d{2}-\d{2}[_-](\d{4})-(\d{2})-(\d{2})/);
+      if (rangeM) return `${rangeM[1]}-${rangeM[2]}-${rangeM[3]}`;
+      const isoM = fn.match(/(\d{4})-(\d{2})-(\d{2})/);
+      if (isoM) return `${isoM[1]}-${isoM[2]}-${isoM[3]}`;
+      const brM = fn.match(/(\d{2})[_.-](\d{2})[_.-](\d{4})/);
+      if (brM) return `${brM[3]}-${brM[2]}-${brM[1]}`;
+    }
+    const fbIso = parseBrToIsoDate(fallbackBr);
+    if (fbIso) return fbIso;
+    const now = new Date();
+    return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+  }
+
+  function closeUploadPeriodModal(result = null) {
+    const el = document.getElementById('uploadPeriodModalOverlay');
+    if (el) el.remove();
+    const resFn = pendingUploadPeriodResolve;
+    pendingUploadPeriodResolve = null;
+    if (typeof resFn === 'function') resFn(result);
+  }
+
+  function isUploadPeriodOpen() {
+    return !!document.getElementById('uploadPeriodModalOverlay');
+  }
+
+  function promptUploadPeriod({ files = [], suggestedDateBr = '', suggestedKind = '', currentRefDateBr = '', allowHistoricalOnly = true, title = 'Data e Tipo do Relatório' } = {}) {
+    if (typeof document === 'undefined') {
+      const iso = guessDateFromFiles(files, suggestedDateBr || currentRefDateBr);
+      const br = isoToBrDate(iso);
+      const kind = suggestedKind === 'final' ? 'final' : 'parcial';
+      return Promise.resolve({ refDateBr: br, isoDate: iso, kind, kindLabel: kind.toUpperCase(), applyAsCurrent: true });
+    }
+    if (pendingUploadPeriodResolve) closeUploadPeriodModal(null);
+
+    const fileArr = Array.from(files || []);
+    const allNames = fileArr.map((f) => String(f?.name || 'arquivo')).filter(Boolean);
+    const defaultIso = parseBrToIsoDate(suggestedDateBr) || guessDateFromFiles(fileArr, '');
+    const namesJoined = norm(allNames.join(' '));
+    const initialKind = (suggestedKind === 'final' || suggestedKind === 'parcial')
+      ? suggestedKind
+      : ((namesJoined.includes('final') || namesJoined.includes('fechamento') || isLastDayOfMonth(defaultIso)) ? 'final' : 'parcial');
+
+    const curIso = parseBrToIsoDate(currentRefDateBr);
+    const isOlderInitially = !!(curIso && defaultIso && defaultIso < curIso);
+
+    return new Promise((resolve) => {
+      pendingUploadPeriodResolve = resolve;
+      let selectedKind = initialKind;
+
+      const wrap = document.createElement('div');
+      wrap.id = 'uploadPeriodModalOverlay';
+      wrap.className = 'mr-alert-modal-backdrop';
+      wrap.innerHTML = `
+        <div class="mr-alert-modal upload-period-modal" role="dialog" aria-modal="true" aria-labelledby="uploadPeriodModalTitle">
+          <div class="mr-alert-modal-head" style="border-top:4px solid var(--mol-gold-dark, #b45309);">
+            <div>
+              <div class="small fw-bold text-uppercase" style="color:var(--mol-gold-dark, #b45309);letter-spacing:.05em;"><i class="fa-solid fa-calendar-day me-1"></i>Identificação do Relatório</div>
+              <h5 id="uploadPeriodModalTitle" class="fw-bold mb-0">${esc(title)}</h5>
+              <div class="small text-muted">Informe a que data pertence o arquivo e se ele é <strong>PARCIAL</strong> ou <strong>FINAL</strong>.</div>
+            </div>
+            <button type="button" class="btn btn-sm btn-outline-secondary" id="uploadPeriodCloseBtn" aria-label="Fechar"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+
+          <div class="mr-alert-modal-body">
+            <div class="mb-3 p-2 rounded border" style="background:var(--mol-surface-2);">
+              <div class="small fw-bold text-uppercase mb-1" style="font-size:10px;color:var(--mol-ink-muted);">Arquivo(s) selecionado(s) (${allNames.length || 1})</div>
+              <div class="d-flex flex-wrap gap-1">
+                ${(allNames.length ? allNames : ['Planilha']).map((n) => `<span class="badge bg-dark-subtle text-body border font-monospace text-truncate" style="max-width:100%;">${esc(n)}</span>`).join('')}
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="uploadRefDateInput" class="form-label small fw-bold mb-1">Data de Referência do Relatório <span class="text-danger">*</span></label>
+              <input id="uploadRefDateInput" type="date" class="form-control" value="${esc(defaultIso)}" required />
+              <div id="uploadDatePreviewHint" class="small text-muted mt-1"></div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label small fw-bold mb-1">Tipo do Fechamento <span class="text-danger">*</span></label>
+              <div class="upload-kind-grid">
+                <button type="button" id="uploadKindParcialBtn" class="upload-kind-btn ${selectedKind === 'parcial' ? 'active is-parcial' : ''}">
+                  <div class="d-flex align-items-center justify-content-between mb-1">
+                    <span class="fw-bold"><i class="fa-solid fa-clock me-1"></i>PARCIAL</span>
+                    <span class="ref-kind-badge ref-kind-parcial">Diário</span>
+                  </div>
+                  <div class="small text-muted" style="font-size:11px;">Produção diária ou parcial do mês em andamento.</div>
+                </button>
+                <button type="button" id="uploadKindFinalBtn" class="upload-kind-btn ${selectedKind === 'final' ? 'active is-final' : ''}">
+                  <div class="d-flex align-items-center justify-content-between mb-1">
+                    <span class="fw-bold"><i class="fa-solid fa-flag-checkered me-1"></i>FINAL</span>
+                    <span class="ref-kind-badge ref-kind-final">Fechado</span>
+                  </div>
+                  <div class="small text-muted" style="font-size:11px;">Fechamento oficial consolidado do mês.</div>
+                </button>
+              </div>
+            </div>
+
+            ${allowHistoricalOnly ? `
+              <div class="p-2 rounded border" style="background:var(--mol-surface-2);">
+                <label class="form-check-label d-flex align-items-start gap-2 small" style="cursor:pointer;">
+                  <input id="uploadApplyCurrentChk" type="checkbox" class="form-check-input mt-1" ${isOlderInitially ? '' : 'checked'} />
+                  <span>
+                    <strong>Definir como referência principal da tela inicial</strong>
+                    <span id="uploadApplyCurrentHint" class="d-block text-muted" style="font-size:11px;">
+                      ${currentRefDateBr ? `Referência atual da rede: ${esc(currentRefDateBr)}. Desmarque para lançar apenas no histórico sem substituir o dia atual.` : 'Atualiza os cards principais e salva também no histórico.'}
+                    </span>
+                  </span>
+                </label>
+              </div>
+            ` : ''}
+          </div>
+
+          <div class="mr-alert-modal-foot">
+            <button type="button" id="uploadPeriodCancelBtn" class="btn btn-sm btn-outline-secondary">Cancelar</button>
+            <button type="button" id="uploadPeriodConfirmBtn" class="btn btn-sm btn-dark fw-bold"><i class="fa-solid fa-check me-1"></i>Confirmar e Importar</button>
+          </div>
+        </div>
+      `;
+
+      const updateUi = () => {
+        const dateInp = wrap.querySelector('#uploadRefDateInput');
+        const brVal = isoToBrDate(dateInp?.value || '');
+        const hintEl = wrap.querySelector('#uploadDatePreviewHint');
+        if (hintEl) {
+          hintEl.innerHTML = brVal
+            ? `Será salvo no histórico como: <strong>${esc(brVal)} - ${selectedKind === 'final' ? 'FINAL' : 'PARCIAL'}</strong>`
+            : '<span class="text-danger">Selecione uma data válida.</span>';
+        }
+        wrap.querySelector('#uploadKindParcialBtn')?.classList.toggle('active', selectedKind === 'parcial');
+        wrap.querySelector('#uploadKindParcialBtn')?.classList.toggle('is-parcial', selectedKind === 'parcial');
+        wrap.querySelector('#uploadKindFinalBtn')?.classList.toggle('active', selectedKind === 'final');
+        wrap.querySelector('#uploadKindFinalBtn')?.classList.toggle('is-final', selectedKind === 'final');
+      };
+
+      wrap.querySelector('#uploadKindParcialBtn')?.addEventListener('click', () => { selectedKind = 'parcial'; updateUi(); });
+      wrap.querySelector('#uploadKindFinalBtn')?.addEventListener('click', () => { selectedKind = 'final'; updateUi(); });
+      wrap.querySelector('#uploadRefDateInput')?.addEventListener('change', (ev) => {
+        const val = ev.target?.value || '';
+        const chk = wrap.querySelector('#uploadApplyCurrentChk');
+        if (chk && curIso && val) chk.checked = val >= curIso;
+        updateUi();
+      });
+
+      wrap.querySelector('#uploadPeriodCloseBtn')?.addEventListener('click', () => closeUploadPeriodModal(null));
+      wrap.querySelector('#uploadPeriodCancelBtn')?.addEventListener('click', () => closeUploadPeriodModal(null));
+      wrap.addEventListener('click', (ev) => {
+        if (ev.target === wrap) closeUploadPeriodModal(null);
+      });
+
+      wrap.querySelector('#uploadPeriodConfirmBtn')?.addEventListener('click', () => {
+        const isoDate = String(wrap.querySelector('#uploadRefDateInput')?.value || '').trim();
+        const refDateBr = isoToBrDate(isoDate);
+        if (!refDateBr) {
+          toastMsg('Data obrigatória', 'Informe a data a que se refere o relatório antes de importar.', 'warning');
+          wrap.querySelector('#uploadRefDateInput')?.focus();
+          return;
+        }
+        const chk = wrap.querySelector('#uploadApplyCurrentChk');
+        const applyAsCurrent = allowHistoricalOnly ? !!chk?.checked : true;
+        closeUploadPeriodModal({
+          refDateBr,
+          isoDate,
+          kind: selectedKind,
+          kindLabel: selectedKind === 'final' ? 'FINAL' : 'PARCIAL',
+          applyAsCurrent
+        });
+      });
+
+      updateUi();
+      document.body.appendChild(wrap);
+    });
+  }
+
+  global.SamUploadPeriod = {
+    prompt: promptUploadPeriod,
+    close: closeUploadPeriodModal,
+    isOpen: isUploadPeriodOpen,
+    parseBrToIsoDate,
+    isoToBrDate
+  };
+  global.closeUploadPeriodModal = () => closeUploadPeriodModal(null);
+
   global.openProdDrilldown = openProdDrilldown;
   global.closeProdDrilldown = closeProdDrilldown;
   global.SamProdDrill = {
@@ -23644,6 +23942,144 @@ function updateReportAnalysis(obj, isContas, byChave) {
   obj.porAgencia = Array.from(byAg.entries()).map(([ag, qtd]) => ({ ag, qtd })).sort((a, b) => b.qtd - a.qtd);
 }
 
+function buildConsultantsReportFromList(all, templateList) {
+  const out = [];
+  for (const crBase of templateList || []) {
+    const cr = { ...crBase };
+    const mine = all.filter((c) => String(c.cons || '').toUpperCase() === String(cr.sigla || '').toUpperCase());
+    const mEnc = mine.filter((c) => c.tipo === 'E');
+    const mTrans = mine.filter((c) => c.tipo === 'T');
+    const mEncerr = mEnc.filter((c) => c.status === 'ENCERRADO').length;
+    const mInat = mEnc.filter((c) => c.status === 'INATIVO').length;
+    const mAtivList = mEnc.filter((c) => c.status === 'ATIVO');
+    const mAtiv = mAtivList.length;
+    cr.base = mine.length;
+    cr.enc = mEnc.length;
+    cr.trans = mTrans.length;
+    cr.encerrados = mEncerr;
+    cr.encerradosPct = pct(mEncerr, mEnc.length);
+    cr.inativos = mInat;
+    cr.inativosPct = pct(mInat, mEnc.length);
+    cr.ativos = mAtiv;
+    cr.ativosPct = pct(mAtiv, mEnc.length);
+    cr.pts0 = mAtivList.filter((c) => c.pts <= 0).length;
+    cr.pts0Pct = pct(cr.pts0, mAtiv);
+    cr.pts1a5 = mAtivList.filter((c) => c.pts > 0 && c.pts <= 5).length;
+    cr.pts1a5Pct = pct(cr.pts1a5, mAtiv);
+    cr.pts6a9 = mAtivList.filter((c) => c.pts >= 6 && c.pts <= 9).length;
+    cr.pts6a9Pct = pct(cr.pts6a9, mAtiv);
+    cr.pts10 = mAtivList.filter((c) => c.pts >= 10).length;
+    cr.pts10Pct = pct(cr.pts10, mAtiv);
+    const pr = buildProductionFromList(mine);
+    cr.prod = {
+      contasSemDep: pr.contasSemDep, contasComDep: pr.contasComDep, contasFolha: pr.contasFolha,
+      vinculoInss: 0, contaPj: pr.contaPj, cestaServicos: pr.cestaServicos, cartaoCredito: pr.cartaoCredito,
+      implantacaoChes: 0, implantacaoLime: 0, consignado: pr.consignadoValor, efetivacaoLime: pr.limeValor,
+      creditoParcelado: pr.parceladoValor, creditoImobiliario: 0, consorcio: pr.consorcio,
+      microsseguro: pr.microsseguro, vidaViva: pr.vidaViva, superprotegido: pr.superprotegido,
+      seguroCartao: pr.seguroCartao, residencial: pr.residencial, dental: pr.dental,
+      sorteExpressa: pr.sorteExpressa, token: 0, mobilidade: 0
+    };
+    out.push(cr);
+  }
+  return out;
+}
+
+function buildSummarySnapshotFromList(all, refDate, kindLabel) {
+  const enc = all.filter((c) => c.tipo === 'E');
+  const trans = all.filter((c) => c.tipo === 'T');
+  const encAtivList = enc.filter((c) => c.status === 'ATIVO');
+  return {
+    referenceDate: refDate,
+    referenceKind: kindLabel,
+    totalBase: all.length,
+    encarteirados: enc.length,
+    transacionais: trans.length,
+    encEncerrados: enc.filter((c) => c.status === 'ENCERRADO').length,
+    encInativos: enc.filter((c) => c.status === 'INATIVO').length,
+    encAtivos: encAtivList.length,
+    pontos0: encAtivList.filter((c) => c.pts <= 0).length,
+    pontos1a5: encAtivList.filter((c) => c.pts > 0 && c.pts <= 5).length,
+    pontos6a9: encAtivList.filter((c) => c.pts >= 6 && c.pts <= 9).length,
+    pontos10mais: encAtivList.filter((c) => c.pts >= 10).length,
+    production: buildProductionFromList(all)
+  };
+}
+
+function formatHistoricoEntry(refDate, kind = 'parcial') {
+  const cleanKind = String(kind || '').toLowerCase() === 'final' ? 'final' : 'parcial';
+  const kindLabel = cleanKind === 'final' ? 'FINAL' : 'PARCIAL';
+  const dm = String(refDate || '').trim().match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+  if (!dm) return null;
+  const isoKey = `${dm[3]}-${dm[2]}-${dm[1]}|${cleanKind}`;
+  return { isoKey, entry: `${isoKey}|${refDate} - ${kindLabel}`, kind: cleanKind, kindLabel };
+}
+
+function upsertHistoricoDate(targetDb, isoKey, entry) {
+  if (!targetDb || !isoKey || !entry) return;
+  if (!Array.isArray(targetDb.historicoDates)) targetDb.historicoDates = [];
+  const existIdx = targetDb.historicoDates.findIndex((d) => String(d).startsWith(isoKey + '|') || d === isoKey);
+  if (existIdx >= 0) {
+    targetDb.historicoDates[existIdx] = entry;
+    return;
+  }
+  const hIdx = targetDb.historicoDates.findIndex((d) => String(d).startsWith('H:'));
+  if (hIdx >= 0) targetDb.historicoDates.splice(hIdx + 1, 0, entry);
+  else targetDb.historicoDates.unshift(entry);
+}
+
+function saveHistorySnapshot(targetDb, { isoKey, refDate, kindLabel, fileName, summaryObj, consultantsObj }) {
+  if (!targetDb || !isoKey) return;
+  if (!targetDb.histSnapshots || typeof targetDb.histSnapshots !== 'object') targetDb.histSnapshots = {};
+  targetDb.histSnapshots[isoKey] = {
+    isoKey,
+    refDate,
+    kind: kindLabel,
+    label: `${refDate} - ${kindLabel}`,
+    savedAt: new Date().toISOString(),
+    savedBy: String(currentUser?.name || 'Usuário'),
+    fileName: String(fileName || ''),
+    summary: JSON.parse(JSON.stringify(summaryObj)),
+    consultantsReport: JSON.parse(JSON.stringify(consultantsObj || []))
+  };
+  const keys = Object.keys(targetDb.histSnapshots).sort((a, b) => b.localeCompare(a));
+  while (keys.length > 24) {
+    const oldest = keys.pop();
+    delete targetDb.histSnapshots[oldest];
+  }
+}
+
+function resolveHistoricalReportData(vis) {
+  const curKind = String(db?.summary?.referenceKind || 'PARCIAL').toUpperCase();
+  const curMeta = formatHistoricoEntry(db?.summary?.referenceDate, curKind);
+  const snap = db?.histSnapshots?.[selectedHistDate] || null;
+  if (snap && (!curMeta || selectedHistDate !== curMeta.isoKey || !vis?.isScoped)) {
+    const sig = String(currentUser?.sigla || '').trim().toUpperCase();
+    const consList = vis?.isScoped
+      ? (snap.consultantsReport || []).filter((c) => (sig && String(c.sigla || '').toUpperCase() === sig) || normToken(c.name) === normToken(currentUser?.name))
+      : (snap.consultantsReport || []);
+    return {
+      isSnapshot: true,
+      summary: snap.summary || vis.summary,
+      consultantsReport: consList,
+      refDate: snap.refDate || snap.summary?.referenceDate || '--',
+      kindLabel: String(snap.kind || 'PARCIAL').toUpperCase()
+    };
+  }
+  const selParts = String(selectedHistDate || '').split('|');
+  const selKind = selParts[1] ? selParts[1].toUpperCase() : curKind;
+  const selBr = selParts[0]?.match(/^(\d{4})-(\d{2})-(\d{2})$/)
+    ? `${selParts[0].slice(8, 10)}/${selParts[0].slice(5, 7)}/${selParts[0].slice(0, 4)}`
+    : '';
+  return {
+    isSnapshot: false,
+    summary: vis.summary,
+    consultantsReport: vis.consultantsReport || [],
+    refDate: (selBr && curMeta && selectedHistDate === curMeta.isoKey) ? (vis.summary?.referenceDate || selBr) : (vis.summary?.referenceDate || '--'),
+    kindLabel: (curMeta && selectedHistDate === curMeta.isoKey) ? curKind : (selKind === 'FINAL' ? 'FINAL' : curKind)
+  };
+}
+
 function recalculateAllMetrics() {
   const all = db.corbans;
   const enc = all.filter((c) => c.tipo === 'E');
@@ -23719,42 +24155,7 @@ function recalculateAllMetrics() {
     ? (((db.summary.activeComparison.diff / db.summary.activeComparison.prevVal) * 100).toFixed(1).replace('.', ',') + '%')
     : '0%';
 
-  for (const cr of db.consultantsReport || []) {
-    const mine = all.filter((c) => String(c.cons || '').toUpperCase() === String(cr.sigla || '').toUpperCase());
-    const mEnc = mine.filter((c) => c.tipo === 'E');
-    const mTrans = mine.filter((c) => c.tipo === 'T');
-    const mEncerr = mEnc.filter((c) => c.status === 'ENCERRADO').length;
-    const mInat = mEnc.filter((c) => c.status === 'INATIVO').length;
-    const mAtivList = mEnc.filter((c) => c.status === 'ATIVO');
-    const mAtiv = mAtivList.length;
-    cr.base = mine.length;
-    cr.enc = mEnc.length;
-    cr.trans = mTrans.length;
-    cr.encerrados = mEncerr;
-    cr.encerradosPct = pct(mEncerr, mEnc.length);
-    cr.inativos = mInat;
-    cr.inativosPct = pct(mInat, mEnc.length);
-    cr.ativos = mAtiv;
-    cr.ativosPct = pct(mAtiv, mEnc.length);
-    cr.pts0 = mAtivList.filter((c) => c.pts <= 0).length;
-    cr.pts0Pct = pct(cr.pts0, mAtiv);
-    cr.pts1a5 = mAtivList.filter((c) => c.pts > 0 && c.pts <= 5).length;
-    cr.pts1a5Pct = pct(cr.pts1a5, mAtiv);
-    cr.pts6a9 = mAtivList.filter((c) => c.pts >= 6 && c.pts <= 9).length;
-    cr.pts6a9Pct = pct(cr.pts6a9, mAtiv);
-    cr.pts10 = mAtivList.filter((c) => c.pts >= 10).length;
-    cr.pts10Pct = pct(cr.pts10, mAtiv);
-    const pr = buildProductionFromList(mine);
-    cr.prod = {
-      contasSemDep: pr.contasSemDep, contasComDep: pr.contasComDep, contasFolha: pr.contasFolha,
-      vinculoInss: 0, contaPj: pr.contaPj, cestaServicos: pr.cestaServicos, cartaoCredito: pr.cartaoCredito,
-      implantacaoChes: 0, implantacaoLime: 0, consignado: pr.consignadoValor, efetivacaoLime: pr.limeValor,
-      creditoParcelado: pr.parceladoValor, creditoImobiliario: 0, consorcio: pr.consorcio,
-      microsseguro: pr.microsseguro, vidaViva: pr.vidaViva, superprotegido: pr.superprotegido,
-      seguroCartao: pr.seguroCartao, residencial: pr.residencial, dental: pr.dental,
-      sorteExpressa: pr.sorteExpressa, token: 0, mobilidade: 0
-    };
-  }
+  db.consultantsReport = buildConsultantsReportFromList(all, db.consultantsReport);
 
   updateReportAnalysis(db.analiseContas, true, byChave);
   updateReportAnalysis(db.analiseNegocios, false, byChave);
@@ -23819,6 +24220,7 @@ function getVisibleData() {
 
   const summary = {
     referenceDate: db.summary.referenceDate,
+    referenceKind: db.summary.referenceKind || 'PARCIAL',
     totalBase: corbans.length,
     transacionais: trans.length,
     encarteirados: enc.length,
@@ -24654,10 +25056,12 @@ function updateBadges() {
   if (mab) mab.textContent = becPend + certPend;
 
   const refDate = vis.summary?.referenceDate || '--';
+  const refKind = String(db?.summary?.referenceKind || 'PARCIAL').toUpperCase();
+  const refFull = `${refDate} · ${refKind}`;
   const refPill = document.getElementById('topRefDateBadge');
-  if (refPill) refPill.textContent = refDate;
+  if (refPill) refPill.textContent = refFull;
   const mRefPill = document.getElementById('mobileRefDateBadge');
-  if (mRefPill) mRefPill.textContent = refDate;
+  if (mRefPill) mRefPill.textContent = refFull;
 
   const agCnt = document.getElementById('navAgenciasCount');
   if (agCnt) agCnt.textContent = vis.agencias.length;
@@ -24956,6 +25360,9 @@ function renderDashnova() {
   const transPctW = s.totalBase > 0 ? Math.min(100, Math.round((s.transacionais / s.totalBase) * 100)) : 0;
   const encPctW = s.totalBase > 0 ? Math.min(100, Math.round((s.encarteirados / s.totalBase) * 100)) : 0;
 
+  const curKind = String(s.referenceKind || db?.summary?.referenceKind || 'PARCIAL').toUpperCase();
+  const curKindCls = curKind === 'FINAL' ? 'ref-kind-final' : 'ref-kind-parcial';
+
   return `
     <!-- Atalhos rápidos em telas mobile/tablet (< 992px) -->
     <div class="d-lg-none mobile-quick-tabs no-print" aria-label="Atalhos rápidos das abas">
@@ -24974,10 +25381,10 @@ function renderDashnova() {
     <div class="dash-sovereign-hero ceo-masthead">
       <div class="hero-top-row">
         <div>
-          <div class="ceo-suite-pill"><i class="fa-solid fa-crown"></i>${isGuest ? 'APRESENTAÇÃO EXECUTIVA · SOMENTE LEITURA' : 'COMANDO EXECUTIVO C-SUITE · SAM 7.5'}</div>
+          <div class="ceo-suite-pill"><i class="fa-solid fa-crown"></i>${isGuest ? 'APRESENTAÇÃO EXECUTIVA · SOMENTE LEITURA' : 'COMANDO EXECUTIVO C-SUITE · SAM 7.8'}</div>
           <div class="hero-eyebrow">${greeting}, ${esc(firstName)} · ${esc(currentUser?.role || '')}</div>
           <h2 class="hero-title">Cockpit Executivo <em>SAM Assessoria</em></h2>
-          <div class="hero-sub">Governança consolidada de referência <strong>${s.referenceDate}</strong> · ${vis.agencias.length} agências · ${s.totalBase} correspondentes</div>
+          <div class="hero-sub">Governança consolidada de referência <strong>${s.referenceDate}</strong> <span class="ref-kind-badge ${curKindCls}">${curKind}</span> · ${vis.agencias.length} agências · ${s.totalBase} correspondentes</div>
         </div>
         <div class="hero-actions no-print">
           ${isGuest ? '' : `
@@ -27916,8 +28323,7 @@ function renderRelatorios() {
     </div>
   `;
 
-  if (reportView === 'historico') {
-    const s = vis.summary;
+  const renderHistDateFilterBar = () => {
     const rawDates = (db.historicoDates || []).filter((x) => !x.startsWith('H:')).slice(0, 40);
     const dates = rawDates.filter((d) => {
       const parts = d.split('|');
@@ -27926,19 +28332,36 @@ function renderRelatorios() {
       return (isParcial && histShowParciais) || (isFinal && histShowFinais);
     });
     const listDates = dates.length ? dates : rawDates;
-    return backBar('Índices e Produção') + `
+    const hdNow = resolveHistoricalReportData(vis);
+    const kCls = hdNow.kindLabel === 'FINAL' ? 'ref-kind-final' : 'ref-kind-parcial';
+    return `
       <div class="mol-panel mb-3 no-print small">
         <div class="mol-panel-body py-2 px-3 d-flex flex-wrap align-items-center gap-3">
           <strong>Filtrar por data (*Últimos 12 meses disponíveis):</strong>
           <select id="histDateSelect" class="form-select form-select-sm w-auto" onchange="selectedHistDate=this.value;render();">
-            ${listDates.map((d) => { const parts = d.split('|'); return `<option value="${parts[0]}|${parts[1]}" ${selectedHistDate === parts[0] + '|' + parts[1] ? 'selected' : ''}>${parts[2] || d}</option>`; }).join('')}
+            ${listDates.map((d) => {
+              const parts = d.split('|');
+              const val = `${parts[0]}|${parts[1]}`;
+              const hasSnap = !!(db.histSnapshots && db.histSnapshots[val]);
+              const lbl = `${parts[2] || d}${hasSnap ? ' ★' : ''}`;
+              return `<option value="${val}" ${selectedHistDate === val ? 'selected' : ''}>${esc(lbl)}</option>`;
+            }).join('')}
           </select>
           <label style="cursor:pointer;"><input id="histChkParciais" type="checkbox" ${histShowParciais ? 'checked' : ''} onchange="histShowParciais=this.checked;render();" /> Parciais</label>
           <label style="cursor:pointer;"><input id="histChkFinais" type="checkbox" ${histShowFinais ? 'checked' : ''} onchange="histShowFinais=this.checked;render();" /> Finais</label>
+          <span class="ref-kind-badge ${kCls}">${esc(hdNow.kindLabel)}</span>
+          ${hdNow.isSnapshot ? '<span class="badge bg-primary-subtle text-primary-emphasis border"><i class="fa-solid fa-database me-1"></i>Snapshot histórico salvo</span>' : ''}
         </div>
       </div>
+    `;
+  };
+
+  if (reportView === 'historico') {
+    const hd = resolveHistoricalReportData(vis);
+    const s = hd.summary;
+    return backBar(`Índices e Produção (${hd.refDate})`) + renderHistDateFilterBar() + `
       <div class="row g-3 mb-3">
-        <div class="col-6 col-md-3"><div class="mini-stat-card"><div class="mini-stat-val tabular-nums">${s.referenceDate}</div><div class="mini-stat-lbl">Data de Referência</div></div></div>
+        <div class="col-6 col-md-3"><div class="mini-stat-card"><div class="mini-stat-val tabular-nums">${s.referenceDate}</div><div class="mini-stat-lbl">Data de Referência (${esc(hd.kindLabel)})</div></div></div>
         <div class="col-6 col-md-3"><div class="mini-stat-card"><div class="mini-stat-val tabular-nums">${s.totalBase}</div><div class="mini-stat-lbl">Corbans na Base</div></div></div>
         <div class="col-6 col-md-3"><div class="mini-stat-card"><div class="mini-stat-val tabular-nums text-success">${s.encarteirados}</div><div class="mini-stat-lbl">Encarteirados</div></div></div>
         <div class="col-6 col-md-3"><div class="mini-stat-card"><div class="mini-stat-val tabular-nums text-warning">${s.transacionais}</div><div class="mini-stat-lbl">Transacionais</div></div></div>
@@ -27962,10 +28385,12 @@ function renderRelatorios() {
   }
 
   if (reportView === 'consultores') {
-    return backBar(`Consultores (${db.summary.referenceDate})`) +
-      (window.MolCharts ? window.MolCharts.renderConsultantsComparisonSvg(vis.consultantsReport) : '') + `
+    const hd = resolveHistoricalReportData(vis);
+    return backBar(`Consultores (${hd.refDate} · ${hd.kindLabel})`) +
+      renderHistDateFilterBar() +
+      (window.MolCharts ? window.MolCharts.renderConsultantsComparisonSvg(hd.consultantsReport) : '') + `
       <div class="row g-3">
-        ${vis.consultantsReport.map((c) => `
+        ${hd.consultantsReport.map((c) => `
           <div class="col-12">
             <div class="mol-panel mb-0">
               <div class="mol-panel-head flex-wrap gap-2">
@@ -28097,7 +28522,7 @@ function renderUpload() {
 
     <div class="mol-panel mb-3">
       <div class="mol-panel-body p-4">
-        <div class="row g-3 mb-3 small">
+        <div class="row g-3 mb-3 small align-items-end">
           <div class="col-md-5">
             <label class="fw-bold mb-1">Modo de Leitura</label>
             <select id="uploadTypeSelect" class="form-select form-select-sm">
@@ -28106,6 +28531,12 @@ function renderUpload() {
               <option value="QUALIDADE_CONTAS">Qualidade Contas Tablet (.xls, .xlsx, .html)</option>
               <option value="PONTOS_TREINO">Pontos disponíveis para treino (.xls, .xlsx, .html)</option>
             </select>
+          </div>
+          <div class="col-md-7">
+            <div class="p-2 rounded border d-flex flex-wrap align-items-center justify-content-between gap-2" style="background:var(--mol-surface-2);">
+              <span><i class="fa-solid fa-calendar-check me-1 text-primary"></i>Referência ativa: <strong>${esc(db.summary?.referenceDate || '--')}</strong> <span class="ref-kind-badge ${String(db.summary?.referenceKind || 'PARCIAL').toUpperCase() === 'FINAL' ? 'ref-kind-final' : 'ref-kind-parcial'}">${esc(String(db.summary?.referenceKind || 'PARCIAL').toUpperCase())}</span></span>
+              <span class="text-muted" style="font-size:11px;">Ao anexar, você confirma a data e se é Parcial ou Final.</span>
+            </div>
           </div>
         </div>
 
@@ -28531,15 +28962,19 @@ function resolveCorbanCoords(cidade, uf, agCod, chave, coordsByCity, coordsByAg)
   return [Number((base[0] + jLat).toFixed(5)), Number((base[1] + jLng).toFixed(5))];
 }
 
-function applyMappedRows(matrix, headerIdx, map, uploadType, detectedDate, fileName) {
-  const refDate = detectReferenceDate(fileName, matrix, headerIdx, map, detectedDate);
+function applyMappedRows(matrix, headerIdx, map, uploadType, detectedDate, fileName, options = {}) {
+  const refDate = options?.overrideRefDate || detectReferenceDate(fileName, matrix, headerIdx, map, detectedDate);
+  const reportKind = String(options?.reportKind || '').toLowerCase() === 'final' ? 'final' : 'parcial';
+  const kindLabel = reportKind === 'final' ? 'FINAL' : 'PARCIAL';
+  const applyAsCurrent = options?.applyAsCurrent !== false;
   const refMonthKey = refDate.match(/^\d{2}\/(\d{2}\/\d{4})$/)?.[1] || '';
 
+  const workingList = applyAsCurrent ? db.corbans : db.corbans.map((c) => ({ ...c }));
   const byExact = new Map();
   const byNoZero = new Map();
   const coordsByCity = new Map();
   const coordsByAg = new Map();
-  db.corbans.forEach((c) => {
+  workingList.forEach((c) => {
     const k = String(c.chave).trim();
     byExact.set(k, c);
     byNoZero.set(k.replace(/^0+/, ''), c);
@@ -28731,7 +29166,7 @@ function applyMappedRows(matrix, headerIdx, map, uploadType, detectedDate, fileN
       };
       if (isFullSnapshot) snapshotList.push(newCorban);
       else {
-        db.corbans.unshift(newCorban);
+        workingList.unshift(newCorban);
         byExact.set(newCorban.chave, newCorban);
       }
       inserted++;
@@ -28739,24 +29174,47 @@ function applyMappedRows(matrix, headerIdx, map, uploadType, detectedDate, fileN
     processed++;
   }
 
+  let histInfo = formatHistoricoEntry(refDate, reportKind);
   if (processed > 0) {
-    if (isFullSnapshot) db.corbans = snapshotList;
-    db.summary.referenceDate = refDate;
-    const dm = refDate.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
-    if (dm) {
-      const isoKey = `${dm[3]}-${dm[2]}-${dm[1]}|parcial`;
-      selectedHistDate = isoKey;
-      const entry = `${isoKey}|${refDate} - PARCIAL`;
-      if (Array.isArray(db.historicoDates) && !db.historicoDates.some((d) => d.startsWith(isoKey))) {
-        const hIdx = db.historicoDates.findIndex((d) => d.startsWith('H:'));
-        if (hIdx >= 0) db.historicoDates.splice(hIdx + 1, 0, entry);
-        else db.historicoDates.unshift(entry);
-      }
+    const finalList = isFullSnapshot ? snapshotList : workingList;
+    if (histInfo) {
+      upsertHistoricoDate(db, histInfo.isoKey, histInfo.entry);
     }
-    recalculateAllMetrics();
-    window.SamMonthly?.syncDailyToLedger?.(db, refDate);
+
+    if (applyAsCurrent) {
+      if (isFullSnapshot) db.corbans = snapshotList;
+      db.summary.referenceDate = refDate;
+      db.summary.referenceKind = kindLabel;
+      if (histInfo) selectedHistDate = histInfo.isoKey;
+      recalculateAllMetrics();
+      window.SamMonthly?.syncDailyToLedger?.(db, refDate);
+      if (histInfo) {
+        saveHistorySnapshot(db, {
+          isoKey: histInfo.isoKey,
+          refDate,
+          kindLabel,
+          fileName,
+          summaryObj: db.summary,
+          consultantsObj: db.consultantsReport
+        });
+      }
+    } else {
+      const snapSummary = buildSummarySnapshotFromList(finalList, refDate, kindLabel);
+      const snapConsultants = buildConsultantsReportFromList(finalList, db.consultantsReport);
+      if (histInfo) {
+        saveHistorySnapshot(db, {
+          isoKey: histInfo.isoKey,
+          refDate,
+          kindLabel,
+          fileName,
+          summaryObj: snapSummary,
+          consultantsObj: snapConsultants
+        });
+      }
+      window.SamMonthly?.syncDailyToLedger?.({ corbans: finalList, summary: { referenceDate: refDate }, monthlyReports: db.monthlyReports }, refDate);
+    }
   }
-  return { processed, updated, inserted, refDate, mode: isFullSnapshot ? 'snapshot' : 'merge' };
+  return { processed, updated, inserted, refDate, kindLabel, isoKey: histInfo?.isoKey || '', applyAsCurrent, mode: isFullSnapshot ? 'snapshot' : 'merge' };
 }
 
 async function processMultipleUploadFiles(fileList) {
@@ -28764,6 +29222,17 @@ async function processMultipleUploadFiles(fileList) {
   const selectedType = document.getElementById('uploadTypeSelect')?.value || 'AUTO';
   const files = Array.from(fileList || []);
   if (!files.length) return;
+
+  let periodChoice = null;
+  if (window.SamUploadPeriod?.prompt) {
+    periodChoice = await window.SamUploadPeriod.prompt({
+      files,
+      currentRefDateBr: db?.summary?.referenceDate || '',
+      allowHistoricalOnly: true,
+      title: 'Confirmar Data e Tipo do Relatório'
+    });
+    if (!periodChoice) return;
+  }
 
   if (window.molDesktop?.createBackup) {
     await window.molDesktop.createBackup('antes-upload', db);
@@ -28784,21 +29253,25 @@ async function processMultipleUploadFiles(fileList) {
         ? window.SamMonthly.detectMonthlyReportType(file.name, matrix[headerIdx] || headers)
         : null;
       if (monthlyType) {
-        const parsedM = window.SamMonthly.importFromMatrix(db, monthlyType, matrix, file.name);
+        const parsedM = window.SamMonthly.importFromMatrix(db, monthlyType, matrix, file.name, {
+          overrideRefDate: periodChoice?.refDateBr,
+          reportKind: periodChoice?.kindLabel
+        });
         const mTitle = window.SamMonthly.TYPE_META?.[monthlyType]?.title || monthlyType;
         const mInfo = monthlyType === 'corretor' ? parsedM.monthLabel : `${parsedM.prevLabel} → ${parsedM.currLabel}`;
+        const kindTag = periodChoice ? ` · ${periodChoice.refDateBr} - ${periodChoice.kindLabel}` : '';
         db.uploads.unshift({
           fileName: file.name,
           type: `MENSAL_${monthlyType.toUpperCase()}`,
           rows: parsedM.rows.length,
-          info: `${mTitle} (${mInfo}) · por ${currentUser?.name || 'Usuário'}`,
+          info: `${mTitle} (${mInfo}${kindTag}) · por ${currentUser?.name || 'Usuário'}`,
           date: new Date().toLocaleString('pt-BR')
         });
         results.push({
           fileName: file.name,
           ok: true,
           rows: parsedM.rows.length,
-          msg: `${mTitle}: ${parsedM.rows.length} registros importados (${mInfo}).`
+          msg: `${mTitle}: ${parsedM.rows.length} registros importados (${mInfo}${kindTag}).`
         });
         continue;
       }
@@ -28806,27 +29279,50 @@ async function processMultipleUploadFiles(fileList) {
       const uploadType = detectUploadType(selectedType, file.name, colMap);
       if (colMap.chave === undefined) {
         results.push({ fileName: file.name, ok: false, rows: 0, msg: 'Coluna "Chave" não identificada automaticamente — use o mapeamento manual abaixo.' });
-        manualFiles.push({ fileName: file.name, uploadType, matrix, headerIdx, headers, detectedDate });
+        manualFiles.push({
+          fileName: file.name,
+          uploadType,
+          matrix,
+          headerIdx,
+          headers,
+          detectedDate: periodChoice?.refDateBr || detectedDate,
+          reportKind: periodChoice?.kind || 'parcial',
+          applyAsCurrent: periodChoice ? periodChoice.applyAsCurrent : true
+        });
         continue;
       }
-      const stats = applyMappedRows(matrix, headerIdx, colMap, uploadType, detectedDate, file.name);
+      const stats = applyMappedRows(matrix, headerIdx, colMap, uploadType, detectedDate, file.name, {
+        overrideRefDate: periodChoice?.refDateBr,
+        reportKind: periodChoice?.kind,
+        applyAsCurrent: periodChoice ? periodChoice.applyAsCurrent : true
+      });
       if (stats.processed === 0) {
         results.push({ fileName: file.name, ok: false, rows: 0, msg: '0 linhas válidas importadas — confira o mapeamento manual abaixo.' });
-        manualFiles.push({ fileName: file.name, uploadType, matrix, headerIdx, headers, detectedDate });
+        manualFiles.push({
+          fileName: file.name,
+          uploadType,
+          matrix,
+          headerIdx,
+          headers,
+          detectedDate: periodChoice?.refDateBr || detectedDate,
+          reportKind: periodChoice?.kind || 'parcial',
+          applyAsCurrent: periodChoice ? periodChoice.applyAsCurrent : true
+        });
         continue;
       }
+      const histLabel = `${stats.refDate} - ${stats.kindLabel}`;
       db.uploads.unshift({
         fileName: file.name,
         type: uploadType,
         rows: stats.processed,
-        info: `${stats.inserted} novos / ${stats.updated} atualizados (${stats.refDate}) · por ${currentUser?.name || 'Usuário'}`,
+        info: `${stats.inserted} novos / ${stats.updated} atualizados (${histLabel}) · por ${currentUser?.name || 'Usuário'}`,
         date: new Date().toLocaleString('pt-BR')
       });
       results.push({
         fileName: file.name,
         ok: true,
         rows: stats.processed,
-        msg: `${stats.processed} registros processados em modo ${stats.mode === 'snapshot' ? 'Foto Completa' : 'Atualização'} · Ref. ${stats.refDate} (${stats.inserted} novos, ${stats.updated} atualizados).`
+        msg: `${stats.processed} registros processados em modo ${stats.mode === 'snapshot' ? 'Foto Completa' : 'Atualização'} · Ref. ${stats.refDate} (${stats.kindLabel}${stats.applyAsCurrent ? '' : ' · Histórico'}) (${stats.inserted} novos, ${stats.updated} atualizados).`
       });
     } catch (err) {
       results.push({ fileName: file.name, ok: false, rows: 0, msg: 'Erro: ' + (err?.message || err) });
@@ -28851,17 +29347,21 @@ async function applyManualMapping(mIdx) {
     if (sel.value) map[sel.value] = Number(sel.dataset.col);
   });
   if (map.chave === undefined) { alert('Selecione qual coluna representa a Chave / Código Loja.'); return; }
-  const stats = applyMappedRows(mf.matrix, mf.headerIdx, map, mf.uploadType, mf.detectedDate, mf.fileName);
+  const stats = applyMappedRows(mf.matrix, mf.headerIdx, map, mf.uploadType, mf.detectedDate, mf.fileName, {
+    overrideRefDate: mf.detectedDate,
+    reportKind: mf.reportKind || 'parcial',
+    applyAsCurrent: mf.applyAsCurrent !== false
+  });
   if (stats.processed > 0) {
     db.uploads.unshift({
       fileName: mf.fileName,
       type: mf.uploadType,
       rows: stats.processed,
-      info: `${stats.inserted} novos / ${stats.updated} atualizados (${stats.refDate})`,
+      info: `${stats.inserted} novos / ${stats.updated} atualizados (${stats.refDate} - ${stats.kindLabel})`,
       date: new Date().toLocaleString('pt-BR')
     });
     lastUploadState.manualFiles.splice(mIdx, 1);
-    lastUploadState.results.push({ fileName: mf.fileName, ok: true, rows: stats.processed, msg: `${stats.processed} registros importados manualmente (Ref. ${stats.refDate})!` });
+    lastUploadState.results.push({ fileName: mf.fileName, ok: true, rows: stats.processed, msg: `${stats.processed} registros importados manualmente (Ref. ${stats.refDate} - ${stats.kindLabel})!` });
     await saveDB();
     await pushNetworkToCloud('manual-report-upload', { showFeedback: true });
     await refreshDiskBackupsList();
@@ -29542,6 +30042,7 @@ async function bootstrapApp() {
       closeCommandPalette();
       closeDrawer();
       window.closeProdDrilldown?.();
+      window.closeUploadPeriodModal?.();
       window.SamMonthly?.closeAlertModal?.();
       if (!document.getElementById('resetPasswordOverlay')?.classList.contains('d-none')) closeResetPasswordModal();
       if (mapFullscreen) { mapFullscreen = false; render(); }
@@ -29558,7 +30059,7 @@ async function bootstrapApp() {
     await refreshDiskBackupsList();
     window.molDesktop.onMenuCommand(({ cmd, payload }) => {
       if (cmd === 'showAbout') {
-        alert(`SAM Assessoria e Treinamentos App v7.7.0\nSite: https://www.samassessoria.com.br\nBase atual: ${db?.summary?.referenceDate || '-'}\nPasta de dados: ${appInfo?.userDataPath || '-'}`);
+        alert(`SAM Assessoria e Treinamentos App v7.8.0\nSite: https://www.samassessoria.com.br\nBase atual: ${db?.summary?.referenceDate || '-'}\nPasta de dados: ${appInfo?.userDataPath || '-'}`);
         return;
       }
       if (cmd === 'toggleTheme') { toggleTheme(); return; }
@@ -29615,8 +30116,8 @@ bootstrapApp();
         navigator.serviceWorker.addEventListener('controllerchange', () => {
           if (!hadController) return;
           try {
-            if (!sessionStorage.getItem('sam_sw_reloaded_770')) {
-              sessionStorage.setItem('sam_sw_reloaded_770', '1');
+            if (!sessionStorage.getItem('sam_sw_reloaded_780')) {
+              sessionStorage.setItem('sam_sw_reloaded_780', '1');
               location.reload();
             }
           } catch {}
