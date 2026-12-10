@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>SAM Assessoria e Treinamentos · Executive Suite 7.6</title>
+  <title>SAM Assessoria e Treinamentos · Executive Suite 7.7</title>
   <meta name="description" content="SAM Assessoria e Treinamentos — Plataforma executiva de gestão de rede, agências, corbans, indicadores e relatórios." />
   <meta name="theme-color" content="#090c13" />
   <link rel="canonical" href="https://www.samassessoria.com.br/" />
@@ -5168,6 +5168,115 @@ html[data-theme="dark"] .cloud-sync-pill.is-error {
   .mr-alert-modal-foot { padding: 12px 14px; }
 }
 
+/* ==================== SUBPRODUCT HYPERLINKS & DRILLDOWN MODAL (v7.7) ==================== */
+button.prod-linha-link {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--mol-border);
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+  transition: background-color 0.14s ease, padding-left 0.14s ease;
+}
+
+button.prod-linha-link:last-child {
+  border-bottom: none;
+}
+
+button.prod-linha-link:hover,
+button.prod-linha-link:focus-visible {
+  background: var(--mol-surface-2);
+  padding-left: 13px;
+  outline: none;
+}
+
+button.prod-linha-link .nome {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--mol-ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgba(148, 163, 184, 0.45);
+  text-underline-offset: 3px;
+}
+
+button.prod-linha-link:hover .nome {
+  color: var(--mol-cobalt, #1d4ed8);
+  text-decoration-color: currentColor;
+}
+
+.prod-cat-credito button.prod-linha-link:hover .nome {
+  color: var(--mol-gold-dark, #b45309);
+}
+
+.prod-link-ico {
+  font-size: 9px;
+  opacity: 0.45;
+  transition: opacity 0.14s ease, transform 0.14s ease;
+}
+
+button.prod-linha-link:hover .prod-link-ico {
+  opacity: 1;
+  transform: translate(1px, -1px);
+}
+
+.prod-drill-modal {
+  max-width: 840px;
+}
+
+.prod-drill-rank {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 6px;
+  font-family: var(--mol-font-mono);
+  font-size: 11px;
+  font-weight: 800;
+  background: var(--mol-surface-2);
+  color: var(--mol-ink-muted);
+  border: 1px solid var(--mol-border);
+}
+
+.prod-drill-rank.top {
+  background: rgba(217, 119, 6, 0.14);
+  color: #b45309;
+  border-color: rgba(217, 119, 6, 0.3);
+}
+
+.prod-drill-share-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--mol-surface-2);
+  border: 1px solid var(--mol-border);
+  overflow: hidden;
+}
+
+.prod-drill-share-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+
+.prod-drill-corban-btn {
+  color: var(--mol-ink);
+  font-size: 12.5px;
+}
+
+.prod-drill-corban-btn:hover {
+  color: var(--mol-cobalt, #1d4ed8);
+  text-decoration: underline !important;
+}
+
+#prodDrillTableWrap,
+#prodDrillTableWrap .table-responsive {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
 </style>
 <style data-inline="mobile">
 /* ==========================================================================
@@ -5760,13 +5869,13 @@ html, body {
         </svg>
 
         <div class="auth-hero-content">
-          <div class="auth-ceo-kicker"><i class="fa-solid fa-crown"></i>COMANDO EXECUTIVO C-SUITE · SAM 7.6</div>
+          <div class="auth-ceo-kicker"><i class="fa-solid fa-crown"></i>COMANDO EXECUTIVO C-SUITE · SAM 7.7</div>
           <div class="auth-brand-row">
             <div class="sam-logo-pill-hero">
               <img data-sam-logo="full" alt="SAM Assessoria e Treinamento" />
             </div>
             <div>
-              <div class="auth-brand-title">EXECUTIVE SUITE <span class="brand-exec-pill ms-1">Web 7.6</span></div>
+              <div class="auth-brand-title">EXECUTIVE SUITE <span class="brand-exec-pill ms-1">Web 7.7</span></div>
               <div class="auth-brand-sub">Presidência &amp; Gestão de Rede Expresso · www.samassessoria.com.br</div>
             </div>
           </div>
@@ -5819,7 +5928,7 @@ html, body {
         <div class="mb-3">
           <img data-sam-logo="full" class="sam-logo-pill-form" alt="SAM Assessoria e Treinamento" />
           <div class="auth-vault-badge"><i class="fa-solid fa-shield-halved"></i>ACESSO EXECUTIVO PROTEGIDO</div>
-          <h4 class="fw-bold mb-1" style="color:var(--mol-ink);letter-spacing:-.025em;">Portal Executivo SAM 7.6</h4>
+          <h4 class="fw-bold mb-1" style="color:var(--mol-ink);letter-spacing:-.025em;">Portal Executivo SAM 7.7</h4>
           <p class="small mb-0" style="color:var(--mol-ink-muted);">Informe seu e-mail, login ou credencial de convidado para entrar.</p>
         </div>
 
@@ -5943,7 +6052,7 @@ html, body {
             <div class="sam-logo-pill-hero sm"><img data-sam-logo="full" alt="SAM Assessoria e Treinamento" /></div>
             <div>
               <div class="auth-brand-title">RECUPERAÇÃO SEGURA</div>
-              <div class="auth-brand-sub">Validação Cadastral Obrigatória · SAM 7.6</div>
+              <div class="auth-brand-sub">Validação Cadastral Obrigatória · SAM 7.7</div>
             </div>
           </div>
           <h2 class="auth-hero-headline" style="font-size:21px;">Valide sua <em>identidade</em> para redefinir.</h2>
@@ -6020,7 +6129,7 @@ html, body {
         <div class="mol-sidebar-top">
           <div class="mol-brand-inline">
             <div class="sam-logo-pill-sidebar"><img data-sam-logo="full" alt="SAM Assessoria e Treinamento" /></div>
-            <span class="brand-exec-pill">7.6</span>
+            <span class="brand-exec-pill">7.7</span>
           </div>
           <button class="btn btn-sm text-white-50 border-0 p-1" onclick="toggleSidebar()" title="Recolher menu"><i class="fa-solid fa-angles-left"></i></button>
         </div>
@@ -6106,7 +6215,7 @@ html, body {
         </button>
         <div class="sidebar-status-line">
           <span><span class="status-live-dot me-1"></span>Nuvem Ativa</span>
-          <span style="font-family:var(--mol-font-mono);font-size:10px;">SAM v7.6</span>
+          <span style="font-family:var(--mol-font-mono);font-size:10px;">SAM v7.7</span>
         </div>
       </div>
     </aside>
@@ -6245,7 +6354,7 @@ html, body {
     <div class="mol-sheet-handle"></div>
     <div class="d-flex justify-content-between align-items-center mb-2">
       <div>
-        <div class="dash-eyebrow mb-0">Menu Completo · SAM 7.6</div>
+        <div class="dash-eyebrow mb-0">Menu Completo · SAM 7.7</div>
         <h6 class="fw-bold mb-0">Todas as Abas do Sistema</h6>
       </div>
       <button class="btn btn-sm btn-outline-secondary" onclick="closeMobileSheets()"><i class="fa-solid fa-xmark"></i></button>
@@ -22696,6 +22805,297 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     `;
   }
 
+  // ==================== DRILL-DOWN DE SUBPRODUTOS (23 HIPERLINKS CONSOLIDADOS) ====================
+  const PROD_DRILLDOWN_CATALOG = {
+    consignado:      { key: 'consignado',      vertical: 'Crédito',  label: 'Consignado',              field: 'consig',          unit: 'currency', icon: 'fa-solid fa-coins',            accent: '#b45309' },
+    lime:            { key: 'lime',            vertical: 'Crédito',  label: 'Efetivação LIME',         field: 'lime',            unit: 'currency', icon: 'fa-solid fa-bolt',             accent: '#b45309' },
+    parcelado:       { key: 'parcelado',       vertical: 'Crédito',  label: 'Crédito Parcelado',       field: 'credParc',        unit: 'currency', icon: 'fa-solid fa-money-bill-wave',  accent: '#b45309' },
+    imobiliario:     { key: 'imobiliario',     vertical: 'Crédito',  label: 'Crédito Imobiliário',     field: 'imobiliario',     unit: 'integer',  icon: 'fa-solid fa-house-user',       accent: '#b45309' },
+    consorcio:       { key: 'consorcio',       vertical: 'Crédito',  label: 'Consórcio',               field: 'consorcio',       unit: 'integer',  icon: 'fa-solid fa-car-side',         accent: '#b45309' },
+    ctaSemDep:       { key: 'ctaSemDep',       vertical: 'Contas',   label: 'Conta sem depósito',      field: 'ctaSemDep',       unit: 'integer',  icon: 'fa-solid fa-wallet',           accent: '#0369a1' },
+    ctaComDep:       { key: 'ctaComDep',       vertical: 'Contas',   label: 'Conta com depósito',      field: 'ctaComDep',       unit: 'integer',  icon: 'fa-solid fa-piggy-bank',       accent: '#0369a1' },
+    folha:           { key: 'folha',           vertical: 'Contas',   label: 'Contas folha',            field: 'folha',           unit: 'integer',  icon: 'fa-solid fa-id-badge',         accent: '#0369a1' },
+    vinculoInss:     { key: 'vinculoInss',     vertical: 'Contas',   label: 'Vínculo INSS',            field: 'vinculoInss',     unit: 'integer',  icon: 'fa-solid fa-user-shield',      accent: '#0369a1' },
+    contaPj:         { key: 'contaPj',         vertical: 'Contas',   label: 'Conta PJ',                field: 'contaPj',         unit: 'integer',  icon: 'fa-solid fa-building',         accent: '#0369a1' },
+    cesta:           { key: 'cesta',           vertical: 'Jornada',  label: 'Cesta de Serviços',       field: 'cesta',           unit: 'integer',  icon: 'fa-solid fa-basket-shopping',  accent: '#7c3aed' },
+    cartao:          { key: 'cartao',          vertical: 'Jornada',  label: 'Cartão Crédito (venda)',  field: 'cartao',          unit: 'integer',  icon: 'fa-solid fa-credit-card',      accent: '#7c3aed' },
+    implantacaoChes: { key: 'implantacaoChes', vertical: 'Jornada',  label: 'Implantação CHES',        field: 'implantacaoChes', unit: 'integer',  icon: 'fa-solid fa-check-double',     accent: '#7c3aed' },
+    implantacaoLime: { key: 'implantacaoLime', vertical: 'Jornada',  label: 'Implantação LIME',        field: 'implantacaoLime', unit: 'integer',  icon: 'fa-solid fa-gauge-high',       accent: '#7c3aed' },
+    micro:           { key: 'micro',           vertical: 'Seguros',  label: 'Microsseguro',            field: 'micro',           unit: 'integer',  icon: 'fa-solid fa-shield-halved',    accent: '#059669' },
+    vivaVida:        { key: 'vivaVida',        vertical: 'Seguros',  label: 'Vida Viva',               field: 'vivaVida',        unit: 'integer',  icon: 'fa-solid fa-heart-pulse',      accent: '#059669' },
+    superProt:       { key: 'superProt',       vertical: 'Seguros',  label: 'Superprotegido',          field: 'superProt',       unit: 'integer',  icon: 'fa-solid fa-umbrella',         accent: '#059669' },
+    segCartao:       { key: 'segCartao',       vertical: 'Seguros',  label: 'Seguro Cartão Débito',    field: 'segCartao',       unit: 'integer',  icon: 'fa-solid fa-credit-card',      accent: '#059669' },
+    resid:           { key: 'resid',           vertical: 'Seguros',  label: 'Seguro Residencial',      field: 'resid',           unit: 'integer',  icon: 'fa-solid fa-house-chimney',    accent: '#059669' },
+    odonto:          { key: 'odonto',          vertical: 'Seguros',  label: 'Dental',                  field: 'odonto',          unit: 'integer',  icon: 'fa-solid fa-tooth',            accent: '#059669' },
+    sorteExpr:       { key: 'sorteExpr',       vertical: 'Outros',   label: 'Sorte Expressa',          field: 'sorteExpr',       unit: 'currency', icon: 'fa-solid fa-ticket',           accent: '#475569' },
+    token:           { key: 'token',           vertical: 'Outros',   label: 'Token',                   field: 'token',           unit: 'integer',  icon: 'fa-solid fa-key',              accent: '#475569' },
+    mobilidade:      { key: 'mobilidade',      vertical: 'Outros',   label: 'Mobilidade',              field: 'mobilidade',      unit: 'integer',  icon: 'fa-solid fa-mobile-screen',    accent: '#475569' }
+  };
+
+  const drillState = {
+    prodKey: '',
+    scope: null,
+    q: '',
+    cons: '',
+    rows: [],
+    total: 0,
+    totalBase: 0,
+    meta: null,
+    refDate: ''
+  };
+
+  function fmtDrillVal(meta, v) {
+    return meta?.unit === 'currency' ? brl(v) : intFmt(v);
+  }
+
+  function getFilteredDrillRows() {
+    const q = norm(drillState.q);
+    return (drillState.rows || []).filter((r) => {
+      if (drillState.cons && r.cons !== drillState.cons) return false;
+      if (q) {
+        const hay = norm(`${r.chave} ${r.nome} ${r.cidade} ${r.uf} ${r.ag} ${r.nomeAg} ${r.cons}`);
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }
+
+  function renderProdDrillTableHtml() {
+    const meta = drillState.meta;
+    if (!meta) return '';
+    const filtered = getFilteredDrillRows();
+    const filteredSum = filtered.reduce((s, r) => s + r.val, 0);
+    const maxVal = Math.max(1, ...(filtered.length ? filtered : [{ val: 1 }]).map((r) => r.val));
+
+    if (!drillState.rows.length) {
+      return `
+        <div class="text-center py-5 px-3">
+          <div class="mr-empty-icon mx-auto mb-2"><i class="${meta.icon}"></i></div>
+          <div class="fw-bold mb-1">Nenhuma produção registrada em ${esc(meta.label)}</div>
+          <div class="small text-muted">Nenhum correspondente do recorte atual pontuou ou lançou valor em <strong>${esc(meta.label)}</strong> na referência ${esc(drillState.refDate || '--')}.</div>
+        </div>
+      `;
+    }
+
+    if (!filtered.length) {
+      return `<div class="text-center text-muted py-4 small">Nenhum correspondente encontrado para o filtro informado.</div>`;
+    }
+
+    return `
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2 small text-muted">
+        <span>Listando <strong>${filtered.length}</strong> de <strong>${drillState.rows.length}</strong> correspondentes produtores</span>
+        <span>Soma filtrada: <strong style="color:${meta.accent};">${fmtDrillVal(meta, filteredSum)}</strong></span>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-sm table-hover align-middle mb-0" style="font-size:12.5px;">
+          <thead>
+            <tr>
+              <th style="width:44px;">#</th>
+              <th>Correspondente / Loja</th>
+              <th>Agência</th>
+              <th>Cons.</th>
+              <th class="text-end">Quanto Fez</th>
+              <th style="width:120px;">Participação</th>
+              <th class="text-end no-print">Ficha</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${filtered.map((r, idx) => {
+              const sharePct = drillState.total > 0 ? (r.val / drillState.total) * 100 : 0;
+              const barW = Math.max(6, Math.round((r.val / maxVal) * 100));
+              return `
+                <tr>
+                  <td><span class="prod-drill-rank ${idx < 3 ? 'top' : ''}">${idx + 1}</span></td>
+                  <td>
+                    <button type="button" class="btn btn-link p-0 text-start fw-bold text-decoration-none prod-drill-corban-btn" onclick="closeProdDrilldown(); openCorban('${esc(r.chave)}')">
+                      ${esc(r.nome)}
+                    </button>
+                    <div class="small text-muted font-monospace">Chave ${esc(r.chave)} · ${esc(r.cidade)}/${esc(r.uf)}</div>
+                  </td>
+                  <td><span class="font-monospace">${esc(r.ag)}</span> · ${esc(r.nomeAg)}</td>
+                  <td><span class="badge bg-dark-subtle text-body border">${esc(r.cons)}</span></td>
+                  <td class="text-end tabular-nums fw-bold" style="color:${meta.accent};">${fmtDrillVal(meta, r.val)}</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <div class="prod-drill-share-track flex-grow-1"><div class="prod-drill-share-fill" style="width:${barW}%;background:${meta.accent};"></div></div>
+                      <span class="font-monospace small" style="font-size:11px;">${sharePct.toFixed(1)}%</span>
+                    </div>
+                  </td>
+                  <td class="text-end no-print">
+                    <button type="button" class="btn btn-xs btn-outline-primary" onclick="closeProdDrilldown(); openCorban('${esc(r.chave)}')" title="Abrir Ficha do Corban"><i class="fa-solid fa-store"></i></button>
+                  </td>
+                </tr>
+              `;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+
+  function closeProdDrilldown() {
+    const el = document.getElementById('prodDrilldownModalOverlay');
+    if (el) el.remove();
+  }
+
+  function filterProdDrilldown(key, val) {
+    drillState[key] = String(val ?? '');
+    const wrap = document.getElementById('prodDrillTableWrap');
+    if (wrap) wrap.innerHTML = renderProdDrillTableHtml();
+  }
+
+  function exportProdDrilldownCsv() {
+    const meta = drillState.meta;
+    if (!meta) return;
+    if (guardGuestExportAction(`Exportar CSV (${meta.label})`)) return;
+    const filtered = getFilteredDrillRows();
+    const lines = [['posicao', 'chave_loja', 'nome_loja', 'municipio', 'uf', 'cod_ag', 'nome_ag', 'consultor', 'subproduto', 'valor', 'participacao_pct'].join(';')];
+    filtered.forEach((r, idx) => {
+      const sharePct = drillState.total > 0 ? ((r.val / drillState.total) * 100).toFixed(2) : '0.00';
+      lines.push([idx + 1, r.chave, `"${r.nome.replace(/"/g, '""')}"`, `"${r.cidade.replace(/"/g, '""')}"`, r.uf, r.ag, `"${r.nomeAg.replace(/"/g, '""')}"`, r.cons, `"${meta.label}"`, r.val, sharePct].join(';'));
+    });
+    const blob = new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `sam_subproduto_${meta.key}.csv`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    toastMsg('CSV exportado', `${meta.label} (${filtered.length} correspondentes) exportado.`, 'success');
+  }
+
+  function openProdDrilldown(prodKey, scope = null) {
+    const meta = PROD_DRILLDOWN_CATALOG[prodKey];
+    if (!meta) return;
+    closeProdDrilldown();
+
+    const db = typeof global.getSamDb === 'function' ? global.getSamDb() : null;
+    const vis = typeof global.getVisibleData === 'function' ? global.getVisibleData() : null;
+    const agNameMap = buildAgencyNameMap(db, vis);
+
+    let list = Array.isArray(vis?.corbans) ? vis.corbans : (Array.isArray(db?.corbans) ? db.corbans : []);
+    let scopeLabel = vis?.isScoped ? 'Minha Carteira' : 'Rede Completa';
+    if (scope?.ag) {
+      list = list.filter((c) => String(c.ag || '').trim() === String(scope.ag).trim());
+      scopeLabel = scope.label || `Agência ${scope.ag}`;
+    } else if (scope?.cons) {
+      list = list.filter((c) => String(c.cons || '').trim().toUpperCase() === String(scope.cons).trim().toUpperCase());
+      scopeLabel = scope.label || `Consultor ${scope.cons}`;
+    }
+
+    const rows = [];
+    for (const c of list) {
+      const val = Number(c?.[meta.field]) || 0;
+      if (val <= 0) continue;
+      rows.push({
+        chave: String(c.chave || '').trim(),
+        nome: String(c.nome || `CORBAN ${c.chave}`).trim(),
+        cidade: String(c.cidade || '').trim(),
+        uf: String(c.uf || '').trim().toUpperCase(),
+        ag: String(c.ag || '').trim(),
+        nomeAg: agNameMap.get(String(c.ag || '').trim()) || `Ag. ${c.ag || '--'}`,
+        cons: String(c.cons || '---').trim(),
+        val
+      });
+    }
+    rows.sort((a, b) => b.val - a.val || a.nome.localeCompare(b.nome, 'pt-BR'));
+
+    const total = rows.reduce((s, r) => s + r.val, 0);
+    const totalBase = list.length;
+    const media = rows.length ? total / rows.length : 0;
+    const penPct = totalBase > 0 ? ((rows.length / totalBase) * 100).toFixed(1) : '0.0';
+    const consultants = Array.from(new Set(rows.map((r) => r.cons).filter(Boolean))).sort();
+    const isGuest = isGuestNow();
+
+    drillState.prodKey = prodKey;
+    drillState.scope = scope;
+    drillState.q = '';
+    drillState.cons = '';
+    drillState.rows = rows;
+    drillState.total = total;
+    drillState.totalBase = totalBase;
+    drillState.meta = meta;
+    drillState.refDate = String(db?.summary?.referenceDate || '--');
+
+    const wrap = document.createElement('div');
+    wrap.id = 'prodDrilldownModalOverlay';
+    wrap.className = 'mr-alert-modal-backdrop';
+    wrap.innerHTML = `
+      <div class="mr-alert-modal prod-drill-modal" role="dialog" aria-modal="true" aria-labelledby="prodDrillModalTitle">
+        <div class="mr-alert-modal-head" style="border-top:4px solid ${meta.accent};">
+          <div>
+            <div class="small fw-bold text-uppercase" style="color:${meta.accent};letter-spacing:.05em;"><i class="${meta.icon} me-1"></i>${esc(meta.vertical)} · Detalhamento por Correspondente</div>
+            <h5 id="prodDrillModalTitle" class="fw-bold mb-0">${esc(meta.label)}</h5>
+            <div class="small text-muted">${esc(scopeLabel)} · Ref. ${esc(drillState.refDate)}</div>
+          </div>
+          <button type="button" class="btn btn-sm btn-outline-secondary" onclick="closeProdDrilldown()" aria-label="Fechar"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <div class="mr-alert-modal-body">
+          <div class="row g-2 mb-3">
+            <div class="col-4">
+              <div class="mr-comp-cell">
+                <div class="mr-comp-lbl">Total Produzido</div>
+                <div class="mr-comp-num" style="color:${meta.accent};">${fmtDrillVal(meta, total)}</div>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="mr-comp-cell">
+                <div class="mr-comp-lbl">Corbans Produtores</div>
+                <div class="mr-comp-num">${intFmt(rows.length)} <span class="small fw-normal text-muted">/ ${intFmt(totalBase)} (${penPct}%)</span></div>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="mr-comp-cell">
+                <div class="mr-comp-lbl">Média / Produtor</div>
+                <div class="mr-comp-num">${fmtDrillVal(meta, media)}</div>
+              </div>
+            </div>
+          </div>
+
+          ${rows.length ? `
+            <div class="row g-2 mb-3 no-print">
+              <div class="col-12 ${consultants.length > 1 ? 'col-md-7' : 'col-md-9'}">
+                <input id="prodDrillSearchInput" type="text" class="form-control form-control-sm" placeholder="Buscar correspondente, chave, cidade ou agência..." oninput="SamProdDrill.setFilter('q', this.value)" />
+              </div>
+              ${consultants.length > 1 ? `
+                <div class="col-6 col-md-3">
+                  <select class="form-select form-select-sm" onchange="SamProdDrill.setFilter('cons', this.value)">
+                    <option value="">Consultor (Todos)</option>
+                    ${consultants.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join('')}
+                  </select>
+                </div>
+              ` : ''}
+              <div class="${consultants.length > 1 ? 'col-6 col-md-2' : 'col-12 col-md-3'} d-grid">
+                ${isGuest ? '' : `<button type="button" class="btn btn-sm btn-outline-success" onclick="SamProdDrill.exportCsv()"><i class="fa-solid fa-file-csv me-1"></i>CSV</button>`}
+              </div>
+            </div>
+          ` : ''}
+
+          <div id="prodDrillTableWrap">${renderProdDrillTableHtml()}</div>
+        </div>
+
+        <div class="mr-alert-modal-foot">
+          <button type="button" class="btn btn-sm btn-dark" onclick="closeProdDrilldown()">Fechar</button>
+        </div>
+      </div>
+    `;
+    wrap.addEventListener('click', (ev) => {
+      if (ev.target === wrap) closeProdDrilldown();
+    });
+    document.body.appendChild(wrap);
+  }
+
+  global.openProdDrilldown = openProdDrilldown;
+  global.closeProdDrilldown = closeProdDrilldown;
+  global.SamProdDrill = {
+    CATALOG: PROD_DRILLDOWN_CATALOG,
+    open: openProdDrilldown,
+    close: closeProdDrilldown,
+    setFilter: filterProdDrilldown,
+    exportCsv: exportProdDrilldownCsv
+  };
+
   global.SamMonthly = {
     DEFAULT_EXCEL_PASSWORD,
     CORRETORA_PRODUCTS,
@@ -23198,7 +23598,7 @@ function buildProductionFromList(list) {
     seguroCartao: list.reduce((s, c) => s + (Number(c.segCartao) || 0), 0),
     residencial: list.reduce((s, c) => s + (Number(c.resid) || 0), 0),
     dental: list.reduce((s, c) => s + (Number(c.odonto) || 0), 0),
-    sorteExpressa: 0,
+    sorteExpressa: list.reduce((s, c) => s + (Number(c.sorteExpr) || 0), 0),
     token: 0,
     mobilidade: 0
   };
@@ -23352,7 +23752,7 @@ function recalculateAllMetrics() {
       creditoParcelado: pr.parceladoValor, creditoImobiliario: 0, consorcio: pr.consorcio,
       microsseguro: pr.microsseguro, vidaViva: pr.vidaViva, superprotegido: pr.superprotegido,
       seguroCartao: pr.seguroCartao, residencial: pr.residencial, dental: pr.dental,
-      sorteExpressa: 0, token: 0, mobilidade: 0
+      sorteExpressa: pr.sorteExpressa, token: 0, mobilidade: 0
     };
   }
 
@@ -24978,49 +25378,56 @@ function renderDashnova() {
   `;
 }
 
-function renderProducaoGrid(p, compact = true) {
+function renderProducaoGrid(p, compact = true, scopeCtx = null) {
   const val = (k, def = 0) => p[k] ?? def;
   const gridCls = compact ? 'lista-2colunas' : 'prod-grid-exec';
   const outrosStyle = compact ? 'style="grid-column:1/-1;"' : '';
+  const scopeParam = scopeCtx ? `, ${esc(JSON.stringify(scopeCtx))}` : '';
+  const rowBtn = (prodKey, label, formattedVal) => `
+    <button type="button" class="prod-linha prod-linha-link" data-prod-key="${prodKey}" onclick="openProdDrilldown('${prodKey}'${scopeParam})" title="Ver correspondentes e quanto cada um fez em ${esc(label)}">
+      <span class="nome">${label}<i class="fa-solid fa-arrow-up-right-from-square prod-link-ico" aria-hidden="true"></i></span>
+      <span class="valor">${formattedVal}</span>
+    </button>
+  `;
   return `
     <div class="${gridCls}">
       <div class="prod-categoria prod-cat-credito">
         <div class="prod-cat-head"><i class="fa-solid fa-coins"></i> Crédito</div>
-        <div class="prod-linha"><span class="nome">Consignado</span><span class="valor">${brl(val('consignadoValor') || val('consignado'))}</span></div>
-        <div class="prod-linha"><span class="nome">Efetivação LIME</span><span class="valor">${brl(val('limeValor') || val('efetivacaoLime'))}</span></div>
-        <div class="prod-linha"><span class="nome">Crédito Parcelado</span><span class="valor">${brl(val('parceladoValor') || val('creditoParcelado'))}</span></div>
-        <div class="prod-linha"><span class="nome">Crédito Imobiliário</span><span class="valor">${val('imobiliario') || val('creditoImobiliario') || 0}</span></div>
-        <div class="prod-linha"><span class="nome">Consórcio</span><span class="valor">${val('consorcio')}</span></div>
+        ${rowBtn('consignado', 'Consignado', brl(val('consignadoValor') || val('consignado')))}
+        ${rowBtn('lime', 'Efetivação LIME', brl(val('limeValor') || val('efetivacaoLime')))}
+        ${rowBtn('parcelado', 'Crédito Parcelado', brl(val('parceladoValor') || val('creditoParcelado')))}
+        ${rowBtn('imobiliario', 'Crédito Imobiliário', val('imobiliario') || val('creditoImobiliario') || 0)}
+        ${rowBtn('consorcio', 'Consórcio', val('consorcio'))}
       </div>
       <div class="prod-categoria">
         <div class="prod-cat-head"><i class="fa-solid fa-wallet text-muted"></i> Contas</div>
-        <div class="prod-linha"><span class="nome">Conta sem depósito</span><span class="valor">${val('contasSemDep')}</span></div>
-        <div class="prod-linha"><span class="nome">Conta com depósito</span><span class="valor">${val('contasComDep')}</span></div>
-        <div class="prod-linha"><span class="nome">Contas folha</span><span class="valor">${val('contasFolha')}</span></div>
-        <div class="prod-linha"><span class="nome">Vínculo INSS</span><span class="valor">${val('vinculoInss')}</span></div>
-        <div class="prod-linha"><span class="nome">Conta PJ</span><span class="valor">${val('contaPj')}</span></div>
+        ${rowBtn('ctaSemDep', 'Conta sem depósito', val('contasSemDep'))}
+        ${rowBtn('ctaComDep', 'Conta com depósito', val('contasComDep'))}
+        ${rowBtn('folha', 'Contas folha', val('contasFolha'))}
+        ${rowBtn('vinculoInss', 'Vínculo INSS', val('vinculoInss'))}
+        ${rowBtn('contaPj', 'Conta PJ', val('contaPj'))}
       </div>
       <div class="prod-categoria">
         <div class="prod-cat-head"><i class="fa-solid fa-credit-card text-muted"></i> Jornada</div>
-        <div class="prod-linha"><span class="nome">Cesta de Serviços</span><span class="valor">${val('cestaServicos')}</span></div>
-        <div class="prod-linha"><span class="nome">Cartão Crédito (venda)</span><span class="valor">${val('cartaoCredito')}</span></div>
-        <div class="prod-linha"><span class="nome">Implantação CHES</span><span class="valor">${val('implantacaoChes')}</span></div>
-        <div class="prod-linha"><span class="nome">Implantação LIME</span><span class="valor">${val('implantacaoLime')}</span></div>
+        ${rowBtn('cesta', 'Cesta de Serviços', val('cestaServicos'))}
+        ${rowBtn('cartao', 'Cartão Crédito (venda)', val('cartaoCredito'))}
+        ${rowBtn('implantacaoChes', 'Implantação CHES', val('implantacaoChes'))}
+        ${rowBtn('implantacaoLime', 'Implantação LIME', val('implantacaoLime'))}
       </div>
       <div class="prod-categoria">
         <div class="prod-cat-head"><i class="fa-solid fa-shield-heart text-muted"></i> Seguros</div>
-        <div class="prod-linha"><span class="nome">Microsseguro</span><span class="valor">${val('microsseguro')}</span></div>
-        <div class="prod-linha"><span class="nome">Vida Viva</span><span class="valor">${val('vidaViva')}</span></div>
-        <div class="prod-linha"><span class="nome">Superprotegido</span><span class="valor">${val('superprotegido')}</span></div>
-        <div class="prod-linha"><span class="nome">Seguro Cartão Débito</span><span class="valor">${val('seguroCartao')}</span></div>
-        <div class="prod-linha"><span class="nome">Seguro Residencial</span><span class="valor">${val('residencial')}</span></div>
-        <div class="prod-linha"><span class="nome">Dental</span><span class="valor">${val('dental')}</span></div>
+        ${rowBtn('micro', 'Microsseguro', val('microsseguro'))}
+        ${rowBtn('vivaVida', 'Vida Viva', val('vidaViva'))}
+        ${rowBtn('superProt', 'Superprotegido', val('superprotegido'))}
+        ${rowBtn('segCartao', 'Seguro Cartão Débito', val('seguroCartao'))}
+        ${rowBtn('resid', 'Seguro Residencial', val('residencial'))}
+        ${rowBtn('odonto', 'Dental', val('dental'))}
       </div>
       <div class="prod-categoria" ${outrosStyle}>
         <div class="prod-cat-head"><i class="fa-solid fa-cubes text-muted"></i> Outros</div>
-        <div class="prod-linha"><span class="nome">Sorte Expressa</span><span class="valor">${val('sorteExpressa')}</span></div>
-        <div class="prod-linha"><span class="nome">Token</span><span class="valor">${val('token')}</span></div>
-        <div class="prod-linha"><span class="nome">Mobilidade</span><span class="valor">${val('mobilidade')}</span></div>
+        ${rowBtn('sorteExpr', 'Sorte Expressa', brl(val('sorteExpressa')))}
+        ${rowBtn('token', 'Token', val('token'))}
+        ${rowBtn('mobilidade', 'Mobilidade', val('mobilidade'))}
       </div>
     </div>
   `;
@@ -25599,7 +26006,7 @@ function renderAgencyDetail() {
         <div class="col-md-3"><div class="mini-stat-card"><div class="mini-stat-val tabular-nums text-primary">${enc.length}</div><div class="mini-stat-lbl">Encarteirados</div></div></div>
         <div class="col-md-3"><div class="mini-stat-card"><div class="mini-stat-val tabular-nums text-success">${ativos.filter((c) => c.pts >= 10).length}</div><div class="mini-stat-lbl">10+ Pontos</div></div></div>
       </div>
-      <div class="mol-panel"><div class="mol-panel-body">${renderProducaoGrid(buildProductionFromList(linkedCorbans))}</div></div>
+      <div class="mol-panel"><div class="mol-panel-body">${renderProducaoGrid(buildProductionFromList(linkedCorbans), true, { ag: a.cod, label: `Agência ${a.cod} · ${a.nome}` })}</div></div>
     `}
   `;
 }
@@ -27582,7 +27989,7 @@ function renderRelatorios() {
                     </div>
                     <div class="col-lg-7">
                       <div class="section-title">Produtos e serviços</div>
-                      ${renderProducaoGrid(c.prod)}
+                      ${renderProducaoGrid(c.prod, true, { cons: c.sigla, label: c.name })}
                     </div>
                   </div>
                 `}
@@ -29134,6 +29541,8 @@ async function bootstrapApp() {
     } else if (ev.key === 'Escape') {
       closeCommandPalette();
       closeDrawer();
+      window.closeProdDrilldown?.();
+      window.SamMonthly?.closeAlertModal?.();
       if (!document.getElementById('resetPasswordOverlay')?.classList.contains('d-none')) closeResetPasswordModal();
       if (mapFullscreen) { mapFullscreen = false; render(); }
     }
@@ -29149,7 +29558,7 @@ async function bootstrapApp() {
     await refreshDiskBackupsList();
     window.molDesktop.onMenuCommand(({ cmd, payload }) => {
       if (cmd === 'showAbout') {
-        alert(`SAM Assessoria e Treinamentos App v7.6.0\nSite: https://www.samassessoria.com.br\nBase atual: ${db?.summary?.referenceDate || '-'}\nPasta de dados: ${appInfo?.userDataPath || '-'}`);
+        alert(`SAM Assessoria e Treinamentos App v7.7.0\nSite: https://www.samassessoria.com.br\nBase atual: ${db?.summary?.referenceDate || '-'}\nPasta de dados: ${appInfo?.userDataPath || '-'}`);
         return;
       }
       if (cmd === 'toggleTheme') { toggleTheme(); return; }
@@ -29206,8 +29615,8 @@ bootstrapApp();
         navigator.serviceWorker.addEventListener('controllerchange', () => {
           if (!hadController) return;
           try {
-            if (!sessionStorage.getItem('sam_sw_reloaded_760')) {
-              sessionStorage.setItem('sam_sw_reloaded_760', '1');
+            if (!sessionStorage.getItem('sam_sw_reloaded_770')) {
+              sessionStorage.setItem('sam_sw_reloaded_770', '1');
               location.reload();
             }
           } catch {}
