@@ -7093,14 +7093,33 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     setTimeout(() => URL.revokeObjectURL(url), 1500);
   }
 
+  function hydrateMissing12mHistory(dbObj) {
+    if (!dbObj || typeof dbObj !== 'object') return false;
+    if (Array.isArray(dbObj.consultantHistory12m?.months) && dbObj.consultantHistory12m.months.length > 0) return false;
+    const emb = getEmbeddedSeedClone();
+    if (Array.isArray(emb?.consultantHistory12m?.months) && emb.consultantHistory12m.months.length > 0) {
+      dbObj.consultantHistory12m = emb.consultantHistory12m;
+      return true;
+    }
+    return false;
+  }
+
   window.molDesktop = {
     async loadState() {
       try {
         const record = await idbGet(STORE_STATE, 'current');
-        if (record?.db) return { ok: true, db: record.db, source: 'indexeddb' };
+        if (record?.db) {
+          if (hydrateMissing12mHistory(record.db)) {
+            saveStateInternal(record.db).catch(() => {});
+          }
+          return { ok: true, db: record.db, source: 'indexeddb' };
+        }
       } catch (_) {
         const fb = tryLoadFallback();
-        if (fb) return { ok: true, db: fb, source: 'fallback' };
+        if (fb) {
+          if (hydrateMissing12mHistory(fb)) trySaveFallback(fb);
+          return { ok: true, db: fb, source: 'fallback' };
+        }
       }
       const seed = await fetchSeedData();
       await saveStateInternal(seed);
@@ -8192,7 +8211,11 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     const name = String(person?.name || '').trim();
 
     const closedByMonth = new Map();
-    const seedMonths = Array.isArray(db?.consultantHistory12m?.months) ? db.consultantHistory12m.months : [];
+    const seedMonths = (Array.isArray(db?.consultantHistory12m?.months) && db.consultantHistory12m.months.length > 0)
+      ? db.consultantHistory12m.months
+      : (typeof window !== 'undefined' && Array.isArray(window.__SAM_EMBEDDED_SEED__?.consultantHistory12m?.months)
+        ? window.__SAM_EMBEDDED_SEED__.consultantHistory12m.months
+        : []);
     for (const m of seedMonths) {
       if (!m?.monthKey) continue;
       const raw = isGlobal ? m.rede : (m.bySigla?.[sigla] || m.bySigla?.[sigla.toLowerCase()]);
@@ -18108,7 +18131,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
             db._cloudVersion = remoteVer;
             db._cloudUpdatedAt = meta.updated_at || new Date().toISOString();
             db._cloudUpdatedBy = meta.updated_by || 'seed';
-          } else if (force || remoteVer > localVer || localVer === 0) {
+          } else if (force || remoteVer > localVer || localVer === 0 || !db.consultantHistory12m?.months?.length) {
             const full = await fetchNetworkFull();
             if (full && full.payload) {
               const prevRef = db.summary?.referenceDate || '';
@@ -31472,13 +31495,16 @@ async function bootstrapApp() {
     const res = await window.molDesktop.loadState();
     if (res?.ok && res.db) {
       db = res.db;
+      if (!db.consultantHistory12m?.months?.length && typeof window !== 'undefined' && window.__SAM_EMBEDDED_SEED__?.consultantHistory12m?.months?.length) {
+        db.consultantHistory12m = JSON.parse(JSON.stringify(window.__SAM_EMBEDDED_SEED__.consultantHistory12m));
+      }
       if (await ensureUsersIntegrity(db)) await saveDB();
       window.SamMonthly?.ensureLedgerSynced?.(db);
     }
     await refreshDiskBackupsList();
     window.molDesktop.onMenuCommand(({ cmd, payload }) => {
       if (cmd === 'showAbout') {
-        alert(`SAM Assessoria e Treinamentos App v7.8.0\nSite: https://www.samassessoria.com.br\nBase atual: ${db?.summary?.referenceDate || '-'}\nPasta de dados: ${appInfo?.userDataPath || '-'}`);
+        alert(`SAM Assessoria e Treinamentos App v8.0.1\nSite: https://www.samassessoria.com.br\nBase atual: ${db?.summary?.referenceDate || '-'}\nPasta de dados: ${appInfo?.userDataPath || '-'}`);
         return;
       }
       if (cmd === 'toggleTheme') { toggleTheme(); return; }
@@ -31535,8 +31561,8 @@ bootstrapApp();
         navigator.serviceWorker.addEventListener('controllerchange', () => {
           if (!hadController) return;
           try {
-            if (!sessionStorage.getItem('sam_sw_reloaded_800')) {
-              sessionStorage.setItem('sam_sw_reloaded_800', '1');
+            if (!sessionStorage.getItem('sam_sw_reloaded_801')) {
+              sessionStorage.setItem('sam_sw_reloaded_801', '1');
               location.reload();
             }
           } catch {}
