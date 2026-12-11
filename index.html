@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>SAM Assessoria e Treinamentos · Executive Suite 7.8</title>
+  <title>SAM Assessoria e Treinamentos · Executive Suite 7.9</title>
   <meta name="description" content="SAM Assessoria e Treinamentos — Plataforma executiva de gestão de rede, agências, corbans, indicadores e relatórios." />
   <meta name="theme-color" content="#090c13" />
   <link rel="canonical" href="https://www.samassessoria.com.br/" />
@@ -5940,13 +5940,13 @@ html, body {
         </svg>
 
         <div class="auth-hero-content">
-          <div class="auth-ceo-kicker"><i class="fa-solid fa-crown"></i>COMANDO EXECUTIVO C-SUITE · SAM 7.8</div>
+          <div class="auth-ceo-kicker"><i class="fa-solid fa-crown"></i>COMANDO EXECUTIVO C-SUITE · SAM 7.9</div>
           <div class="auth-brand-row">
             <div class="sam-logo-pill-hero">
               <img data-sam-logo="full" alt="SAM Assessoria e Treinamento" />
             </div>
             <div>
-              <div class="auth-brand-title">EXECUTIVE SUITE <span class="brand-exec-pill ms-1">Web 7.8</span></div>
+              <div class="auth-brand-title">EXECUTIVE SUITE <span class="brand-exec-pill ms-1">Web 7.9</span></div>
               <div class="auth-brand-sub">Presidência &amp; Gestão de Rede Expresso · www.samassessoria.com.br</div>
             </div>
           </div>
@@ -5999,7 +5999,7 @@ html, body {
         <div class="mb-3">
           <img data-sam-logo="full" class="sam-logo-pill-form" alt="SAM Assessoria e Treinamento" />
           <div class="auth-vault-badge"><i class="fa-solid fa-shield-halved"></i>ACESSO EXECUTIVO PROTEGIDO</div>
-          <h4 class="fw-bold mb-1" style="color:var(--mol-ink);letter-spacing:-.025em;">Portal Executivo SAM 7.8</h4>
+          <h4 class="fw-bold mb-1" style="color:var(--mol-ink);letter-spacing:-.025em;">Portal Executivo SAM 7.9</h4>
           <p class="small mb-0" style="color:var(--mol-ink-muted);">Informe seu e-mail, login ou credencial de convidado para entrar.</p>
         </div>
 
@@ -6123,7 +6123,7 @@ html, body {
             <div class="sam-logo-pill-hero sm"><img data-sam-logo="full" alt="SAM Assessoria e Treinamento" /></div>
             <div>
               <div class="auth-brand-title">RECUPERAÇÃO SEGURA</div>
-              <div class="auth-brand-sub">Validação Cadastral Obrigatória · SAM 7.8</div>
+              <div class="auth-brand-sub">Validação Cadastral Obrigatória · SAM 7.9</div>
             </div>
           </div>
           <h2 class="auth-hero-headline" style="font-size:21px;">Valide sua <em>identidade</em> para redefinir.</h2>
@@ -6200,7 +6200,7 @@ html, body {
         <div class="mol-sidebar-top">
           <div class="mol-brand-inline">
             <div class="sam-logo-pill-sidebar"><img data-sam-logo="full" alt="SAM Assessoria e Treinamento" /></div>
-            <span class="brand-exec-pill">7.8</span>
+            <span class="brand-exec-pill">7.9</span>
           </div>
           <button class="btn btn-sm text-white-50 border-0 p-1" onclick="toggleSidebar()" title="Recolher menu"><i class="fa-solid fa-angles-left"></i></button>
         </div>
@@ -6286,7 +6286,7 @@ html, body {
         </button>
         <div class="sidebar-status-line">
           <span><span class="status-live-dot me-1"></span>Nuvem Ativa</span>
-          <span style="font-family:var(--mol-font-mono);font-size:10px;">SAM v7.8</span>
+          <span style="font-family:var(--mol-font-mono);font-size:10px;">SAM v7.9</span>
         </div>
       </div>
     </aside>
@@ -6425,7 +6425,7 @@ html, body {
     <div class="mol-sheet-handle"></div>
     <div class="d-flex justify-content-between align-items-center mb-2">
       <div>
-        <div class="dash-eyebrow mb-0">Menu Completo · SAM 7.8</div>
+        <div class="dash-eyebrow mb-0">Menu Completo · SAM 7.9</div>
         <h6 class="fw-bold mb-0">Todas as Abas do Sistema</h6>
       </div>
       <button class="btn btn-sm btn-outline-secondary" onclick="closeMobileSheets()"><i class="fa-solid fa-xmark"></i></button>
@@ -23064,14 +23064,42 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     const vis = typeof global.getVisibleData === 'function' ? global.getVisibleData() : null;
     const agNameMap = buildAgencyNameMap(db, vis);
 
-    let list = Array.isArray(vis?.corbans) ? vis.corbans : (Array.isArray(db?.corbans) ? db.corbans : []);
+    const histSnap = scope?.histKey ? db?.histSnapshots?.[scope.histKey] : null;
+    const hasHistCorbans = !!(histSnap && Array.isArray(histSnap.corbansProd) && histSnap.corbansProd.length > 0);
+    const legacyHistNoDetail = !!(histSnap && !hasHistCorbans);
+
+    let list;
+    let totalBaseOverride = null;
+    if (hasHistCorbans) {
+      list = histSnap.corbansProd;
+      if (vis?.isScoped) {
+        const cu = typeof global.getSamCurrentUser === 'function' ? global.getSamCurrentUser() : global.currentUser;
+        const linkedSet = new Set((cu?.linkedAgencies || []).map(String));
+        const visAgSet = new Set((vis.agencias || []).map((a) => String(a.cod)));
+        const uSig = String(cu?.sigla || '').trim().toUpperCase();
+        list = list.filter((c) => linkedSet.has(String(c.ag)) || visAgSet.has(String(c.ag)) || (uSig && uSig !== '---' && String(c.cons || '').toUpperCase() === uSig));
+      }
+      if (!scope?.cons && !vis?.isScoped && Number(histSnap.summary?.totalBase) > 0) {
+        totalBaseOverride = Number(histSnap.summary.totalBase);
+      }
+    } else {
+      list = Array.isArray(vis?.corbans) ? vis.corbans : (Array.isArray(db?.corbans) ? db.corbans : []);
+    }
+
     let scopeLabel = vis?.isScoped ? 'Minha Carteira' : 'Rede Completa';
     if (scope?.ag) {
       list = list.filter((c) => String(c.ag || '').trim() === String(scope.ag).trim());
       scopeLabel = scope.label || `Agência ${scope.ag}`;
     } else if (scope?.cons) {
-      list = list.filter((c) => String(c.cons || '').trim().toUpperCase() === String(scope.cons).trim().toUpperCase());
+      const cSig = String(scope.cons).trim().toUpperCase();
+      list = list.filter((c) => String(c.cons || '').trim().toUpperCase() === cSig);
       scopeLabel = scope.label || `Consultor ${scope.cons}`;
+      if (hasHistCorbans) {
+        const snapCr = (histSnap.consultantsReport || []).find((x) => String(x.sigla || '').toUpperCase() === cSig);
+        if (snapCr && Number(snapCr.base) > 0) totalBaseOverride = Number(snapCr.base);
+      }
+    } else if (scope?.label && histSnap) {
+      scopeLabel = scope.label;
     }
 
     const rows = [];
@@ -23092,7 +23120,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     rows.sort((a, b) => b.val - a.val || a.nome.localeCompare(b.nome, 'pt-BR'));
 
     const total = rows.reduce((s, r) => s + r.val, 0);
-    const totalBase = list.length;
+    const totalBase = totalBaseOverride != null ? totalBaseOverride : Math.max(list.length, rows.length);
     const media = rows.length ? total / rows.length : 0;
     const penPct = totalBase > 0 ? ((rows.length / totalBase) * 100).toFixed(1) : '0.0';
     const consultants = Array.from(new Set(rows.map((r) => r.cons).filter(Boolean))).sort();
@@ -23106,7 +23134,9 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     drillState.total = total;
     drillState.totalBase = totalBase;
     drillState.meta = meta;
-    drillState.refDate = String(db?.summary?.referenceDate || '--');
+    drillState.refDate = histSnap
+      ? `${histSnap.refDate || histSnap.summary?.referenceDate || '--'} - ${String(histSnap.kind || 'PARCIAL').toUpperCase()}`
+      : String(db?.summary?.referenceDate || '--');
 
     const wrap = document.createElement('div');
     wrap.id = 'prodDrilldownModalOverlay';
@@ -23123,6 +23153,11 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
         </div>
 
         <div class="mr-alert-modal-body">
+          ${legacyHistNoDetail ? `
+            <div class="alert alert-warning py-2 px-3 small mb-3">
+              <i class="fa-solid fa-circle-info me-1"></i>Este snapshot histórico foi gravado antes da v7.9 e não possui detalhamento nominal por correspondente salvo — exibindo a posição atual para referência. Reimporte a planilha dessa data para gravar o detalhamento exato.
+            </div>
+          ` : ''}
           <div class="row g-2 mb-3">
             <div class="col-4">
               <div class="mr-comp-cell">
@@ -23474,7 +23509,7 @@ let reportView = 'hub';
 let reportFilter = '';
 let reportPage = 1;
 let reportLen = 15;
-let selectedHistDate = '2026-11-24|parcial';
+let selectedHistDate = '';
 let histShowParciais = true;
 let histShowFinais = true;
 
@@ -23744,6 +23779,7 @@ function updateCloudSyncUi(detail) {
 
 function handleCloudUpdated(info) {
   if (!db) return;
+  if (db.historicoDates?.length) normalizeHistoricoDates(db);
   if (currentUser) {
     const updatedMe = (db.users || []).find((u) => String(u.id) === String(currentUser.id));
     if (updatedMe) currentUser = updatedMe;
@@ -24015,22 +24051,86 @@ function formatHistoricoEntry(refDate, kind = 'parcial') {
   return { isoKey, entry: `${isoKey}|${refDate} - ${kindLabel}`, kind: cleanKind, kindLabel };
 }
 
+const HIST_MONTHS_LONG = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+const COMPACT_PROD_FIELDS = ['ctaSemDep', 'ctaComDep', 'folha', 'contaPj', 'cesta', 'cartao', 'consig', 'lime', 'credParc', 'consorcio', 'micro', 'vivaVida', 'superProt', 'segCartao', 'resid', 'odonto', 'sorteExpr'];
+
+function buildCompactCorbansProd(list) {
+  const out = [];
+  for (const c of (list || [])) {
+    if (!c) continue;
+    let hasProd = false;
+    const item = {
+      chave: String(c.chave || '').trim(),
+      nome: String(c.nome || `CORBAN ${c.chave || ''}`).trim(),
+      cidade: String(c.cidade || '').trim(),
+      uf: String(c.uf || '').trim().toUpperCase(),
+      ag: String(c.ag || '').trim(),
+      cons: String(c.cons || '---').trim()
+    };
+    for (const f of COMPACT_PROD_FIELDS) {
+      const v = Number(c[f]) || 0;
+      if (v > 0) {
+        item[f] = v;
+        hasProd = true;
+      }
+    }
+    if (hasProd) out.push(item);
+  }
+  return out;
+}
+
+function normalizeHistoricoDates(targetDb) {
+  if (!targetDb) return;
+  const byKey = new Map();
+  for (const raw of (targetDb.historicoDates || [])) {
+    const s = String(raw || '').trim();
+    if (!s || s.startsWith('H:')) continue;
+    const parts = s.split('|');
+    const dateIso = parts[0] || '';
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(dateIso)) continue;
+    const cleanKind = String(parts[1] || '').toLowerCase() === 'final' ? 'final' : 'parcial';
+    const isoKey = `${dateIso}|${cleanKind}`;
+    const br = `${dateIso.slice(8, 10)}/${dateIso.slice(5, 7)}/${dateIso.slice(0, 4)}`;
+    const kindLabel = cleanKind === 'final' ? 'FINAL' : 'PARCIAL';
+    byKey.set(isoKey, {
+      isoKey,
+      dateIso,
+      kindWeight: cleanKind === 'final' ? 1 : 0,
+      entry: `${isoKey}|${br} - ${kindLabel}`
+    });
+  }
+  const sorted = Array.from(byKey.values()).sort((a, b) => {
+    if (b.dateIso !== a.dateIso) return b.dateIso.localeCompare(a.dateIso);
+    return b.kindWeight - a.kindWeight;
+  });
+  const rebuilt = [];
+  let lastMonthTag = '';
+  for (const it of sorted) {
+    const mIdx = Math.max(0, Math.min(11, Number(it.dateIso.slice(5, 7)) - 1));
+    const yy = it.dateIso.slice(2, 4);
+    const mTag = `H:${HIST_MONTHS_LONG[mIdx]}/${yy}`;
+    if (mTag !== lastMonthTag) {
+      rebuilt.push(mTag);
+      lastMonthTag = mTag;
+    }
+    rebuilt.push(it.entry);
+  }
+  targetDb.historicoDates = rebuilt;
+}
+
 function upsertHistoricoDate(targetDb, isoKey, entry) {
   if (!targetDb || !isoKey || !entry) return;
   if (!Array.isArray(targetDb.historicoDates)) targetDb.historicoDates = [];
   const existIdx = targetDb.historicoDates.findIndex((d) => String(d).startsWith(isoKey + '|') || d === isoKey);
-  if (existIdx >= 0) {
-    targetDb.historicoDates[existIdx] = entry;
-    return;
-  }
-  const hIdx = targetDb.historicoDates.findIndex((d) => String(d).startsWith('H:'));
-  if (hIdx >= 0) targetDb.historicoDates.splice(hIdx + 1, 0, entry);
-  else targetDb.historicoDates.unshift(entry);
+  if (existIdx >= 0) targetDb.historicoDates[existIdx] = entry;
+  else targetDb.historicoDates.push(entry);
+  normalizeHistoricoDates(targetDb);
 }
 
-function saveHistorySnapshot(targetDb, { isoKey, refDate, kindLabel, fileName, summaryObj, consultantsObj }) {
+function saveHistorySnapshot(targetDb, { isoKey, refDate, kindLabel, fileName, summaryObj, consultantsObj, corbansList }) {
   if (!targetDb || !isoKey) return;
   if (!targetDb.histSnapshots || typeof targetDb.histSnapshots !== 'object') targetDb.histSnapshots = {};
+  const existing = targetDb.histSnapshots[isoKey];
   targetDb.histSnapshots[isoKey] = {
     isoKey,
     refDate,
@@ -24040,7 +24140,8 @@ function saveHistorySnapshot(targetDb, { isoKey, refDate, kindLabel, fileName, s
     savedBy: String(currentUser?.name || 'Usuário'),
     fileName: String(fileName || ''),
     summary: JSON.parse(JSON.stringify(summaryObj)),
-    consultantsReport: JSON.parse(JSON.stringify(consultantsObj || []))
+    consultantsReport: JSON.parse(JSON.stringify(consultantsObj || [])),
+    corbansProd: Array.isArray(corbansList) ? buildCompactCorbansProd(corbansList) : (existing?.corbansProd || [])
   };
   const keys = Object.keys(targetDb.histSnapshots).sort((a, b) => b.localeCompare(a));
   while (keys.length > 24) {
@@ -24049,7 +24150,84 @@ function saveHistorySnapshot(targetDb, { isoKey, refDate, kindLabel, fileName, s
   }
 }
 
+function getFilteredHistoricoDates() {
+  if (db?.historicoDates?.length) normalizeHistoricoDates(db);
+  const rawDates = (db?.historicoDates || []).filter((x) => !String(x).startsWith('H:')).slice(0, 60);
+  const dates = rawDates.filter((d) => {
+    const parts = String(d).split('|');
+    const isParcial = String(parts[1] || d).toLowerCase().includes('parcial');
+    const isFinal = !isParcial;
+    return (isParcial && histShowParciais) || (isFinal && histShowFinais);
+  });
+  return dates.length ? dates : rawDates;
+}
+
+function ensureValidSelectedHistDate(listDates) {
+  const list = Array.isArray(listDates) ? listDates : getFilteredHistoricoDates();
+  const values = list.map((d) => {
+    const parts = String(d).split('|');
+    return `${parts[0]}|${parts[1]}`;
+  }).filter((v) => v && v !== '|undefined');
+  if (!values.length) return selectedHistDate;
+  if (selectedHistDate && values.includes(selectedHistDate)) return selectedHistDate;
+  const curKind = String(db?.summary?.referenceKind || 'PARCIAL').toUpperCase();
+  const curMeta = formatHistoricoEntry(db?.summary?.referenceDate, curKind);
+  if (curMeta && values.includes(curMeta.isoKey)) {
+    selectedHistDate = curMeta.isoKey;
+    return selectedHistDate;
+  }
+  const firstWithSnap = values.find((v) => !!(db?.histSnapshots && db.histSnapshots[v]));
+  selectedHistDate = firstWithSnap || values[0];
+  return selectedHistDate;
+}
+
+function buildScopedSnapshotSummary(snap, consList) {
+  const list = Array.isArray(consList) ? consList : [];
+  if (!list.length) return snap.summary;
+  const sumF = (k) => list.reduce((s, c) => s + (Number(c[k]) || 0), 0);
+  const sumP = (k) => list.reduce((s, c) => s + (Number(c.prod?.[k]) || 0), 0);
+  return {
+    ...(snap.summary || {}),
+    totalBase: sumF('base'),
+    encarteirados: sumF('enc'),
+    transacionais: sumF('trans'),
+    encEncerrados: sumF('encerrados'),
+    encInativos: sumF('inativos'),
+    encAtivos: sumF('ativos'),
+    pontos0: sumF('pts0'),
+    pontos1a5: sumF('pts1a5'),
+    pontos6a9: sumF('pts6a9'),
+    pontos10mais: sumF('pts10'),
+    production: {
+      contasSemDep: sumP('contasSemDep'),
+      contasComDep: sumP('contasComDep'),
+      contasFolha: sumP('contasFolha'),
+      vinculoInss: sumP('vinculoInss'),
+      contaPj: sumP('contaPj'),
+      cestaServicos: sumP('cestaServicos'),
+      cartaoCredito: sumP('cartaoCredito'),
+      implantacaoChes: sumP('implantacaoChes'),
+      implantacaoLime: sumP('implantacaoLime'),
+      consignadoValor: sumP('consignado'),
+      limeValor: sumP('efetivacaoLime'),
+      parceladoValor: sumP('creditoParcelado'),
+      imobiliario: sumP('creditoImobiliario'),
+      consorcio: sumP('consorcio'),
+      microsseguro: sumP('microsseguro'),
+      vidaViva: sumP('vidaViva'),
+      superprotegido: sumP('superprotegido'),
+      seguroCartao: sumP('seguroCartao'),
+      residencial: sumP('residencial'),
+      dental: sumP('dental'),
+      sorteExpressa: sumP('sorteExpressa'),
+      token: sumP('token'),
+      mobilidade: sumP('mobilidade')
+    }
+  };
+}
+
 function resolveHistoricalReportData(vis) {
+  ensureValidSelectedHistDate(getFilteredHistoricoDates());
   const curKind = String(db?.summary?.referenceKind || 'PARCIAL').toUpperCase();
   const curMeta = formatHistoricoEntry(db?.summary?.referenceDate, curKind);
   const snap = db?.histSnapshots?.[selectedHistDate] || null;
@@ -24060,7 +24238,9 @@ function resolveHistoricalReportData(vis) {
       : (snap.consultantsReport || []);
     return {
       isSnapshot: true,
-      summary: snap.summary || vis.summary,
+      hasExactData: true,
+      histKey: selectedHistDate,
+      summary: vis?.isScoped ? buildScopedSnapshotSummary(snap, consList) : (snap.summary || vis.summary),
       consultantsReport: consList,
       refDate: snap.refDate || snap.summary?.referenceDate || '--',
       kindLabel: String(snap.kind || 'PARCIAL').toUpperCase()
@@ -24071,12 +24251,16 @@ function resolveHistoricalReportData(vis) {
   const selBr = selParts[0]?.match(/^(\d{4})-(\d{2})-(\d{2})$/)
     ? `${selParts[0].slice(8, 10)}/${selParts[0].slice(5, 7)}/${selParts[0].slice(0, 4)}`
     : '';
+  const isCurrentDate = !curMeta || !selectedHistDate || selectedHistDate === curMeta.isoKey;
   return {
     isSnapshot: false,
+    hasExactData: isCurrentDate,
+    missingLabel: isCurrentDate ? '' : `${selBr || selectedHistDate} - ${selKind}`,
+    histKey: '',
     summary: vis.summary,
     consultantsReport: vis.consultantsReport || [],
-    refDate: (selBr && curMeta && selectedHistDate === curMeta.isoKey) ? (vis.summary?.referenceDate || selBr) : (vis.summary?.referenceDate || '--'),
-    kindLabel: (curMeta && selectedHistDate === curMeta.isoKey) ? curKind : (selKind === 'FINAL' ? 'FINAL' : curKind)
+    refDate: vis.summary?.referenceDate || selBr || '--',
+    kindLabel: curKind
   };
 }
 
@@ -28324,14 +28508,10 @@ function renderRelatorios() {
   `;
 
   const renderHistDateFilterBar = () => {
-    const rawDates = (db.historicoDates || []).filter((x) => !x.startsWith('H:')).slice(0, 40);
-    const dates = rawDates.filter((d) => {
-      const parts = d.split('|');
-      const isParcial = String(parts[1] || d).toLowerCase().includes('parcial');
-      const isFinal = !isParcial;
-      return (isParcial && histShowParciais) || (isFinal && histShowFinais);
-    });
-    const listDates = dates.length ? dates : rawDates;
+    const listDates = getFilteredHistoricoDates();
+    ensureValidSelectedHistDate(listDates);
+    const curKind = String(db?.summary?.referenceKind || 'PARCIAL').toUpperCase();
+    const curMeta = formatHistoricoEntry(db?.summary?.referenceDate, curKind);
     const hdNow = resolveHistoricalReportData(vis);
     const kCls = hdNow.kindLabel === 'FINAL' ? 'ref-kind-final' : 'ref-kind-parcial';
     return `
@@ -28343,15 +28523,21 @@ function renderRelatorios() {
               const parts = d.split('|');
               const val = `${parts[0]}|${parts[1]}`;
               const hasSnap = !!(db.histSnapshots && db.histSnapshots[val]);
-              const lbl = `${parts[2] || d}${hasSnap ? ' ★' : ''}`;
+              const isCur = !!(curMeta && val === curMeta.isoKey);
+              const lbl = `${parts[2] || d}${hasSnap ? ' ★' : ''}${isCur ? ' · Atual' : ''}`;
               return `<option value="${val}" ${selectedHistDate === val ? 'selected' : ''}>${esc(lbl)}</option>`;
             }).join('')}
           </select>
-          <label style="cursor:pointer;"><input id="histChkParciais" type="checkbox" ${histShowParciais ? 'checked' : ''} onchange="histShowParciais=this.checked;render();" /> Parciais</label>
-          <label style="cursor:pointer;"><input id="histChkFinais" type="checkbox" ${histShowFinais ? 'checked' : ''} onchange="histShowFinais=this.checked;render();" /> Finais</label>
+          <label style="cursor:pointer;"><input id="histChkParciais" type="checkbox" ${histShowParciais ? 'checked' : ''} onchange="histShowParciais=this.checked;selectedHistDate='';ensureValidSelectedHistDate(getFilteredHistoricoDates());render();" /> Parciais</label>
+          <label style="cursor:pointer;"><input id="histChkFinais" type="checkbox" ${histShowFinais ? 'checked' : ''} onchange="histShowFinais=this.checked;selectedHistDate='';ensureValidSelectedHistDate(getFilteredHistoricoDates());render();" /> Finais</label>
           <span class="ref-kind-badge ${kCls}">${esc(hdNow.kindLabel)}</span>
           ${hdNow.isSnapshot ? '<span class="badge bg-primary-subtle text-primary-emphasis border"><i class="fa-solid fa-database me-1"></i>Snapshot histórico salvo</span>' : ''}
         </div>
+        ${!hdNow.hasExactData ? `
+          <div id="histMissingSnapWarn" class="px-3 py-2 border-top small" style="background:rgba(217,119,6,.10);color:#92400e;">
+            <i class="fa-solid fa-triangle-exclamation me-1"></i>Ainda não há planilha importada para <strong>${esc(hdNow.missingLabel)}</strong>. Exibindo a posição atual (<strong>${esc(hdNow.refDate)} · ${esc(hdNow.kindLabel)}</strong>). Importe o arquivo dessa data em Upload para consultar o histórico exato.
+          </div>
+        ` : ''}
       </div>
     `;
   };
@@ -28359,6 +28545,7 @@ function renderRelatorios() {
   if (reportView === 'historico') {
     const hd = resolveHistoricalReportData(vis);
     const s = hd.summary;
+    const histGridScope = hd.isSnapshot ? { histKey: hd.histKey, label: `Rede (${hd.refDate} · ${hd.kindLabel})` } : null;
     return backBar(`Índices e Produção (${hd.refDate})`) + renderHistDateFilterBar() + `
       <div class="row g-3 mb-3">
         <div class="col-6 col-md-3"><div class="mini-stat-card"><div class="mini-stat-val tabular-nums">${s.referenceDate}</div><div class="mini-stat-lbl">Data de Referência (${esc(hd.kindLabel)})</div></div></div>
@@ -28380,7 +28567,7 @@ function renderRelatorios() {
           </div>
         </div>
       </div>
-      <div class="mol-panel"><div class="mol-panel-head"><span>Produção (Produtos e serviços)</span></div><div class="mol-panel-body">${renderProducaoGrid(s.production)}</div></div>
+      <div class="mol-panel"><div class="mol-panel-head"><span>Produção (Produtos e serviços)</span></div><div class="mol-panel-body">${renderProducaoGrid(s.production, true, histGridScope)}</div></div>
     `;
   }
 
@@ -28414,7 +28601,7 @@ function renderRelatorios() {
                     </div>
                     <div class="col-lg-7">
                       <div class="section-title">Produtos e serviços</div>
-                      ${renderProducaoGrid(c.prod, true, { cons: c.sigla, label: c.name })}
+                      ${renderProducaoGrid(c.prod, true, { cons: c.sigla, label: c.name, ...(hd.isSnapshot ? { histKey: hd.histKey } : {}) })}
                     </div>
                   </div>
                 `}
@@ -29195,20 +29382,23 @@ function applyMappedRows(matrix, headerIdx, map, uploadType, detectedDate, fileN
           kindLabel,
           fileName,
           summaryObj: db.summary,
-          consultantsObj: db.consultantsReport
+          consultantsObj: db.consultantsReport,
+          corbansList: finalList
         });
       }
     } else {
       const snapSummary = buildSummarySnapshotFromList(finalList, refDate, kindLabel);
       const snapConsultants = buildConsultantsReportFromList(finalList, db.consultantsReport);
       if (histInfo) {
+        selectedHistDate = histInfo.isoKey;
         saveHistorySnapshot(db, {
           isoKey: histInfo.isoKey,
           refDate,
           kindLabel,
           fileName,
           summaryObj: snapSummary,
-          consultantsObj: snapConsultants
+          consultantsObj: snapConsultants,
+          corbansList: finalList
         });
       }
       window.SamMonthly?.syncDailyToLedger?.({ corbans: finalList, summary: { referenceDate: refDate }, monthlyReports: db.monthlyReports }, refDate);
@@ -30116,8 +30306,8 @@ bootstrapApp();
         navigator.serviceWorker.addEventListener('controllerchange', () => {
           if (!hadController) return;
           try {
-            if (!sessionStorage.getItem('sam_sw_reloaded_780')) {
-              sessionStorage.setItem('sam_sw_reloaded_780', '1');
+            if (!sessionStorage.getItem('sam_sw_reloaded_790')) {
+              sessionStorage.setItem('sam_sw_reloaded_790', '1');
               location.reload();
             }
           } catch {}
