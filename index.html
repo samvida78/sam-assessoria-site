@@ -5596,6 +5596,179 @@ button.prod-linha-link:hover .prod-link-ico {
   }
 }
 
+/* ==================== ACOMPANHAMENTO DE ATIVOS & ESTANCAMENTO (v8.0.3) ==================== */
+.ar-dash-title {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--mol-ink);
+}
+
+.ar-dash-pills {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+  gap: 6px;
+}
+
+.ar-dash-pill {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--mol-border);
+  background: var(--mol-surface-2);
+  color: var(--mol-ink);
+  font-size: 11px;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.12s ease;
+}
+
+.ar-dash-pill:hover { transform: translateY(-1px); border-color: var(--mol-gold-dark); }
+.ar-dash-pill.is-crit { background: rgba(190, 18, 60, 0.10); border-color: rgba(190, 18, 60, 0.35); color: #be123c; }
+.ar-dash-pill.is-warn2 { background: rgba(234, 88, 12, 0.10); border-color: rgba(234, 88, 12, 0.35); color: #c2410c; }
+.ar-dash-pill.is-warn1 { background: rgba(217, 119, 6, 0.10); border-color: rgba(217, 119, 6, 0.30); color: #b45309; }
+.ar-dash-pill.is-mes { background: rgba(37, 99, 235, 0.08); border-color: rgba(37, 99, 235, 0.28); color: #1d4ed8; }
+.ar-dash-pill.is-bloq { background: rgba(15, 23, 42, 0.07); border-color: rgba(71, 85, 105, 0.30); }
+
+[data-theme="dark"] .ar-dash-pill.is-crit { color: #fda4af; }
+[data-theme="dark"] .ar-dash-pill.is-warn2 { color: #fdba74; }
+[data-theme="dark"] .ar-dash-pill.is-warn1 { color: #fcd34d; }
+[data-theme="dark"] .ar-dash-pill.is-mes { color: #93c5fd; }
+
+.ar-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ar-kpi-card {
+  text-align: left;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--mol-border);
+  background: var(--mol-surface);
+  color: var(--mol-ink);
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.ar-kpi-card:hover { transform: translateY(-2px); border-color: var(--mol-gold-dark); }
+.ar-kpi-card.active {
+  border-color: var(--mol-gold-dark);
+  box-shadow: 0 0 0 2px rgba(212, 168, 83, 0.28);
+}
+
+.ar-kpi-card.is-crit { border-left: 4px solid #be123c; }
+.ar-kpi-card.is-warn2 { border-left: 4px solid #ea580c; }
+.ar-kpi-card.is-warn1 { border-left: 4px solid #d97706; }
+.ar-kpi-card.is-mes { border-left: 4px solid #2563eb; }
+.ar-kpi-card.is-zero { border-left: 4px solid #64748b; }
+.ar-kpi-card.is-total { border-left: 4px solid var(--mol-gold-dark); }
+
+.ar-kpi-title { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--mol-ink-muted); }
+.ar-kpi-icon { font-size: 13px; color: var(--mol-gold-dark); }
+.ar-kpi-card.is-crit .ar-kpi-icon { color: #be123c; }
+.ar-kpi-val { font-size: 24px; font-weight: 800; line-height: 1.15; margin-bottom: 2px; }
+.ar-kpi-sub { font-size: 10.5px; color: var(--mol-ink-muted); line-height: 1.25; }
+
+.ar-xray-box {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--mol-border);
+  background: var(--mol-surface);
+}
+
+.ar-xray-svg {
+  width: 100%;
+  height: 22px;
+  display: block;
+}
+
+.ar-xray-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--mol-ink-muted);
+}
+
+.ar-xray-leg-item { display: inline-flex; align-items: center; gap: 5px; }
+.ar-xray-dot { width: 9px; height: 9px; border-radius: 3px; display: inline-block; flex-shrink: 0; }
+
+.ar-campaign-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--mol-crimson-border);
+  background: linear-gradient(90deg, rgba(190, 18, 60, 0.07), rgba(212, 168, 83, 0.08));
+}
+
+.ar-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ar-search-group { flex: 1 1 220px; min-width: 180px; }
+.ar-filter-sel { flex: 0 1 165px; min-width: 125px; }
+
+.ar-sev-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+.ar-sev-crit { background: #be123c; color: #ffffff; }
+.ar-sev-warn2 { background: rgba(234, 88, 12, 0.16); color: #c2410c; border: 1px solid rgba(234, 88, 12, 0.4); }
+.ar-sev-warn1 { background: rgba(217, 119, 6, 0.16); color: #b45309; border: 1px solid rgba(217, 119, 6, 0.35); }
+.ar-sev-mes { background: rgba(37, 99, 235, 0.14); color: #1d4ed8; border: 1px solid rgba(37, 99, 235, 0.3); }
+.ar-sev-zero { background: rgba(100, 116, 139, 0.14); color: #475569; border: 1px solid rgba(100, 116, 139, 0.3); }
+.ar-sev-ok { background: rgba(5, 150, 105, 0.14); color: #059669; }
+.ar-sev-off { background: rgba(71, 85, 105, 0.14); color: #475569; }
+
+[data-theme="dark"] .ar-sev-warn2 { color: #fdba74; }
+[data-theme="dark"] .ar-sev-warn1 { color: #fcd34d; }
+[data-theme="dark"] .ar-sev-mes { color: #93c5fd; }
+[data-theme="dark"] .ar-sev-zero { color: #cbd5e1; }
+
+.ar-row-crit { background: rgba(190, 18, 60, 0.035); }
+.ar-row-warn2 { background: rgba(234, 88, 12, 0.03); }
+
+.ar-side-row {
+  padding: 6px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-bottom: 4px;
+  transition: background-color 0.12s ease;
+}
+.ar-side-row:hover, .ar-side-row.active { background: var(--mol-surface-2); }
+
+#arTableWrap,
+#arTableWrap .table-responsive {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+@media (max-width: 1199px) {
+  .ar-kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+  .ar-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ar-filter-sel { flex: 1 1 100%; }
+}
+
 </style>
 <style data-inline="mobile">
 /* ==========================================================================
@@ -24477,6 +24650,1532 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
 })(typeof window !== 'undefined' ? window : globalThis);
 
   </script>
+  <script data-inline="ativos-retention">
+(function (global) {
+  'use strict';
+
+  const BAND_META = {
+    critico_3m: {
+      key: 'critico_3m',
+      label: 'Crítico 3+ Meses',
+      shortLabel: '3+ Meses (≥90d)',
+      pillLabel: '🚨 3+ Meses',
+      badgeHtml: '<span class="ar-sev-pill ar-sev-crit"><i class="fa-solid fa-skull-crossbones me-1"></i>CRÍTICO 3+ MESES</span>',
+      colorHex: '#be123c',
+      btnClass: 'btn-danger',
+      actionLabel: 'Alerta 3+M',
+      desc: 'Parados a partir do 3º mês (risco de cancelamento definitivo — retorno imediato).'
+    },
+    alerta_2m: {
+      key: 'alerta_2m',
+      label: 'Pré-Crítico (2º–3º Mês)',
+      shortLabel: '60–89 dias',
+      pillLabel: '🟠 Pré-3º Mês',
+      badgeHtml: '<span class="ar-sev-pill ar-sev-warn2"><i class="fa-solid fa-fire me-1"></i>PRÉ-CRÍTICO 60–89d</span>',
+      colorHex: '#c2410c',
+      btnClass: 'btn-warning text-dark',
+      actionLabel: 'Prevenir 3M',
+      desc: 'Perto de completar 3 meses sem movimentação; ação preventiva imediata.'
+    },
+    sangria_1m: {
+      key: 'sangria_1m',
+      label: 'Sangria Recente (1–2 Meses)',
+      shortLabel: '31–59 dias',
+      pillLabel: '🟡 1–2 Meses',
+      badgeHtml: '<span class="ar-sev-pill ar-sev-warn1"><i class="fa-solid fa-clock-rotate-left me-1"></i>SANGRIA 1–2 MESES</span>',
+      colorHex: '#d97706',
+      btnClass: 'btn-outline-warning text-dark',
+      actionLabel: 'Reativar',
+      desc: 'Sem transacionar entre 31 e 59 dias.'
+    },
+    risco_mes: {
+      key: 'risco_mes',
+      label: 'Sem Trx no Mês',
+      shortLabel: '0–30 dias s/ Trx',
+      pillLabel: '⚡ Sem Trx Mês',
+      badgeHtml: '<span class="ar-sev-pill ar-sev-mes"><i class="fa-solid fa-bolt me-1"></i>SEM TRX NO MÊS</span>',
+      colorHex: '#2563eb',
+      btnClass: 'btn-outline-primary',
+      actionLabel: 'Reativar',
+      desc: 'Parados na competência atual; reativação rápida com 1 transação.'
+    },
+    ativo_risco_0pt: {
+      key: 'ativo_risco_0pt',
+      label: 'Ativos 0 Pts (Risco)',
+      shortLabel: 'Ativos c/ 0 pts',
+      pillLabel: '🛡️ Ativo 0 Pts',
+      badgeHtml: '<span class="ar-sev-pill ar-sev-zero"><i class="fa-solid fa-shield-halved me-1"></i>ATIVO 0 PTS</span>',
+      colorHex: '#64748b',
+      btnClass: 'btn-outline-secondary',
+      actionLabel: 'Engajar',
+      desc: 'Encarteirados ativos com transação, porém ainda sem pontuação de negócios no mês.'
+    },
+    ativo_saudavel: {
+      key: 'ativo_saudavel',
+      label: 'Ativos Saudáveis',
+      shortLabel: 'Ativos em dia',
+      pillLabel: '✅ Saudável',
+      badgeHtml: '<span class="ar-sev-pill ar-sev-ok">ATIVO</span>',
+      colorHex: '#059669',
+      btnClass: 'btn-success',
+      actionLabel: 'Contato',
+      desc: 'Em operação regular.'
+    },
+    encerrado: {
+      key: 'encerrado',
+      label: 'Encerrados',
+      shortLabel: 'Encerrados',
+      pillLabel: '⛔ Encerrado',
+      badgeHtml: '<span class="ar-sev-pill ar-sev-off">ENCERRADO</span>',
+      colorHex: '#475569',
+      btnClass: 'btn-secondary',
+      actionLabel: 'Ficha',
+      desc: 'Descredenciados.'
+    }
+  };
+
+  const MODE_META = {
+    alerta_critico_3m: {
+      id: 'alerta_critico_3m',
+      title: '🚨 Alerta Urgente 3+ Meses (Retorno Imediato)',
+      accent: '#be123c',
+      cardTitle: 'ALERTA URGENTE · RETORNO IMEDIATO',
+      badge: 'INATIVIDADE A PARTIR DO 3º MÊS'
+    },
+    preventivo_pre3m: {
+      id: 'preventivo_pre3m',
+      title: '🟠 Alerta Preventivo (Evitar 3º Mês / Bloqueio)',
+      accent: '#c2410c',
+      cardTitle: 'AVISO PREVENTIVO DE REATIVAÇÃO',
+      badge: 'RETA FINAL ANTES DO 3º MÊS'
+    },
+    reativacao_rapida: {
+      id: 'reativacao_rapida',
+      title: '💬 Reativação Imediata (Voltar a Ativo no Mês)',
+      accent: '#059669',
+      cardTitle: 'CONVITE DE REATIVAÇÃO EXPRESSO',
+      badge: 'VOLTE A OPERAR HOJE MESMO'
+    },
+    suporte_desbloqueio: {
+      id: 'suporte_desbloqueio',
+      title: '🔓 Regularização & Desbloqueio c/ Agência',
+      accent: '#1d4ed8',
+      cardTitle: 'SUPORTE PARA DESBLOQUEIO & RETORNO',
+      badge: 'ACOMPANHAMENTO SAM + AGÊNCIA'
+    }
+  };
+
+  const state = {
+    band: 'all',
+    tipo: 'ALL',
+    bloq: 'ALL',
+    cons: 'ALL',
+    ag: 'ALL',
+    search: '',
+    sort: 'critico',
+    page: 1,
+    pageSize: 25,
+    selected: new Set(),
+    batchSent: new Set(),
+    batchMode: 'auto',
+    batchPreset: 'critico_3m'
+  };
+
+  const INT_FMT = new Intl.NumberFormat('pt-BR');
+
+  function esc(val) {
+    return String(val ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function normTxt(s) {
+    return String(s || '')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .trim();
+  }
+
+  function notifyToast(title, message, variant = 'success') {
+    if (typeof global.showToast === 'function') global.showToast(title, message, variant);
+    else if (typeof global.toastMsg === 'function') global.toastMsg(title, message, variant);
+  }
+
+  function getVis() {
+    return typeof global.getVisibleData === 'function' ? global.getVisibleData() : null;
+  }
+
+  function getUser() {
+    return typeof global.getSamCurrentUser === 'function' ? global.getSamCurrentUser() : null;
+  }
+
+  function isGuest() {
+    const cu = getUser();
+    return typeof global.isGuestUser === 'function' ? !!global.isGuestUser(cu) : false;
+  }
+
+  function getSenderInfo() {
+    const cu = getUser();
+    const contactStr = typeof global.getEffectiveSenderContact === 'function'
+      ? String(global.getEffectiveSenderContact() || '').trim()
+      : '';
+    const parts = contactStr.split('·').map((s) => s.trim()).filter(Boolean);
+    const phoneMatch = contactStr.match(/(\(?\d{2}\)?\s*9?\s*\d{4}[-\s]?\d{4})/);
+    return {
+      name: String(cu?.name || parts[0] || 'Consultor SAM Assessoria').trim(),
+      role: String(cu?.role || 'Consultoria Bradesco Expresso').trim(),
+      phone: String(cu?.whatsapp || (phoneMatch ? phoneMatch[1] : '') || '').trim(),
+      contactLine: contactStr || String(cu?.name || 'SAM Assessoria e Treinamentos').trim()
+    };
+  }
+
+  function parseBrDate(str) {
+    const m = String(str || '').trim().match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+    if (!m) return null;
+    const d = Number(m[1]), mo = Number(m[2]) - 1, y = Number(m[3]);
+    const dt = new Date(y, mo, d);
+    if (dt.getFullYear() !== y || dt.getMonth() !== mo || dt.getDate() !== d) return null;
+    return dt;
+  }
+
+  function formatDurationLabel(days) {
+    if (days === null || days === undefined || Number.isNaN(days)) return 'Sem data';
+    if (days <= 0) return 'Hoje';
+    const months = Math.floor(days / 30);
+    const rem = days % 30;
+    if (months >= 1) return `${days}d (${months}m ${rem}d)`;
+    return `${days} dia${days === 1 ? '' : 's'}`;
+  }
+
+  function extractPhone(c) {
+    if (!c) return '';
+    if (global.SamCards?.extractBestPhone) {
+      const p = global.SamCards.extractBestPhone(c);
+      if (p) return p;
+    }
+    const candidates = [c.telResp, c.tel1, c.tel2, c.telOp, c.celCertif];
+    for (const raw of candidates) {
+      const s = String(raw || '').trim();
+      const d = s.replace(/\D/g, '');
+      if (d.length >= 8 && !/^0+$/.test(d)) return s;
+    }
+    return '';
+  }
+
+  function getLastDispatch(c) {
+    const logs = Array.isArray(c?.contatosLog) ? c.contatosLog : [];
+    for (const entry of logs) {
+      if (!entry) continue;
+      const tipo = String(entry.tipo || '').toUpperCase();
+      const txt = `${entry.resumo || ''} ${entry.obs || ''} ${entry.texto || ''}`;
+      if (tipo === 'REATIVACAO' || /reativa|alerta\s*3\+|retorno\s*imediato/i.test(txt)) {
+        return {
+          data: String(entry.data || '').trim(),
+          por: String(entry.por || '').trim(),
+          resumo: String(entry.resumo || entry.obs || 'Alerta enviado').trim()
+        };
+      }
+    }
+    return null;
+  }
+
+  function classifyCorban(c, refDateObj, agMap, consNameMap) {
+    const trx = Number(c?.trx) || 0;
+    const pts = Number(c?.pts) || 0;
+    const bloq = !!c?.bloqueado;
+    const isEncerrado = c?.status === 'ENCERRADO';
+    const isStopped = !isEncerrado && (c?.status === 'INATIVO' || trx <= 0 || bloq);
+
+    const ultDate = parseBrDate(c?.dataUltTrx);
+    const daysSince = ultDate && refDateObj
+      ? Math.max(0, Math.round((refDateObj.getTime() - ultDate.getTime()) / 86400000))
+      : null;
+    const monthsSince = daysSince === null ? null : Math.floor(daysSince / 30);
+
+    let band = 'ativo_saudavel';
+    if (isEncerrado) {
+      band = 'encerrado';
+    } else if (isStopped) {
+      if (daysSince !== null && daysSince >= 90) band = 'critico_3m';
+      else if (daysSince !== null && daysSince >= 60) band = 'alerta_2m';
+      else if (daysSince !== null && daysSince >= 31) band = 'sangria_1m';
+      else band = 'risco_mes';
+    } else if (c?.tipo === 'E' && c?.status === 'ATIVO' && !bloq && trx > 0 && pts <= 0) {
+      band = 'ativo_risco_0pt';
+    }
+
+    const severityRank = {
+      critico_3m: 5,
+      alerta_2m: 4,
+      sangria_1m: 3,
+      risco_mes: 2,
+      ativo_risco_0pt: 1,
+      ativo_saudavel: 0,
+      encerrado: -1
+    }[band] ?? 0;
+
+    const agCod = String(c?.ag || '').trim();
+    const agObj = agMap.get(agCod);
+    const nomeAg = String(c?.nomeAg || agObj?.nome || '').trim();
+    const consSig = String(c?.cons || '---').trim().toUpperCase();
+    const consNome = consNameMap.get(consSig) || consSig;
+    const phone = extractPhone(c);
+    const lastDispatch = getLastDispatch(c);
+
+    const recommendedMode = band === 'critico_3m'
+      ? 'alerta_critico_3m'
+      : (band === 'alerta_2m'
+        ? 'preventivo_pre3m'
+        : (bloq ? 'suporte_desbloqueio' : 'reativacao_rapida'));
+
+    return {
+      corban: c,
+      chave: String(c?.chave || '').trim(),
+      nome: String(c?.nome || '').trim(),
+      cnpj: String(c?.cnpj || '').trim(),
+      tipo: String(c?.tipo || 'E').trim(),
+      tipoPosto: String(c?.tipoPosto || '').trim(),
+      status: String(c?.status || '').trim(),
+      ag: agCod,
+      nomeAg,
+      reg: String(c?.reg || '').trim(),
+      cons: consSig,
+      consNome,
+      cidade: String(c?.cidade || '').trim(),
+      uf: String(c?.uf || '').trim(),
+      trx,
+      pts,
+      bloqueado: bloq,
+      isStopped,
+      dataUltTrx: String(c?.dataUltTrx || '').trim(),
+      daysSince,
+      monthsSince,
+      durationLabel: formatDurationLabel(daysSince),
+      band,
+      severityRank,
+      recommendedMode,
+      phone,
+      lastDispatch,
+      searchBlob: normTxt(`${c?.chave} ${c?.pacb} ${c?.nome} ${c?.cnpj} ${agCod} ${nomeAg} ${consSig} ${consNome} ${c?.cidade} ${c?.tipoPosto}`)
+    };
+  }
+
+  function computeMetrics(visInput) {
+    const vis = visInput || getVis();
+    if (!vis) return null;
+    const refDateStr = String(vis.summary?.referenceDate || '').trim();
+    const refDateObj = parseBrDate(refDateStr) || new Date();
+    const agMap = new Map((vis.agencias || []).map((a) => [String(a.cod || '').trim(), a]));
+    const consNameMap = new Map();
+    (vis.consultantsReport || []).forEach((cr) => {
+      if (cr?.sigla) consNameMap.set(String(cr.sigla).trim().toUpperCase(), String(cr.name || cr.sigla).trim());
+    });
+
+    const allItems = (vis.corbans || []).map((c) => classifyCorban(c, refDateObj, agMap, consNameMap));
+    const counts = {
+      totalBase: allItems.length,
+      critico_3m: 0,
+      alerta_2m: 0,
+      sangria_1m: 0,
+      risco_mes: 0,
+      ativo_risco_0pt: 0,
+      ativo_saudavel: 0,
+      encerrado: 0,
+      stoppedEnc: 0,
+      stoppedTrans: 0,
+      bloqueados: 0,
+      comTelefone: 0,
+      alertadosHoje: 0
+    };
+
+    const byConsMap = new Map();
+    const byAgMap = new Map();
+    const todayBr = new Date().toLocaleDateString('pt-BR');
+
+    for (const it of allItems) {
+      counts[it.band] = (counts[it.band] || 0) + 1;
+      if (it.isStopped) {
+        if (it.tipo === 'E') counts.stoppedEnc++;
+        else counts.stoppedTrans++;
+        if (it.bloqueado) counts.bloqueados++;
+        if (it.phone) counts.comTelefone++;
+        if (it.lastDispatch?.data?.startsWith(todayBr)) counts.alertadosHoje++;
+
+        const cKey = it.cons || '---';
+        if (!byConsMap.has(cKey)) {
+          byConsMap.set(cKey, { sigla: cKey, nome: it.consNome || cKey, total: 0, critico3m: 0, pre3m: 0, bloq: 0 });
+        }
+        const cAcc = byConsMap.get(cKey);
+        cAcc.total++;
+        if (it.band === 'critico_3m') cAcc.critico3m++;
+        if (it.band === 'alerta_2m') cAcc.pre3m++;
+        if (it.bloqueado) cAcc.bloq++;
+
+        const aKey = it.ag || '--';
+        if (!byAgMap.has(aKey)) {
+          byAgMap.set(aKey, { ag: aKey, nomeAg: it.nomeAg, total: 0, critico3m: 0, bloq: 0 });
+        }
+        const aAcc = byAgMap.get(aKey);
+        aAcc.total++;
+        if (it.band === 'critico_3m') aAcc.critico3m++;
+        if (it.bloqueado) aAcc.bloq++;
+      }
+    }
+
+    const totalStopped = counts.critico_3m + counts.alerta_2m + counts.sangria_1m + counts.risco_mes;
+    const totalCriticoPlusPre = counts.critico_3m + counts.alerta_2m;
+    const stoppedItems = allItems.filter((it) => it.isStopped);
+    const porConsultor = Array.from(byConsMap.values()).sort((a, b) => b.critico3m - a.critico3m || b.total - a.total);
+    const porAgencia = Array.from(byAgMap.values()).sort((a, b) => b.critico3m - a.critico3m || b.total - a.total);
+
+    return {
+      refDateStr,
+      counts,
+      totalStopped,
+      totalCriticoPlusPre,
+      allItems,
+      stoppedItems,
+      byChave: new Map(allItems.map((it) => [it.chave, it])),
+      porConsultor,
+      porAgencia
+    };
+  }
+
+  function setBandFilter(band = 'all') {
+    if (band === 'bloqueados') {
+      state.band = 'all';
+      state.bloq = 'BLOQ';
+    } else {
+      state.band = BAND_META[band] || band === 'all' ? band : 'all';
+      state.bloq = 'ALL';
+    }
+    state.tipo = 'ALL';
+    state.cons = 'ALL';
+    state.ag = 'ALL';
+    state.search = '';
+    state.page = 1;
+  }
+
+  function applyFilters(metrics) {
+    if (!metrics) return [];
+    const basePool = state.band === 'ativo_risco_0pt'
+      ? metrics.allItems.filter((it) => it.band === 'ativo_risco_0pt')
+      : metrics.stoppedItems.filter((it) => state.band === 'all' || it.band === state.band);
+
+    const q = normTxt(state.search);
+    const filtered = basePool.filter((it) => {
+      if (state.tipo !== 'ALL' && it.tipo !== state.tipo) return false;
+      if (state.bloq === 'BLOQ' && !it.bloqueado) return false;
+      if (state.bloq === 'LIVRE' && it.bloqueado) return false;
+      if (state.cons !== 'ALL' && it.cons !== state.cons) return false;
+      if (state.ag !== 'ALL' && it.ag !== state.ag) return false;
+      if (q && !it.searchBlob.includes(q)) return false;
+      return true;
+    });
+
+    filtered.sort((a, b) => {
+      if (state.sort === 'dias_desc') {
+        return (b.daysSince ?? -1) - (a.daysSince ?? -1) || b.severityRank - a.severityRank || a.nome.localeCompare(b.nome);
+      }
+      if (state.sort === 'nome_asc') {
+        return a.nome.localeCompare(b.nome);
+      }
+      if (state.sort === 'ag_asc') {
+        return String(a.ag).localeCompare(String(b.ag)) || b.severityRank - a.severityRank;
+      }
+      return b.severityRank - a.severityRank
+        || (b.daysSince ?? -1) - (a.daysSince ?? -1)
+        || (a.tipo === 'E' ? -1 : 1) - (b.tipo === 'E' ? -1 : 1)
+        || a.nome.localeCompare(b.nome);
+    });
+
+    return filtered;
+  }
+
+  // ==================== WIDGET DO PAINEL EXECUTIVO ====================
+  function renderDashboardWidget(vis) {
+    const m = computeMetrics(vis);
+    if (!m) return '';
+    const c = m.counts;
+    const stopRate = c.totalBase > 0 ? ((m.totalStopped / c.totalBase) * 100).toFixed(1).replace('.', ',') + '%' : '0%';
+    return `
+      <div class="ar-dash-widget mt-3 pt-3 border-top">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-1 mb-2">
+          <span class="ar-dash-title"><i class="fa-solid fa-heart-pulse text-danger me-1"></i>Radar de Sangria &amp; Inatividade</span>
+          <span class="badge bg-danger-subtle text-danger-emphasis font-monospace">${m.totalStopped} parados (${stopRate})</span>
+        </div>
+        <div class="ar-dash-pills mb-2">
+          <button type="button" class="ar-dash-pill is-crit" onclick="openAtivosReport('critico_3m')" title="Inativos há 3 meses ou mais (retorno imediato)">
+            <span>🚨 3+ Meses</span><strong>${c.critico_3m}</strong>
+          </button>
+          <button type="button" class="ar-dash-pill is-warn2" onclick="openAtivosReport('alerta_2m')" title="Entre 60 e 89 dias sem transacionar">
+            <span>🟠 2º–3º Mês</span><strong>${c.alerta_2m}</strong>
+          </button>
+          <button type="button" class="ar-dash-pill is-warn1" onclick="openAtivosReport('sangria_1m')" title="Entre 31 e 59 dias sem transacionar">
+            <span>🟡 1–2 Meses</span><strong>${c.sangria_1m}</strong>
+          </button>
+          <button type="button" class="ar-dash-pill is-mes" onclick="openAtivosReport('risco_mes')" title="Sem transações no período atual">
+            <span>⚡ Sem Trx Mês</span><strong>${c.risco_mes}</strong>
+          </button>
+          <button type="button" class="ar-dash-pill is-bloq" onclick="openAtivosReport('bloqueados')" title="Corbans atualmente bloqueados">
+            <span>🔒 Bloqueados</span><strong>${c.bloqueados}</strong>
+          </button>
+        </div>
+        <div class="d-flex flex-wrap gap-2 no-print">
+          <button id="dashOpenAtivosBtn" type="button" class="btn btn-sm btn-primary flex-grow-1 fw-bold" onclick="openAtivosReport('all')">
+            <i class="fa-solid fa-shield-heart me-1"></i>Relatório &amp; Reativação (${m.totalStopped})
+          </button>
+          <button id="dashAlert3mBtn" type="button" class="btn btn-sm btn-danger fw-bold" onclick="openAtivosReport('critico_3m')">
+            <i class="fa-solid fa-bell me-1"></i>Alertar 3+ Meses (${c.critico_3m})
+          </button>
+        </div>
+      </div>
+    `;
+  }
+
+  // ==================== RELATÓRIO COMPLETO ====================
+  function renderXraySvg(m) {
+    const total = Math.max(1, m.counts.totalBase);
+    const segs = [
+      { key: 'ativo_saudavel', label: 'Ativos Saudáveis', count: m.counts.ativo_saudavel, color: '#059669' },
+      { key: 'ativo_risco_0pt', label: 'Ativos 0 Pts', count: m.counts.ativo_risco_0pt, color: '#64748b' },
+      { key: 'risco_mes', label: 'Sem Trx Mês', count: m.counts.risco_mes, color: '#2563eb' },
+      { key: 'sangria_1m', label: '1–2 Meses', count: m.counts.sangria_1m, color: '#d97706' },
+      { key: 'alerta_2m', label: 'Pré-3º Mês', count: m.counts.alerta_2m, color: '#ea580c' },
+      { key: 'critico_3m', label: 'Crítico 3+ Meses', count: m.counts.critico_3m, color: '#be123c' },
+      { key: 'encerrado', label: 'Encerrados', count: m.counts.encerrado, color: '#334155' }
+    ].filter((s) => s.count > 0);
+
+    let curX = 0;
+    const W = 720;
+    const rects = segs.map((s) => {
+      const w = (s.count / total) * W;
+      const r = `<rect x="${curX.toFixed(2)}" y="0" width="${Math.max(2, w).toFixed(2)}" height="24" fill="${s.color}" rx="0"><title>${esc(s.label)}: ${s.count}</title></rect>`;
+      curX += w;
+      return r;
+    }).join('');
+
+    return `
+      <div class="ar-xray-box mb-3">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+          <div class="small fw-bold" style="color:var(--mol-ink);"><i class="fa-solid fa-stethoscope text-danger me-1"></i>Raio-X de Saúde e Sangria da Rede (Ref. ${esc(m.refDateStr || '--')} · ${m.counts.totalBase} Expressos)</div>
+          <div class="small text-muted">Encarteirados parados: <strong>${m.counts.stoppedEnc}</strong> · Transacionais s/ trx: <strong>${m.counts.stoppedTrans}</strong> · Bloqueados: <strong class="text-danger">${m.counts.bloqueados}</strong></div>
+        </div>
+        <svg viewBox="0 0 ${W} 24" class="ar-xray-svg" preserveAspectRatio="none" role="img" aria-label="Distribuição de ativos e inatividade da rede">
+          <clipPath id="arXrayClip"><rect x="0" y="0" width="${W}" height="24" rx="7"/></clipPath>
+          <g clip-path="url(#arXrayClip)">${rects}</g>
+        </svg>
+        <div class="ar-xray-legend">
+          ${segs.map((s) => `
+            <span class="ar-xray-leg-item">
+              <span class="ar-xray-dot" style="background:${s.color};"></span>
+              <span>${esc(s.label)}: <strong>${s.count}</strong> (${((s.count / total) * 100).toFixed(1).replace('.', ',')}%)</span>
+            </span>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  function renderKpiCardsHtml(m) {
+    const cards = [
+      { key: 'all', title: 'Total Sangria (Parados)', val: m.totalStopped, sub: `Enc. ${m.counts.stoppedEnc} · Trans. ${m.counts.stoppedTrans}`, cls: 'is-total', icon: 'fa-heart-crack' },
+      { key: 'critico_3m', title: 'Crítico 3+ Meses (≥90d)', val: m.counts.critico_3m, sub: 'Alerta urgente p/ retorno imediato', cls: 'is-crit', icon: 'fa-bell' },
+      { key: 'alerta_2m', title: 'Pré-Crítico (60–89d)', val: m.counts.alerta_2m, sub: 'Ação antes de completar 3 meses', cls: 'is-warn2', icon: 'fa-fire' },
+      { key: 'sangria_1m', title: 'Sangria 1–2 Meses', val: m.counts.sangria_1m, sub: '31 a 59 dias sem transação', cls: 'is-warn1', icon: 'fa-clock-rotate-left' },
+      { key: 'risco_mes', title: 'Sem Trx no Mês', val: m.counts.risco_mes, sub: 'Reativação rápida c/ 1 operação', cls: 'is-mes', icon: 'fa-bolt' },
+      { key: 'ativo_risco_0pt', title: 'Ativos c/ 0 Pontos', val: m.counts.ativo_risco_0pt, sub: 'Encarteirados sem negócios no mês', cls: 'is-zero', icon: 'fa-shield-halved' }
+    ];
+    return `
+      <div class="ar-kpi-grid mb-3">
+        ${cards.map((k) => `
+          <button type="button" class="ar-kpi-card ${k.cls} ${state.band === k.key ? 'active' : ''}" onclick="SamAtivos.selectBand('${k.key}')">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <span class="ar-kpi-title">${esc(k.title)}</span>
+              <i class="fa-solid ${k.icon} ar-kpi-icon"></i>
+            </div>
+            <div class="ar-kpi-val tabular-nums">${INT_FMT.format(k.val)}</div>
+            <div class="ar-kpi-sub">${esc(k.sub)}</div>
+          </button>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  function renderTableHtml(m, filtered) {
+    const pageSize = state.pageSize === 'TODOS' ? Math.max(1, filtered.length) : Math.max(1, Number(state.pageSize) || 25);
+    const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+    if (state.page > totalPages) state.page = totalPages;
+    if (state.page < 1) state.page = 1;
+    const startIdx = (state.page - 1) * pageSize;
+    const pageRows = filtered.slice(startIdx, startIdx + pageSize);
+    const guest = isGuest();
+    const allPageSelected = pageRows.length > 0 && pageRows.every((r) => state.selected.has(r.chave));
+
+    return `
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2 small">
+        <div class="d-flex align-items-center gap-2 flex-wrap">
+          <span class="fw-bold text-muted">${INT_FMT.format(filtered.length)} correspondente(s) encontrado(s)</span>
+          ${state.selected.size > 0 ? `
+            <span class="badge bg-primary font-monospace">${state.selected.size} selecionado(s)</span>
+            <button type="button" class="btn btn-xs btn-outline-secondary" onclick="SamAtivos.clearSelection()">Limpar seleção</button>
+          ` : ''}
+          ${state.cons !== 'ALL' ? `<span class="badge bg-info-subtle text-info-emphasis border">Cons. ${esc(state.cons)} <a href="#" class="ms-1 text-decoration-none" onclick="event.preventDefault();SamAtivos.setFilter('cons','ALL')">×</a></span>` : ''}
+          ${state.ag !== 'ALL' ? `<span class="badge bg-info-subtle text-info-emphasis border">Ag. ${esc(state.ag)} <a href="#" class="ms-1 text-decoration-none" onclick="event.preventDefault();SamAtivos.setFilter('ag','ALL')">×</a></span>` : ''}
+        </div>
+        <div class="d-flex align-items-center gap-2 no-print">
+          <span>Exibir</span>
+          <select class="form-select form-select-sm w-auto" onchange="SamAtivos.setFilter('pageSize', this.value)">
+            ${[15, 25, 50, 100, 'TODOS'].map((v) => `<option value="${v}" ${String(state.pageSize) === String(v) ? 'selected' : ''}>${v}</option>`).join('')}
+          </select>
+        </div>
+      </div>
+
+      ${pageRows.length === 0 ? `
+        <div class="p-4 text-center text-muted border rounded">
+          <i class="fa-solid fa-circle-check fa-2x text-success mb-2"></i>
+          <div class="fw-bold">Nenhum correspondente encontrado neste filtro.</div>
+          <div class="small">Tente limpar a busca ou selecionar outro nível de sangria.</div>
+        </div>
+      ` : `
+        <div class="table-responsive">
+          <table class="table table-sm table-hover align-middle ar-table mb-2">
+            <thead>
+              <tr>
+                <th style="width:28px;" class="no-print">
+                  <input type="checkbox" class="form-check-input" ${allPageSelected ? 'checked' : ''} onchange="SamAtivos.toggleSelectPage(this.checked)" title="Selecionar página atual" />
+                </th>
+                <th>Correspondente</th>
+                <th>Agência / Cons.</th>
+                <th>Diagnóstico &amp; Tempo Parado</th>
+                <th class="text-end no-print" style="min-width:165px;">Ação / Disparo</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${pageRows.map((it) => {
+                const bm = BAND_META[it.band] || BAND_META.risco_mes;
+                const rowCls = it.band === 'critico_3m' ? 'ar-row-crit' : (it.band === 'alerta_2m' ? 'ar-row-warn2' : '');
+                return `
+                  <tr class="${rowCls}">
+                    <td class="no-print">
+                      <input type="checkbox" class="form-check-input" ${state.selected.has(it.chave) ? 'checked' : ''} onchange="SamAtivos.toggleSelectOne('${esc(it.chave)}', this.checked)" />
+                    </td>
+                    <td>
+                      <div class="d-flex align-items-center gap-1 flex-wrap">
+                        <a href="#" class="fw-bold text-decoration-none mol-link" onclick="event.preventDefault();openCorban('${esc(it.chave)}')">${esc(it.nome)}</a>
+                        <span class="badge ${it.tipo === 'E' ? 'bg-primary-subtle text-primary-emphasis' : 'bg-secondary-subtle text-secondary-emphasis'}" style="font-size:10px;">${esc(it.tipo)}</span>
+                        ${it.tipoPosto ? `<span class="badge bg-light text-dark border" style="font-size:10px;">${esc(it.tipoPosto)}</span>` : ''}
+                      </div>
+                      <div class="small text-muted font-monospace">
+                        Chave ${esc(it.chave)}${it.cnpj ? ` · ${esc(it.cnpj)}` : ''}
+                      </div>
+                      <div class="small text-muted">${esc(it.cidade)}${it.uf ? '/' + esc(it.uf) : ''}${it.phone ? ` · <span class="text-success"><i class="fa-solid fa-phone me-1"></i>${esc(it.phone)}</span>` : ''}</div>
+                    </td>
+                    <td class="small">
+                      <div><a href="#" class="fw-semibold text-decoration-none mol-link" onclick="event.preventDefault();openAgency('${esc(it.ag)}')">Ag. ${esc(it.ag)}</a></div>
+                      ${it.nomeAg ? `<div class="text-muted text-truncate" style="max-width:170px;" title="${esc(it.nomeAg)}">${esc(it.nomeAg)}</div>` : ''}
+                      <span class="badge bg-light text-dark border mt-1 font-monospace">Cons. ${esc(it.cons)}</span>
+                    </td>
+                    <td>
+                      <div class="d-flex flex-wrap gap-1 align-items-center mb-1">
+                        ${bm.badgeHtml}
+                        ${it.bloqueado ? '<span class="badge bg-dark text-white" style="font-size:10px;"><i class="fa-solid fa-lock me-1"></i>BLOQUEADO</span>' : '<span class="badge bg-success-subtle text-success-emphasis border" style="font-size:10px;">Livre</span>'}
+                      </div>
+                      <div class="small">
+                        Últ. Trx: <strong class="font-monospace">${esc(it.dataUltTrx || '--')}</strong> ·
+                        <strong class="${it.band === 'critico_3m' ? 'text-danger' : ''}">${esc(it.durationLabel)}</strong>
+                      </div>
+                      ${it.lastDispatch ? `
+                        <div class="small text-success mt-1"><i class="fa-solid fa-check-double me-1"></i>Alertado ${esc(it.lastDispatch.data)}</div>
+                      ` : ''}
+                    </td>
+                    <td class="text-end no-print">
+                      <div class="d-inline-flex gap-1 flex-wrap justify-content-end">
+                        <button type="button" class="btn btn-xs ${bm.btnClass} fw-bold" onclick="SamAtivos.openDispatchModal('${esc(it.chave)}')" title="${guest ? 'Visualizar modelo de mensagem' : 'Disparar WhatsApp / Baixar Card PNG'}">
+                          <i class="${it.band === 'critico_3m' ? 'fa-solid fa-bell' : 'fa-brands fa-whatsapp'} me-1"></i>${esc(bm.actionLabel)}
+                        </button>
+                        <button type="button" class="btn btn-xs btn-outline-secondary" onclick="openCorban('${esc(it.chave)}')" title="Abrir ficha completa">
+                          <i class="fa-solid fa-id-card"></i>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 small pt-2 border-top no-print">
+          <span class="text-muted">Página <strong>${state.page}</strong> de <strong>${totalPages}</strong> (exibindo ${pageRows.length} de ${filtered.length})</span>
+          <div class="btn-group btn-group-sm">
+            <button type="button" class="btn btn-outline-secondary" ${state.page <= 1 ? 'disabled' : ''} onclick="SamAtivos.goPage(${state.page - 1})"><i class="fa-solid fa-chevron-left me-1"></i>Anterior</button>
+            <button type="button" class="btn btn-outline-secondary" ${state.page >= totalPages ? 'disabled' : ''} onclick="SamAtivos.goPage(${state.page + 1})">Próxima<i class="fa-solid fa-chevron-right ms-1"></i></button>
+          </div>
+        </div>
+      `}
+    `;
+  }
+
+  function renderSidePanelsHtml(m) {
+    const maxCons = Math.max(1, ...m.porConsultor.map((x) => x.total));
+    return `
+      <div class="mol-panel mb-3">
+        <div class="mol-panel-head">
+          <span><i class="fa-solid fa-user-tie me-2 text-primary"></i>Sangria por Consultor</span>
+          <span class="badge bg-light text-dark border">${m.porConsultor.length}</span>
+        </div>
+        <div class="mol-panel-body">
+          ${m.porConsultor.map((c) => `
+            <div class="ar-side-row ${state.cons === c.sigla ? 'active' : ''}" onclick="SamAtivos.setFilter('cons','${state.cons === c.sigla ? 'ALL' : esc(c.sigla)}')">
+              <div class="d-flex justify-content-between align-items-center small mb-1">
+                <span class="fw-semibold text-truncate">${esc(c.nome)} <span class="text-muted font-monospace">(${esc(c.sigla)})</span></span>
+                <span class="font-monospace">
+                  ${c.critico3m > 0 ? `<span class="badge bg-danger me-1" title="Críticos 3+ meses">${c.critico3m} 3+M</span>` : ''}
+                  <strong>${c.total}</strong>
+                </span>
+              </div>
+              <div class="viz-bar-track" style="height:5px;">
+                <div class="viz-bar-fill" style="width:${Math.round((c.total / maxCons) * 100)}%;background:${c.critico3m > 0 ? 'var(--mol-crimson)' : 'var(--mol-cobalt)'};"></div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+
+      <div class="mol-panel mb-0">
+        <div class="mol-panel-head">
+          <span><i class="fa-solid fa-building-columns me-2 text-primary"></i>Agências c/ Parados (${m.porAgencia.length})</span>
+        </div>
+        <div class="mol-panel-body" style="max-height:360px;overflow:auto;">
+          <table class="table table-xs mb-0">
+            <tbody>
+              ${m.porAgencia.slice(0, 35).map((a) => `
+                <tr class="${state.ag === a.ag ? 'table-active' : ''}" style="cursor:pointer;" onclick="SamAtivos.setFilter('ag','${state.ag === a.ag ? 'ALL' : esc(a.ag)}')">
+                  <td>
+                    <span class="fw-bold">Ag. ${esc(a.ag)}</span>
+                    ${a.nomeAg ? `<div class="small text-muted text-truncate" style="max-width:160px;">${esc(a.nomeAg)}</div>` : ''}
+                  </td>
+                  <td class="text-end text-nowrap">
+                    ${a.critico3m > 0 ? `<span class="badge bg-danger me-1">${a.critico3m} 3+M</span>` : ''}
+                    <strong class="font-monospace">${a.total}</strong>
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderReportPage(visInput) {
+    const m = computeMetrics(visInput);
+    if (!m) return '<div class="alert alert-warning">Dados da carteira ainda não carregados.</div>';
+    const filtered = applyFilters(m);
+    const consOpts = m.porConsultor.map((c) => `<option value="${esc(c.sigla)}" ${state.cons === c.sigla ? 'selected' : ''}>${esc(c.nome)} (${c.sigla}) — ${c.total}</option>`).join('');
+
+    return `
+      <div id="arReportRoot">
+        <div id="arKpiStrip">${renderKpiCardsHtml(m)}</div>
+
+        ${renderXraySvg(m)}
+
+        <div id="arCampaignBar" class="ar-campaign-bar mb-3 no-print">
+          <div class="small">
+            <div class="fw-bold" style="color:var(--mol-ink);"><i class="fa-solid fa-paper-plane text-danger me-1"></i>Central de Estancamento &amp; Disparo Rápido</div>
+            <div class="text-muted">Envie mensagens personalizadas no WhatsApp e baixe cards de retorno imediato para recuperar Expressos parados.</div>
+          </div>
+          <div class="d-flex flex-wrap gap-2">
+            <button id="arBatch3mBtn" type="button" class="btn btn-sm btn-danger fw-bold" ${m.counts.critico_3m === 0 ? 'disabled' : ''} onclick="SamAtivos.openBatchDispatchModal('critico_3m')">
+              <i class="fa-solid fa-bell me-1"></i>Disparo Urgente 3+ Meses (${m.counts.critico_3m})
+            </button>
+            <button id="arBatchSelBtn" type="button" class="btn btn-sm btn-success fw-bold" onclick="SamAtivos.openBatchDispatchModal('selected')">
+              <i class="fa-brands fa-whatsapp me-1"></i><span id="arBatchSelLbl">Disparo em Fila (${state.selected.size > 0 ? state.selected.size + ' sel.' : filtered.length})</span>
+            </button>
+            <button type="button" class="btn btn-sm btn-outline-secondary" onclick="SamAtivos.exportCsv()">
+              <i class="fa-solid fa-file-csv me-1"></i>Exportar CSV c/ Links WhatsApp
+            </button>
+          </div>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-lg-8">
+            <div class="mol-panel mb-0">
+              <div class="mol-panel-body">
+                <div class="ar-filter-bar mb-3 no-print">
+                  <div class="input-group input-group-sm ar-search-group">
+                    <span class="input-group-text"><i class="fa-solid fa-magnifying-glass"></i></span>
+                    <input id="arSearchInput" type="text" class="form-control" placeholder="Buscar chave, nome, CNPJ, agência, cidade..." value="${esc(state.search)}" oninput="SamAtivos.onSearchInput(this.value)" />
+                  </div>
+                  <select id="arBandSelect" class="form-select form-select-sm ar-filter-sel" onchange="SamAtivos.selectBand(this.value)">
+                    <option value="all" ${state.band === 'all' ? 'selected' : ''}>Todas as Faixas de Sangria (${m.totalStopped})</option>
+                    <option value="critico_3m" ${state.band === 'critico_3m' ? 'selected' : ''}>🚨 Crítico 3+ Meses (${m.counts.critico_3m})</option>
+                    <option value="alerta_2m" ${state.band === 'alerta_2m' ? 'selected' : ''}>🟠 Pré-Crítico 60–89d (${m.counts.alerta_2m})</option>
+                    <option value="sangria_1m" ${state.band === 'sangria_1m' ? 'selected' : ''}>🟡 Sangria 1–2 Meses (${m.counts.sangria_1m})</option>
+                    <option value="risco_mes" ${state.band === 'risco_mes' ? 'selected' : ''}>⚡ Sem Trx no Mês (${m.counts.risco_mes})</option>
+                    <option value="ativo_risco_0pt" ${state.band === 'ativo_risco_0pt' ? 'selected' : ''}>🛡️ Ativos c/ 0 Pts (${m.counts.ativo_risco_0pt})</option>
+                  </select>
+                  <select id="arTipoSelect" class="form-select form-select-sm ar-filter-sel" onchange="SamAtivos.setFilter('tipo', this.value)">
+                    <option value="ALL" ${state.tipo === 'ALL' ? 'selected' : ''}>Carteira: Todas (E + T)</option>
+                    <option value="E" ${state.tipo === 'E' ? 'selected' : ''}>Encarteirados (E)</option>
+                    <option value="T" ${state.tipo === 'T' ? 'selected' : ''}>Transacionais (T)</option>
+                  </select>
+                  <select id="arBloqSelect" class="form-select form-select-sm ar-filter-sel" onchange="SamAtivos.setFilter('bloq', this.value)">
+                    <option value="ALL" ${state.bloq === 'ALL' ? 'selected' : ''}>Bloqueio: Todos</option>
+                    <option value="BLOQ" ${state.bloq === 'BLOQ' ? 'selected' : ''}>Somente Bloqueados</option>
+                    <option value="LIVRE" ${state.bloq === 'LIVRE' ? 'selected' : ''}>Somente Livres</option>
+                  </select>
+                  <select id="arConsSelect" class="form-select form-select-sm ar-filter-sel" onchange="SamAtivos.setFilter('cons', this.value)">
+                    <option value="ALL" ${state.cons === 'ALL' ? 'selected' : ''}>Consultor: Todos</option>
+                    ${consOpts}
+                  </select>
+                  <select id="arSortSelect" class="form-select form-select-sm ar-filter-sel" onchange="SamAtivos.setFilter('sort', this.value)">
+                    <option value="critico" ${state.sort === 'critico' ? 'selected' : ''}>Ordenar: Mais Críticos</option>
+                    <option value="dias_desc" ${state.sort === 'dias_desc' ? 'selected' : ''}>Ordenar: Mais Tempo Parado</option>
+                    <option value="nome_asc" ${state.sort === 'nome_asc' ? 'selected' : ''}>Ordenar: Nome A–Z</option>
+                    <option value="ag_asc" ${state.sort === 'ag_asc' ? 'selected' : ''}>Ordenar: Agência</option>
+                  </select>
+                </div>
+
+                <div id="arTableWrap">${renderTableHtml(m, filtered)}</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4" id="arSidePanels">${renderSidePanelsHtml(m)}</div>
+        </div>
+      </div>
+    `;
+  }
+
+  function refreshTableOnly() {
+    const m = computeMetrics();
+    if (!m) return;
+    const filtered = applyFilters(m);
+    const kpiEl = document.getElementById('arKpiStrip');
+    const tblEl = document.getElementById('arTableWrap');
+    const sideEl = document.getElementById('arSidePanels');
+    const batchSelLbl = document.getElementById('arBatchSelLbl');
+    const bandSel = document.getElementById('arBandSelect');
+    const tipoSel = document.getElementById('arTipoSelect');
+    const bloqSel = document.getElementById('arBloqSelect');
+    const consSel = document.getElementById('arConsSelect');
+    if (kpiEl) kpiEl.innerHTML = renderKpiCardsHtml(m);
+    if (tblEl) tblEl.innerHTML = renderTableHtml(m, filtered);
+    if (sideEl) sideEl.innerHTML = renderSidePanelsHtml(m);
+    if (batchSelLbl) batchSelLbl.textContent = `Disparo em Fila (${state.selected.size > 0 ? state.selected.size + ' sel.' : filtered.length})`;
+    if (bandSel) bandSel.value = state.band;
+    if (tipoSel) tipoSel.value = state.tipo;
+    if (bloqSel) bloqSel.value = state.bloq;
+    if (consSel) consSel.value = state.cons;
+  }
+
+  function selectBand(band) {
+    state.band = BAND_META[band] || band === 'all' ? band : 'all';
+    state.page = 1;
+    refreshTableOnly();
+  }
+
+  function setFilter(key, val) {
+    state[key] = val;
+    if (key !== 'pageSize') state.page = 1;
+    else state.page = 1;
+    refreshTableOnly();
+  }
+
+  function onSearchInput(val) {
+    state.search = String(val || '');
+    state.page = 1;
+    refreshTableOnly();
+  }
+
+  function goPage(p) {
+    state.page = Math.max(1, Number(p) || 1);
+    refreshTableOnly();
+  }
+
+  function toggleSelectOne(chave, checked) {
+    const k = String(chave || '').trim();
+    if (!k) return;
+    if (checked) state.selected.add(k);
+    else state.selected.delete(k);
+    refreshTableOnly();
+  }
+
+  function toggleSelectPage(checked) {
+    const m = computeMetrics();
+    if (!m) return;
+    const filtered = applyFilters(m);
+    const pageSize = state.pageSize === 'TODOS' ? Math.max(1, filtered.length) : Math.max(1, Number(state.pageSize) || 25);
+    const startIdx = (state.page - 1) * pageSize;
+    const pageRows = filtered.slice(startIdx, startIdx + pageSize);
+    pageRows.forEach((r) => {
+      if (checked) state.selected.add(r.chave);
+      else state.selected.delete(r.chave);
+    });
+    refreshTableOnly();
+  }
+
+  function clearSelection() {
+    state.selected.clear();
+    refreshTableOnly();
+  }
+
+  // ==================== GERADOR DE MENSAGEM & CARD PNG ====================
+  function buildDispatchMessage(item, modeOverride) {
+    const mode = modeOverride && MODE_META[modeOverride] ? modeOverride : item.recommendedMode;
+    const sender = getSenderInfo();
+    const agTxt = `Ag. ${item.ag || '--'}${item.nomeAg ? ' - ' + item.nomeAg : ''}`;
+    const cnpjTxt = item.cnpj ? `\nCNPJ: ${item.cnpj}` : '';
+    const durTxt = item.daysSince !== null ? `${item.daysSince} dias (${item.durationLabel})` : 'no período atual';
+    const bloqObs = item.bloqueado
+      ? `\n\n🔒 *Situação Atual — Terminal Bloqueado:* Para voltar a transacionar imediatamente, acione a ${agTxt} ou me responda agora aqui para agilizarmos o desbloqueio junto à sua agência.`
+      : `\n\n✅ *Terminal Liberado:* Basta realizar *1 operação simples hoje* (recebimento de conta/boleto, depósito, saque ou consulta) para retirar o seu ponto da inatividade e manter o credenciamento ativo!`;
+
+    if (mode === 'alerta_critico_3m') {
+      return (
+        `🚨 *ALERTA URGENTE DE RETORNO IMEDIATO — BRADESCO EXPRESSO*\n` +
+        `Parceiro(a) *${item.nome}* (Chave *${item.chave}*)${cnpjTxt}\n` +
+        `${agTxt}\n\n` +
+        `Identificamos no acompanhamento da rede que o seu ponto está *sem movimentação desde ${item.dataUltTrx || '--'}* (há *${durTxt}* — *a partir do 3º mês sem transações*).\n\n` +
+        `⚠️ *Atenção Crítica:* Expressos que permanecem sem produção a partir do 3º mês entram em fila de *bloqueio automático e risco iminente de descredenciamento definitivo* pelo Bradesco.` +
+        bloqObs +
+        `\n\nResponda *VOLTAR HOJE* ou me chame agora para colocarmos sua loja em operação imediata.\n\n` +
+        `Atenciosamente,\n*${sender.contactLine}*`
+      );
+    }
+
+    if (mode === 'preventivo_pre3m') {
+      return (
+        `🟠 *AVISO PREVENTIVO — PROTEJA SEU BRADESCO EXPRESSO*\n` +
+        `Olá, equipe *${item.nome}* (Chave *${item.chave}*)${cnpjTxt}\n` +
+        `${agTxt}\n\n` +
+        `Verificamos que a última transação registrada foi em *${item.dataUltTrx || '--'}* (${durTxt}). Você está prestes a completar o *3º mês sem movimento*, quando o sistema passa a aplicar bloqueio preventivo e risco de cancelamento.` +
+        bloqObs +
+        `\n\nContamos com você para reativar seu ponto ainda esta semana!\n\n` +
+        `*${sender.contactLine}*`
+      );
+    }
+
+    if (mode === 'suporte_desbloqueio') {
+      return (
+        `🔓 *SUPORTE PARA REGULARIZAÇÃO E RETORNO — SAM ASSESSORIA*\n` +
+        `Olá, *${item.nome}* (Chave *${item.chave}*)${cnpjTxt}\n` +
+        `${agTxt}\n\n` +
+        `Constatamos que o seu Expresso encontra-se sem movimentação desde *${item.dataUltTrx || '--'}* (${durTxt})${item.bloqueado ? ' e com status *BLOQUEADO* no sistema' : ''}.\n\n` +
+        `📌 *Como destravar hoje:*\n` +
+        `1) Confirme se o equipamento/login do Expresso está respondendo;\n` +
+        `2) Em caso de bloqueio cadastral ou de limite, me envie um "OK" que intermediamos junto à ${agTxt};\n` +
+        `3) Assim que liberado, faça uma primeira transação no mesmo dia.\n\n` +
+        `Estou à disposição para ajudar!\n*${sender.contactLine}*`
+      );
+    }
+
+    if (item.band === 'ativo_risco_0pt') {
+      return (
+        `🛡️ *ATIVANDO PONTUAÇÃO DO MÊS — BRADESCO EXPRESSO*\n` +
+        `Olá, equipe *${item.nome}* (Chave *${item.chave}*)${cnpjTxt}\n\n` +
+        `Seu ponto já está ativo em transações neste período (${item.trx} trx), mas ainda está com *0 pontos* de negócios.\n\n` +
+        `💡 Uma abertura de conta, cesta de serviços, microsseguro ou contratação de crédito já coloca sua loja na vitrine de pontuação do mês e garante sua meta!\n\n` +
+        `Posso te apoiar com alguma oferta hoje?\n*${sender.contactLine}*`
+      );
+    }
+
+    return (
+      `💬 *VAMOS VOLTAR A ATIVO HOJE? — BRADESCO EXPRESSO*\n` +
+      `Olá, parceiro(a) *${item.nome}* (Chave *${item.chave}*)${cnpjTxt}\n` +
+      `${agTxt}\n\n` +
+      `Notamos que sua loja ainda não registrou movimentação no ciclo atual (última trx: *${item.dataUltTrx || '--'}* · ${durTxt}).\n\n` +
+      `Manter o Expresso ativo no mês evita perda de base, atrai clientes para a sua loja e protege seu cadastro contra bloqueios.` +
+      bloqObs +
+      `\n\nSe precisar de material, treinamento rápido ou apoio, conte comigo!\n*${sender.contactLine}*`
+    );
+  }
+
+  function wrapCanvasText(ctx, text, maxWidth) {
+    const words = String(text || '').split(/\s+/);
+    const lines = [];
+    let cur = '';
+    for (const w of words) {
+      const test = cur ? `${cur} ${w}` : w;
+      if (ctx.measureText(test).width > maxWidth && cur) {
+        lines.push(cur);
+        cur = w;
+      } else {
+        cur = test;
+      }
+    }
+    if (cur) lines.push(cur);
+    return lines;
+  }
+
+  function buildAlertCardCanvas(item, modeOverride) {
+    const mode = modeOverride && MODE_META[modeOverride] ? modeOverride : item.recommendedMode;
+    const mm = MODE_META[mode] || MODE_META.reativacao_rapida;
+    const sender = getSenderInfo();
+
+    const W = 1080, H = 1350;
+    const canvas = document.createElement('canvas');
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext('2d');
+
+    const grad = ctx.createLinearGradient(0, 0, W, H);
+    grad.addColorStop(0, '#090c13');
+    grad.addColorStop(0.55, mode === 'alerta_critico_3m' ? '#250b16' : '#111827');
+    grad.addColorStop(1, '#090c13');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, H);
+
+    // Top accent stripe
+    ctx.fillStyle = mm.accent;
+    ctx.fillRect(0, 0, W, 18);
+
+    // Header badge
+    ctx.fillStyle = mm.accent;
+    ctx.beginPath();
+    ctx.roundRect(64, 58, 560, 50, 25);
+    ctx.fill();
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '800 22px "Plus Jakarta Sans", Arial, sans-serif';
+    ctx.fillText(mm.badge, 92, 91);
+
+    ctx.fillStyle = '#f0cf82';
+    ctx.font = '700 26px "Plus Jakarta Sans", Arial, sans-serif';
+    ctx.fillText('SAM ASSESSORIA E TREINAMENTOS · BRADESCO EXPRESSO', 64, 152);
+
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '800 44px "Plus Jakarta Sans", Arial, sans-serif';
+    const titleLines = wrapCanvasText(ctx, mm.cardTitle, W - 128);
+    let y = 218;
+    titleLines.slice(0, 2).forEach((ln) => {
+      ctx.fillText(ln, 64, y);
+      y += 54;
+    });
+
+    // Store info panel
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.06)';
+    ctx.strokeStyle = 'rgba(240, 207, 130, 0.35)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.roundRect(64, y + 12, W - 128, 225, 22);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = '#f0cf82';
+    ctx.font = '700 21px "JetBrains Mono", monospace';
+    ctx.fillText(`CHAVE ${item.chave}${item.cnpj ? ' · CNPJ ' + item.cnpj : ''}`, 96, y + 60);
+
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '800 36px "Plus Jakarta Sans", Arial, sans-serif';
+    const storeLines = wrapCanvasText(ctx, item.nome || 'Correspondente Expresso', W - 192);
+    storeLines.slice(0, 2).forEach((ln, idx) => {
+      ctx.fillText(ln, 96, y + 112 + idx * 42);
+    });
+
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = '600 24px "Plus Jakarta Sans", Arial, sans-serif';
+    ctx.fillText(`Ag. ${item.ag || '--'}${item.nomeAg ? ' - ' + item.nomeAg : ''} · ${item.cidade || '--'}/${item.uf || '--'}`, 96, y + 205);
+
+    y += 268;
+
+    // 3 status metric tiles
+    const tileW = (W - 128 - 40) / 3;
+    const metrics = [
+      { lbl: 'ÚLTIMA TRANSAÇÃO', val: item.dataUltTrx || '--', col: '#ffffff' },
+      { lbl: 'TEMPO INATIVO', val: item.durationLabel, col: mode === 'alerta_critico_3m' ? '#fb7185' : '#fbbf24' },
+      { lbl: 'STATUS TERMINAL', val: item.bloqueado ? 'BLOQUEADO 🔒' : 'LIBERADO ✅', col: item.bloqueado ? '#f87171' : '#34d399' }
+    ];
+    metrics.forEach((mt, idx) => {
+      const tx = 64 + idx * (tileW + 20);
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.9)';
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+      ctx.beginPath();
+      ctx.roundRect(tx, y, tileW, 140, 18);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '700 18px "Plus Jakarta Sans", Arial, sans-serif';
+      ctx.fillText(mt.lbl, tx + 22, y + 44);
+      ctx.fillStyle = mt.col;
+      ctx.font = '800 28px "JetBrains Mono", monospace';
+      ctx.fillText(String(mt.val).slice(0, 16), tx + 22, y + 98);
+    });
+
+    y += 180;
+
+    // Action steps card
+    ctx.fillStyle = mode === 'alerta_critico_3m' ? 'rgba(190, 18, 60, 0.16)' : 'rgba(5, 150, 105, 0.14)';
+    ctx.strokeStyle = mm.accent;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.roundRect(64, y, W - 128, 360, 22);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '800 30px "Plus Jakarta Sans", Arial, sans-serif';
+    ctx.fillText(
+      mode === 'alerta_critico_3m'
+        ? 'PLANO DE RETORNO IMEDIATO (EVITE CANCELAMENTO):'
+        : 'COMO VOLTAR A FICAR ATIVO HOJE MESMO:',
+      96,
+      y + 56
+    );
+
+    const steps = item.bloqueado
+      ? [
+          `1. Responda este alerta ou contate a Ag. ${item.ag || '--'} para destravamento do ponto.`,
+          '2. Confira se usuário, senha e acesso ao terminal/tablet estão ativos.',
+          '3. Realize 1 operação logo após o desbloqueio para garantir status ATIVO.'
+        ]
+      : [
+          '1. Ligue o terminal/tablet Bradesco Expresso no balcão da sua loja agora.',
+          '2. Realize pelo menos 1 transação (boleto, fatura, saque ou recarga) hoje.',
+          '3. Conte com nossa consultoria para ofertar contas, cartões, seguros e crédito.'
+        ];
+
+    ctx.fillStyle = '#f1f5f9';
+    ctx.font = '600 25px "Plus Jakarta Sans", Arial, sans-serif';
+    let sy = y + 118;
+    steps.forEach((st) => {
+      const sLines = wrapCanvasText(ctx, st, W - 196);
+      sLines.forEach((ln) => {
+        ctx.fillText(ln, 96, sy);
+        sy += 34;
+      });
+      sy += 18;
+    });
+
+    // Footer bar (Consultor + WhatsApp)
+    ctx.fillStyle = '#e2c06e';
+    ctx.fillRect(0, H - 150, W, 150);
+    ctx.fillStyle = '#090c13';
+    ctx.font = '800 24px "Plus Jakarta Sans", Arial, sans-serif';
+    ctx.fillText('ATENDIMENTO DIRETO PARA REATIVAÇÃO', 64, H - 96);
+    ctx.font = '800 34px "Plus Jakarta Sans", Arial, sans-serif';
+    ctx.fillText(sender.contactLine.slice(0, 54), 64, H - 44);
+
+    return canvas;
+  }
+
+  function buildAlertCardDataUrl(chave, modeOverride) {
+    const m = computeMetrics();
+    const item = m?.byChave?.get(String(chave || '').trim());
+    if (!item) return '';
+    return buildAlertCardCanvas(item, modeOverride).toDataURL('image/png');
+  }
+
+  function downloadAlertCardPng(chave, modeOverride) {
+    const m = computeMetrics();
+    const item = m?.byChave?.get(String(chave || '').trim());
+    if (!item) return;
+    const url = buildAlertCardCanvas(item, modeOverride).toDataURL('image/png');
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `alerta-reativacao-${item.chave}-${modeOverride || item.recommendedMode}.png`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    notifyToast('Card PNG gerado', `Alerta visual salvo para ${item.nome} (${item.chave}).`, 'success');
+  }
+
+  // ==================== MODAL DE DISPARO INDIVIDUAL ====================
+  function closeDispatchModal() {
+    document.getElementById('arDispatchModalOverlay')?.remove();
+  }
+
+  function onDispatchModeChange(chave) {
+    const m = computeMetrics();
+    const item = m?.byChave?.get(String(chave || '').trim());
+    const sel = document.getElementById('arModeSelect');
+    const ta = document.getElementById('arMsgTextarea');
+    if (!item || !sel || !ta) return;
+    ta.value = buildDispatchMessage(item, sel.value);
+  }
+
+  function openDispatchModal(chave, presetMode) {
+    const m = computeMetrics();
+    const item = m?.byChave?.get(String(chave || '').trim());
+    if (!item) return;
+    closeDispatchModal();
+
+    const mode = presetMode && MODE_META[presetMode] ? presetMode : item.recommendedMode;
+    const mm = MODE_META[mode] || MODE_META.reativacao_rapida;
+    const msg = buildDispatchMessage(item, mode);
+    const sender = getSenderInfo();
+    const guest = isGuest();
+    const bm = BAND_META[item.band] || BAND_META.risco_mes;
+
+    const wrap = document.createElement('div');
+    wrap.id = 'arDispatchModalOverlay';
+    wrap.className = 'mr-alert-modal-backdrop';
+    wrap.innerHTML = `
+      <div class="mr-alert-modal" role="dialog" aria-modal="true" aria-labelledby="arModalTitle">
+        <div class="mr-alert-modal-head" style="border-top:4px solid ${mm.accent};">
+          <div>
+            <div class="small fw-bold text-uppercase" style="color:${mm.accent};letter-spacing:.05em;">Estancamento de Sangria · ${esc(bm.label)}</div>
+            <h5 id="arModalTitle" class="fw-bold mb-0">${esc(item.nome)} <span class="font-monospace text-muted fs-6">(${esc(item.chave)})</span></h5>
+            <div class="small text-muted">
+              ${item.cnpj ? `CNPJ ${esc(item.cnpj)} · ` : ''}Ag. ${esc(item.ag)}${item.nomeAg ? ' - ' + esc(item.nomeAg) : ''} · Cons. ${esc(item.cons)}
+            </div>
+          </div>
+          <button type="button" class="btn btn-sm btn-outline-secondary" onclick="SamAtivos.closeDispatchModal()" aria-label="Fechar"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <div class="mr-alert-modal-body">
+          <div class="row g-2 mb-3">
+            <div class="col-4">
+              <div class="mr-comp-cell">
+                <div class="mr-comp-lbl">Última Trx</div>
+                <div class="mr-comp-num fs-6">${esc(item.dataUltTrx || '--')}</div>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="mr-comp-cell">
+                <div class="mr-comp-lbl">Tempo Parado</div>
+                <div class="mr-comp-num fs-6" style="color:${mm.accent};">${esc(item.durationLabel)}</div>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="mr-comp-cell">
+                <div class="mr-comp-lbl">Terminal</div>
+                <div class="mr-comp-num fs-6">${item.bloqueado ? '<span class="text-danger">Bloqueado</span>' : '<span class="text-success">Livre</span>'}</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row g-2 mb-2">
+            <div class="col-12 col-md-7">
+              <label for="arModeSelect" class="form-label small fw-bold mb-1">Tipo de Campanha / Alerta</label>
+              <select id="arModeSelect" class="form-select form-select-sm" onchange="SamAtivos.onDispatchModeChange('${esc(item.chave)}')">
+                ${Object.values(MODE_META).map((opt) => `<option value="${opt.id}" ${mode === opt.id ? 'selected' : ''}>${esc(opt.title)}</option>`).join('')}
+              </select>
+            </div>
+            <div class="col-12 col-md-5">
+              <label for="arPhoneInput" class="form-label small fw-bold mb-1">WhatsApp Destino</label>
+              <input id="arPhoneInput" type="text" class="form-control form-control-sm font-monospace" placeholder="(XX) 9XXXX-XXXX (opcional)" value="${esc(item.phone)}" />
+            </div>
+          </div>
+
+          ${guest ? '' : `
+            <div class="form-check small mb-2">
+              <input id="arSavePhoneChk" type="checkbox" class="form-check-input" ${item.phone ? '' : 'checked'} />
+              <label for="arSavePhoneChk" class="form-check-label text-muted">Se informado, salvar telefone na ficha cadastral e registrar este disparo no histórico do correspondente</label>
+            </div>
+          `}
+
+          <label for="arMsgTextarea" class="form-label small fw-bold mb-1">Mensagem para WhatsApp (editável · assinatura ${esc(sender.name)}):</label>
+          <textarea id="arMsgTextarea" class="form-control form-control-sm font-monospace" rows="9">${esc(msg)}</textarea>
+        </div>
+
+        <div class="mr-alert-modal-foot">
+          <button type="button" class="btn btn-sm btn-outline-secondary" onclick="SamAtivos.copyModalMsg()"><i class="fa-regular fa-copy me-1"></i>Copiar Texto</button>
+          <button type="button" class="btn btn-sm btn-primary" onclick="SamAtivos.downloadAlertCardPng('${esc(item.chave)}', document.getElementById('arModeSelect')?.value)"><i class="fa-solid fa-image me-1"></i>Baixar Card PNG</button>
+          <button type="button" class="btn btn-sm btn-success fw-bold" onclick="SamAtivos.sendModalWhatsapp('${esc(item.chave)}')"><i class="fa-brands fa-whatsapp me-1"></i>Disparar no WhatsApp</button>
+        </div>
+      </div>
+    `;
+    wrap.addEventListener('click', (ev) => {
+      if (ev.target === wrap) closeDispatchModal();
+    });
+    document.body.appendChild(wrap);
+  }
+
+  function copyModalMsg() {
+    const ta = document.getElementById('arMsgTextarea');
+    if (!ta) return;
+    navigator.clipboard?.writeText?.(ta.value || '')
+      .then(() => notifyToast('Mensagem copiada', 'Pronta para colar no WhatsApp.', 'success'))
+      .catch(() => {});
+  }
+
+  async function recordDispatchLog(item, mode, phoneUsed, msgText) {
+    if (isGuest() || !item?.corban) return;
+    const cu = getUser();
+    const savePhone = !!document.getElementById('arSavePhoneChk')?.checked;
+    const cleanPhone = String(phoneUsed || '').trim();
+    if (savePhone && cleanPhone && cleanPhone.replace(/\D/g, '').length >= 8 && !item.corban.tel1) {
+      item.corban.tel1 = cleanPhone;
+    }
+    if (!Array.isArray(item.corban.contatosLog)) item.corban.contatosLog = [];
+    item.corban.contatosLog.unshift({
+      data: new Date().toLocaleString('pt-BR'),
+      tipo: 'REATIVACAO',
+      modo: mode,
+      por: String(cu?.name || 'Usuário'),
+      resumo: `${MODE_META[mode]?.title || 'Reativação'} (${item.durationLabel})`,
+      obs: String(msgText || '').slice(0, 180)
+    });
+    try { if (typeof global.saveDB === 'function') await global.saveDB(); } catch {}
+  }
+
+  async function sendModalWhatsapp(chave) {
+    const m = computeMetrics();
+    const item = m?.byChave?.get(String(chave || '').trim());
+    if (!item) return;
+    const ta = document.getElementById('arMsgTextarea');
+    const phoneInp = document.getElementById('arPhoneInput');
+    const modeSel = document.getElementById('arModeSelect');
+    const msg = ta ? ta.value : buildDispatchMessage(item, modeSel?.value);
+    const phone = phoneInp ? phoneInp.value : item.phone;
+    const mode = modeSel ? modeSel.value : item.recommendedMode;
+
+    const digits = String(phone || '').replace(/\D/g, '');
+    const waUrl = digits.length >= 8
+      ? `https://wa.me/${digits.startsWith('55') ? digits : '55' + digits}?text=${encodeURIComponent(msg)}`
+      : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+    if (typeof global.openExternalSafe === 'function') global.openExternalSafe(waUrl);
+    else global.open(waUrl, '_blank');
+
+    await recordDispatchLog(item, mode, phone, msg);
+    state.batchSent.add(item.chave);
+    refreshTableOnly();
+  }
+
+  // ==================== MODAL DE DISPARO EM FILA / CAMPANHA ====================
+  function getBatchQueueItems() {
+    const m = computeMetrics();
+    if (!m) return [];
+    if (state.batchPreset === 'critico_3m') {
+      const prevBand = state.band;
+      state.band = 'critico_3m';
+      const rows = applyFilters(m);
+      state.band = prevBand;
+      return rows;
+    }
+    if (state.selected.size > 0) {
+      return m.allItems.filter((it) => state.selected.has(it.chave))
+        .sort((a, b) => b.severityRank - a.severityRank || (b.daysSince ?? -1) - (a.daysSince ?? -1));
+    }
+    return applyFilters(m);
+  }
+
+  function closeBatchDispatchModal() {
+    document.getElementById('arBatchModalOverlay')?.remove();
+  }
+
+  function renderBatchModalInner() {
+    const box = document.getElementById('arBatchModalContent');
+    if (!box) return;
+    const queue = getBatchQueueItems();
+    const pendingCount = queue.filter((q) => !state.batchSent.has(q.chave)).length;
+    const sentCount = queue.length - pendingCount;
+    const isUrgent3m = state.batchPreset === 'critico_3m';
+
+    box.innerHTML = `
+      <div class="mr-alert-modal-head" style="border-top:4px solid ${isUrgent3m ? '#be123c' : '#059669'};">
+        <div>
+          <div class="small fw-bold text-uppercase" style="color:${isUrgent3m ? '#be123c' : '#059669'};letter-spacing:.05em;">
+            ${isUrgent3m ? 'Campanha Crítica · Retorno Imediato (3+ Meses)' : 'Fila de Disparo para Reativação de Ativos'}
+          </div>
+          <h5 class="fw-bold mb-0">${queue.length} correspondente(s) na fila</h5>
+          <div class="small text-muted">Enviados nesta sessão: <strong class="text-success">${sentCount}</strong> · Pendentes: <strong>${pendingCount}</strong></div>
+        </div>
+        <button type="button" class="btn btn-sm btn-outline-secondary" onclick="SamAtivos.closeBatchDispatchModal()" aria-label="Fechar"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <div class="mr-alert-modal-body">
+        <div class="row g-2 align-items-end mb-3">
+          <div class="col-12 col-md-7">
+            <label class="form-label small fw-bold mb-1">Modelo de Mensagem da Fila</label>
+            <select id="arBatchModeSel" class="form-select form-select-sm" onchange="SamAtivos.setBatchMode(this.value)">
+              <option value="auto" ${state.batchMode === 'auto' ? 'selected' : ''}>Automático conforme gravidade de cada ponto (Recomendado)</option>
+              ${Object.values(MODE_META).map((opt) => `<option value="${opt.id}" ${state.batchMode === opt.id ? 'selected' : ''}>${esc(opt.title)}</option>`).join('')}
+            </select>
+          </div>
+          <div class="col-12 col-md-5 d-flex gap-2">
+            <button type="button" class="btn btn-sm btn-success flex-grow-1 fw-bold" ${pendingCount === 0 ? 'disabled' : ''} onclick="SamAtivos.sendNextInBatch()">
+              <i class="fa-brands fa-whatsapp me-1"></i>Enviar Próximo Pendente
+            </button>
+          </div>
+        </div>
+
+        <div id="arBatchProgressWrap" class="d-none alert alert-info py-2 px-3 small mb-2"></div>
+
+        <div class="table-responsive" style="max-height:360px;overflow:auto;">
+          <table class="table table-sm table-hover align-middle mb-0">
+            <thead>
+              <tr>
+                <th>Correspondente</th>
+                <th>Tempo Parado</th>
+                <th class="text-end">Disparo</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${queue.slice(0, 120).map((it) => {
+                const sent = state.batchSent.has(it.chave);
+                return `
+                  <tr class="${sent ? 'table-success' : ''}">
+                    <td class="small">
+                      <div class="fw-bold">${esc(it.nome)} <span class="font-monospace text-muted">(${esc(it.chave)})</span></div>
+                      <div class="text-muted">Ag. ${esc(it.ag)} · Cons. ${esc(it.cons)} ${it.phone ? '· 📱 ' + esc(it.phone) : '· (sem fone)'}</div>
+                    </td>
+                    <td class="small">
+                      <span class="fw-bold ${it.band === 'critico_3m' ? 'text-danger' : ''}">${esc(it.durationLabel)}</span>
+                      <div class="text-muted">Últ: ${esc(it.dataUltTrx || '--')}</div>
+                    </td>
+                    <td class="text-end text-nowrap">
+                      <button type="button" class="btn btn-xs ${sent ? 'btn-outline-success' : 'btn-success'} fw-bold" onclick="SamAtivos.sendBatchRow('${esc(it.chave)}')">
+                        <i class="fa-brands fa-whatsapp me-1"></i>${sent ? 'Reenviar' : 'Enviar'}
+                      </button>
+                      <button type="button" class="btn btn-xs btn-outline-primary" onclick="SamAtivos.openDispatchModal('${esc(it.chave)}')" title="Editar antes de enviar">
+                        <i class="fa-solid fa-pen"></i>
+                      </button>
+                    </td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+          ${queue.length > 120 ? `<div class="small text-muted p-2">Mostrando os primeiros 120 de ${queue.length}. Use filtros/CSV para campanhas maiores.</div>` : ''}
+        </div>
+      </div>
+
+      <div class="mr-alert-modal-foot">
+        <button type="button" class="btn btn-sm btn-outline-secondary" onclick="SamAtivos.exportCsv(true)"><i class="fa-solid fa-file-csv me-1"></i>Exportar CSV da Fila</button>
+        <button type="button" class="btn btn-sm btn-primary" ${queue.length === 0 ? 'disabled' : ''} onclick="SamAtivos.downloadBatchCards()"><i class="fa-solid fa-images me-1"></i>Baixar Cards PNG (lote até 15)</button>
+      </div>
+    `;
+  }
+
+  function openBatchDispatchModal(preset = 'selected') {
+    state.batchPreset = preset === 'critico_3m' ? 'critico_3m' : 'selected';
+    if (preset === 'critico_3m') state.batchMode = 'alerta_critico_3m';
+    else if (!MODE_META[state.batchMode]) state.batchMode = 'auto';
+
+    closeBatchDispatchModal();
+    const wrap = document.createElement('div');
+    wrap.id = 'arBatchModalOverlay';
+    wrap.className = 'mr-alert-modal-backdrop';
+    wrap.innerHTML = '<div id="arBatchModalContent" class="mr-alert-modal" style="max-width:760px;" role="dialog" aria-modal="true"></div>';
+    wrap.addEventListener('click', (ev) => {
+      if (ev.target === wrap) closeBatchDispatchModal();
+    });
+    document.body.appendChild(wrap);
+    renderBatchModalInner();
+  }
+
+  function setBatchMode(val) {
+    state.batchMode = val || 'auto';
+  }
+
+  async function sendBatchRow(chave) {
+    const m = computeMetrics();
+    const item = m?.byChave?.get(String(chave || '').trim());
+    if (!item) return;
+    const mode = state.batchMode === 'auto' ? item.recommendedMode : state.batchMode;
+    const msg = buildDispatchMessage(item, mode);
+    const digits = String(item.phone || '').replace(/\D/g, '');
+    const waUrl = digits.length >= 8
+      ? `https://wa.me/${digits.startsWith('55') ? digits : '55' + digits}?text=${encodeURIComponent(msg)}`
+      : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+    if (typeof global.openExternalSafe === 'function') global.openExternalSafe(waUrl);
+    else global.open(waUrl, '_blank');
+
+    await recordDispatchLog(item, mode, item.phone, msg);
+    state.batchSent.add(item.chave);
+    renderBatchModalInner();
+    refreshTableOnly();
+  }
+
+  async function sendNextInBatch() {
+    const queue = getBatchQueueItems();
+    const nextItem = queue.find((q) => !state.batchSent.has(q.chave));
+    if (!nextItem) return;
+    await sendBatchRow(nextItem.chave);
+  }
+
+  async function downloadBatchCards() {
+    const queue = getBatchQueueItems().slice(0, 15);
+    if (!queue.length) return;
+    const prog = document.getElementById('arBatchProgressWrap');
+    if (prog) prog.classList.remove('d-none');
+    for (let i = 0; i < queue.length; i++) {
+      const it = queue[i];
+      const mode = state.batchMode === 'auto' ? it.recommendedMode : state.batchMode;
+      if (prog) prog.textContent = `Gerando card ${i + 1} de ${queue.length}: ${it.nome} (${it.chave})...`;
+      const url = buildAlertCardCanvas(it, mode).toDataURL('image/png');
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `alerta-${it.chave}-${mode}.png`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      await new Promise((r) => setTimeout(r, 180));
+    }
+    if (prog) prog.textContent = `Concluído: ${queue.length} card(s) PNG baixado(s).`;
+  }
+
+  function exportCsv(fromBatch = false) {
+    const m = computeMetrics();
+    if (!m) return;
+    const list = fromBatch ? getBatchQueueItems() : applyFilters(m);
+    const headers = ['Chave', 'Nome', 'CNPJ', 'Tipo', 'Tipo Posto', 'Agencia', 'Nome Agencia', 'Consultor', 'Cidade', 'UF', 'Status', 'Bloqueado', 'Ultima Trx', 'Dias Parado', 'Faixa Sangria', 'Telefone', 'Link WhatsApp'];
+    const q = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+    const rows = list.map((it) => {
+      const msg = buildDispatchMessage(it, it.recommendedMode);
+      const d = String(it.phone || '').replace(/\D/g, '');
+      const wa = d.length >= 8 ? `https://wa.me/${d.startsWith('55') ? d : '55' + d}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+      return [
+        it.chave, it.nome, it.cnpj, it.tipo, it.tipoPosto, it.ag, it.nomeAg,
+        it.cons, it.cidade, it.uf, it.status, it.bloqueado ? 'SIM' : 'NAO',
+        it.dataUltTrx, it.daysSince ?? '', BAND_META[it.band]?.label || it.band,
+        it.phone, wa
+      ].map(q).join(';');
+    });
+    const csv = '\uFEFF' + [headers.map(q).join(';'), ...rows].join('\r\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `sam-acompanhamento-ativos-${state.band}-${new Date().toISOString().slice(0, 10)}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    notifyToast('CSV exportado', `${list.length} registro(s) exportado(s) com links diretos de WhatsApp.`, 'success');
+  }
+
+  global.SamAtivos = {
+    BAND_META,
+    MODE_META,
+    computeMetrics,
+    setBandFilter,
+    selectBand,
+    setFilter,
+    onSearchInput,
+    goPage,
+    toggleSelectOne,
+    toggleSelectPage,
+    clearSelection,
+    renderDashboardWidget,
+    renderReportPage,
+    refreshTableOnly,
+    openDispatchModal,
+    closeDispatchModal,
+    onDispatchModeChange,
+    copyModalMsg,
+    sendModalWhatsapp,
+    downloadAlertCardPng,
+    buildAlertCardDataUrl,
+    buildDispatchMessage,
+    openBatchDispatchModal,
+    closeBatchDispatchModal,
+    setBatchMode,
+    sendBatchRow,
+    sendNextInBatch,
+    downloadBatchCards,
+    exportCsv
+  };
+})(window);
+
+  </script>
   <script data-inline="app">
 // ==================== DESKTOP STATE & AUTH ====================
 let db = null;
@@ -26422,7 +28121,8 @@ function getPageDisplayTitle() {
     historico: 'Índices e Produção',
     consultores: 'Consultores',
     analisecontas: 'Análise de Contas',
-    analisenegocios: 'Análise de Negócios'
+    analisenegocios: 'Análise de Negócios',
+    ativos_retencao: 'Ativos & Reativação'
   };
   const labels = {
     dashnova: 'Painel Executivo',
@@ -26563,6 +28263,12 @@ function navigate(page, extra) {
   if (page === 'pontos' && extra?.autoOpenCard) {
     setTimeout(() => openTierAutoCardModal(corbanFilters.tier || '6-9'), 70);
   }
+}
+
+function openAtivosReport(band = 'all') {
+  window.SamAtivos?.setBandFilter?.(band);
+  reportView = 'ativos_retencao';
+  navigate('relatorios', { keepReport: true });
 }
 
 function openAgency(cod, tab = 'detalhes') {
@@ -27141,6 +28847,7 @@ function renderDashnova() {
               <div class="col-4"><div class="p-2 rounded border" style="background:var(--mol-cobalt-soft);"><div style="font-size:10px;color:var(--mol-cobalt);">Atual (${s.activeComparison.currLabel})</div><div class="fs-5 fw-bold tabular-nums" style="color:var(--mol-cobalt);">${s.activeComparison.currVal}</div></div></div>
               <div class="col-4"><div class="p-2 rounded border ${s.activeComparison.diff >= 0 ? 'bg-success-subtle text-success-emphasis' : 'bg-danger-subtle text-danger-emphasis'}"><div style="font-size:10px;">Variação</div><div class="fs-5 fw-bold tabular-nums">${s.activeComparison.diff >= 0 ? '+' + s.activeComparison.diff : s.activeComparison.diff}</div></div></div>
             </div>
+            ${window.SamAtivos ? window.SamAtivos.renderDashboardWidget(vis) : ''}
           </div>
         </div>
 
@@ -29639,6 +31346,7 @@ function onReportSearchInput(val) {
 function renderRelatorios() {
   const vis = getVisibleData();
   if (reportView === 'hub') {
+    const ativosMetrics = window.SamAtivos ? window.SamAtivos.computeMetrics(vis) : null;
     return `
       <div class="exec-page-head">
         <div>
@@ -29716,6 +31424,25 @@ function renderRelatorios() {
             </div>
           </div>
         </div>
+        <div class="col-12">
+          <div class="report-launch-card" style="border-left:4px solid #be123c;" onclick="openAtivosReport('all')">
+            <div>
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <div class="launch-icon mb-0" style="background:rgba(190,18,60,.12);border-color:rgba(190,18,60,.30);color:#be123c;"><i class="fa-solid fa-heart-pulse"></i></div>
+                <span class="font-monospace" style="font-size:11px;font-weight:700;color:var(--mol-ink-subtle);">05</span>
+              </div>
+              <h5 class="fw-bold mb-1 mt-3" style="color:var(--mol-ink);">Acompanhamento de Ativos &amp; Estancamento de Sangria</h5>
+              <div class="small" style="color:var(--mol-ink-muted);">Identificação robusta de parados, bloqueados e inativos a partir do 3º mês — com disparo de alertas e cards de reativação imediata.</div>
+            </div>
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mt-3 pt-2 border-top small">
+              <div class="d-flex flex-wrap gap-2">
+                <span class="badge bg-warning text-dark font-monospace">${ativosMetrics ? ativosMetrics.totalStopped : 0} parados (sangria)</span>
+                <button type="button" class="btn btn-xs btn-danger fw-bold" onclick="event.stopPropagation();openAtivosReport('critico_3m')">🚨 ${ativosMetrics ? ativosMetrics.counts.critico_3m : 0} Críticos 3+ Meses</button>
+              </div>
+              <span class="fw-bold" style="color:var(--mol-gold-dark);">Estancar Sangria &amp; Disparar <i class="fa-solid fa-arrow-right ms-1"></i></span>
+            </div>
+          </div>
+        </div>
       </div>
     `;
   }
@@ -29772,6 +31499,11 @@ function renderRelatorios() {
       </div>
     `;
   };
+
+  if (reportView === 'ativos_retencao') {
+    return backBar('Acompanhamento de Ativos & Estancamento de Sangria', 'Retenção & Reativação de Expressos') +
+      (window.SamAtivos ? window.SamAtivos.renderReportPage(vis) : '<div class="alert alert-warning">Módulo de Ativos não carregado.</div>');
+  }
 
   if (reportView === 'historico') {
     const hd = resolveHistoricalReportData(vis);
@@ -31627,8 +33359,8 @@ bootstrapApp();
         navigator.serviceWorker.addEventListener('controllerchange', () => {
           if (!hadController) return;
           try {
-            if (!sessionStorage.getItem('sam_sw_reloaded_802')) {
-              sessionStorage.setItem('sam_sw_reloaded_802', '1');
+            if (!sessionStorage.getItem('sam_sw_reloaded_803')) {
+              sessionStorage.setItem('sam_sw_reloaded_803', '1');
               location.reload();
             }
           } catch {}
