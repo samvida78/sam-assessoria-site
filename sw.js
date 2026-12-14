@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sam-assessoria-v8.0.4';
+const CACHE_NAME = 'sam-assessoria-v8.0.5';
 const CORE_ASSETS = [
   './',
   './index.html',

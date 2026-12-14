@@ -5769,6 +5769,46 @@ button.prod-linha-link:hover .prod-link-ico {
   .ar-filter-sel { flex: 1 1 100%; }
 }
 
+/* ==================== TELEMETRIA & AUDITORIA DE ACESSOS (v8.0.5) ==================== */
+.tm-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.tm-kpi-card {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--mol-border);
+  background: var(--mol-surface-2);
+}
+
+.tm-kpi-card.is-ok { border-left: 4px solid #059669; }
+.tm-kpi-card.is-warn { border-left: 4px solid #dc2626; }
+.tm-kpi-card.is-guest { border-left: 4px solid #d97706; }
+
+.tm-kpi-lbl {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--mol-ink-muted);
+}
+
+.tm-kpi-val {
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+#tmAuditPanel .table-responsive {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+@media (max-width: 768px) {
+  .tm-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 </style>
 <style data-inline="mobile">
 /* ==========================================================================
@@ -26177,6 +26217,534 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
 })(window);
 
   </script>
+  <script data-inline="access-telemetry">
+(function (global) {
+  'use strict';
+
+  const SUPABASE_URL = 'https://wtyagtccbnkyqzxajdns.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_9IndBmLDIwrd9zqSc6Hs6w_v1uf5vgY';
+  const CLIENT_INFO = 'sam-assessoria-app-v7';
+  const FN_URL = `${SUPABASE_URL}/functions/v1/sam-access-telemetry`;
+  const REST_URL = `${SUPABASE_URL}/rest/v1/sam_access_logs`;
+  const TARGET_EMAIL = 'alan.multiplicador@gmail.com';
+  const INCLUDE_MASTER_KEY = 'sam_telemetry_include_master_v1';
+
+  const runtime = {
+    sessionId: '',
+    user: null,
+    loginAtMs: 0,
+    lastToolName: '',
+    lastToolAtMs: 0,
+    pendingTools: [],
+    recordedTools: [],
+    flushTimer: null,
+    listenersBound: false,
+    auditDays: 7,
+    auditLogs: [],
+    auditLoading: false,
+    auditError: '',
+    resendConfigured: null,
+    cachedUsers: []
+  };
+
+  function esc(val) {
+    return String(val ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function notifyToast(title, message, variant = 'success') {
+    if (typeof global.showToast === 'function') global.showToast(title, message, variant);
+    else if (typeof global.toastMsg === 'function') global.toastMsg(title, message, variant);
+  }
+
+  function isTelemetryNetworkDisabled() {
+    if (global.__SAM_DISABLE_CLOUD__ === true || global.__SAM_DISABLE_TELEMETRY__ === true) return true;
+    try {
+      const proto = String(global.location?.protocol || '');
+      const host = String(global.location?.hostname || '').toLowerCase();
+      if (proto === 'file:' || host === '127.0.0.1' || host === 'localhost') return true;
+      const sp = new URLSearchParams(global.location?.search || '');
+      if (sp.has('offline') || sp.has('nocloud')) return true;
+    } catch {}
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) return true;
+    return false;
+  }
+
+  function detectPlatform() {
+    if (global.molDesktop && !global.molDesktop.isWebPortal && !global.SamAndroidBridge) return 'Desktop';
+    if (global.SamAndroidBridge || /; wv\)/i.test(String(navigator?.userAgent || ''))) return 'Android';
+    return 'Web';
+  }
+
+  function isGuestAccount(user) {
+    if (!user) return false;
+    if (typeof global.isGuestUser === 'function') return !!global.isGuestUser(user);
+    return String(user.role || '').toLowerCase().includes('convidado') || user.readOnly === true;
+  }
+
+  function getIncludeMasterFlag() {
+    try {
+      return localStorage.getItem(INCLUDE_MASTER_KEY) === '1';
+    } catch {
+      return false;
+    }
+  }
+
+  function setIncludeMasterFlag(val) {
+    try {
+      localStorage.setItem(INCLUDE_MASTER_KEY, val ? '1' : '0');
+    } catch {}
+    notifyToast(
+      'Preferência salva',
+      val ? 'Seus próprios acessos Master também passarão a gerar e-mail.' : 'Disparos focados em Supervisores, Consultores e Convidados.',
+      'info'
+    );
+  }
+
+  function baseHeaders() {
+    return {
+      'Content-Type': 'application/json',
+      apikey: SUPABASE_KEY,
+      Authorization: `Bearer ${SUPABASE_KEY}`,
+      'x-client-info': CLIENT_INFO
+    };
+  }
+
+  async function postTelemetry(payload, useKeepalive = false) {
+    if (isTelemetryNetworkDisabled()) return { ok: true, skipped: 'offline_or_local_test' };
+    try {
+      const res = await fetch(FN_URL, {
+        method: 'POST',
+        headers: baseHeaders(),
+        body: JSON.stringify(payload),
+        keepalive: !!useKeepalive
+      });
+      return await res.json().catch(() => ({ ok: res.ok }));
+    } catch (err) {
+      return { ok: false, error: String(err) };
+    }
+  }
+
+  function fmtBrt(iso) {
+    if (!iso) return '--';
+    const dt = new Date(iso);
+    if (Number.isNaN(dt.getTime())) return '--';
+    try {
+      return new Intl.DateTimeFormat('pt-BR', {
+        timeZone: 'America/Sao_Paulo',
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+      }).format(dt);
+    } catch {
+      return dt.toLocaleString('pt-BR');
+    }
+  }
+
+  function fmtDuration(secInput) {
+    const s = Math.max(0, Math.round(Number(secInput) || 0));
+    if (s < 60) return `${s}s`;
+    const m = Math.floor(s / 60);
+    const remS = s % 60;
+    if (m < 60) return `${m}m ${remS}s`;
+    const h = Math.floor(m / 60);
+    const remM = m % 60;
+    return `${h}h ${remM}m`;
+  }
+
+  function bindLifecycleListeners() {
+    if (runtime.listenersBound || typeof window === 'undefined') return;
+    runtime.listenersBound = true;
+    window.addEventListener('pagehide', () => endSession('page_close'));
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden' && runtime.sessionId) {
+        flushActivity(true);
+      }
+    });
+  }
+
+  function startSession(user, accessType) {
+    if (!user) return;
+    bindLifecycleListeners();
+    if (runtime.sessionId) endSession('session_switch');
+
+    const nowMs = Date.now();
+    const sid = `sam_${nowMs}_${Math.random().toString(36).slice(2, 8)}`;
+    runtime.sessionId = sid;
+    runtime.user = user;
+    runtime.loginAtMs = nowMs;
+    runtime.lastToolName = 'Painel Executivo';
+    runtime.lastToolAtMs = nowMs;
+    runtime.pendingTools = [];
+    runtime.recordedTools = [{ name: 'Painel Executivo', at: new Date(nowMs).toISOString() }];
+
+    const guest = isGuestAccount(user);
+    const resolvedType = accessType || (guest ? 'Acesso Convidado (Somente Leitura)' : 'Login Padrão');
+    const platform = detectPlatform();
+
+    postTelemetry({
+      action: 'login',
+      sessionId: sid,
+      userId: String(user.id || ''),
+      userName: String(user.name || 'Usuário'),
+      userEmail: String(user.email || ''),
+      userLogin: String(user.login || ''),
+      userRole: String(user.role || 'Consultor'),
+      isGuest: guest,
+      accessType: resolvedType,
+      platform,
+      userAgent: String(navigator?.userAgent || ''),
+      tools: ['Painel Executivo'],
+      includeMaster: getIncludeMasterFlag()
+    }).catch(() => {});
+  }
+
+  function flushActivity(useKeepalive = false) {
+    if (runtime.flushTimer) {
+      clearTimeout(runtime.flushTimer);
+      runtime.flushTimer = null;
+    }
+    if (!runtime.sessionId || !runtime.pendingTools.length) return;
+    const batch = runtime.pendingTools.splice(0, runtime.pendingTools.length);
+    postTelemetry({
+      action: 'activity',
+      sessionId: runtime.sessionId,
+      tools: batch
+    }, useKeepalive).catch(() => {});
+  }
+
+  function trackTool(toolName) {
+    const clean = String(toolName || '').trim();
+    if (!clean) return;
+    const now = Date.now();
+    if (clean === runtime.lastToolName && now - runtime.lastToolAtMs < 1500) return;
+
+    runtime.lastToolName = clean;
+    runtime.lastToolAtMs = now;
+    const atIso = new Date(now).toISOString();
+    runtime.recordedTools.push({ name: clean, at: atIso });
+
+    if (!runtime.sessionId) return;
+    runtime.pendingTools.push({ name: clean, count: 1, lastAt: atIso });
+    if (!runtime.flushTimer) {
+      runtime.flushTimer = setTimeout(() => flushActivity(false), 20000);
+    }
+  }
+
+  function endSession(reason = 'logout') {
+    if (runtime.flushTimer) {
+      clearTimeout(runtime.flushTimer);
+      runtime.flushTimer = null;
+    }
+    if (!runtime.sessionId) return;
+    const sid = runtime.sessionId;
+    const batch = runtime.pendingTools.splice(0, runtime.pendingTools.length);
+    runtime.sessionId = '';
+    runtime.user = null;
+
+    postTelemetry({
+      action: 'session_end',
+      sessionId: sid,
+      reason,
+      tools: batch,
+      includeMaster: getIncludeMasterFlag()
+    }, true).catch(() => {});
+  }
+
+  function getTrackedTools() {
+    return runtime.recordedTools.slice();
+  }
+
+  // ==================== PAINEL MASTER DE AUDITORIA & E-MAIL ====================
+  function renderAdminAuditSection(usersList) {
+    if (Array.isArray(usersList)) runtime.cachedUsers = usersList.slice();
+    const includeMaster = getIncludeMasterFlag();
+    return `
+      <div id="tmAuditPanel" class="mol-panel mt-3">
+        <div class="mol-panel-head flex-wrap gap-2">
+          <div>
+            <span><i class="fa-solid fa-envelope-circle-check me-2 text-primary"></i>Monitoramento de Acessos &amp; Relatórios por E-mail</span>
+            <div class="small fw-normal text-muted">Auditoria automática de Supervisores, Consultores e Convidados · Destino: <strong class="font-monospace">${esc(TARGET_EMAIL)}</strong></div>
+          </div>
+          <div class="d-flex flex-wrap align-items-center gap-2 no-print">
+            <select id="tmPeriodSelect" class="form-select form-select-sm w-auto" onchange="SamTelemetry.setAuditDays(this.value)">
+              <option value="1" ${runtime.auditDays === 1 ? 'selected' : ''}>Hoje (24h)</option>
+              <option value="7" ${runtime.auditDays === 7 ? 'selected' : ''}>Últimos 7 dias</option>
+              <option value="30" ${runtime.auditDays === 30 ? 'selected' : ''}>Últimos 30 dias</option>
+            </select>
+            <button id="tmRefreshBtn" type="button" class="btn btn-sm btn-outline-secondary" onclick="SamTelemetry.refreshAuditPanel()">
+              <i class="fa-solid fa-rotate me-1"></i>Atualizar
+            </button>
+            <button id="tmTestEmailBtn" type="button" class="btn btn-sm btn-outline-primary" onclick="SamTelemetry.sendTestEmail()">
+              <i class="fa-solid fa-vial me-1"></i>E-mail de Teste
+            </button>
+            <button id="tmSendDigestBtn" type="button" class="btn btn-sm btn-success fw-bold" onclick="SamTelemetry.sendDigestReport()">
+              <i class="fa-solid fa-paper-plane me-1"></i>Enviar Relatório por E-mail
+            </button>
+          </div>
+        </div>
+
+        <div class="mol-panel-body">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 small">
+            <div id="tmResendStatusPill">
+              <span class="badge bg-secondary-subtle text-secondary-emphasis border"><i class="fa-solid fa-circle-notch fa-spin me-1"></i>Verificando servidor de e-mail...</span>
+            </div>
+            <label class="d-flex align-items-center gap-2 text-muted" style="cursor:pointer;">
+              <input id="tmIncludeMasterChk" type="checkbox" class="form-check-input mt-0" ${includeMaster ? 'checked' : ''} onchange="SamTelemetry.setIncludeMasterFlag(this.checked)" />
+              Incluir também meus próprios acessos Master nos disparos de e-mail
+            </label>
+          </div>
+
+          <div id="tmAuditBody">${renderAuditBodyHtml()}</div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderAuditBodyHtml() {
+    if (runtime.auditLoading) {
+      return '<div class="p-3 text-center small text-muted"><i class="fa-solid fa-spinner fa-spin me-2"></i>Carregando registros de acesso...</div>';
+    }
+    if (runtime.auditError) {
+      return `<div class="alert alert-warning py-2 px-3 small mb-0"><i class="fa-solid fa-triangle-exclamation me-1"></i>${esc(runtime.auditError)}</div>`;
+    }
+
+    const logs = runtime.auditLogs || [];
+    const users = runtime.cachedUsers || [];
+    const activeEmails = new Set(logs.map((r) => String(r.user_email || '').trim().toLowerCase()));
+    const teamUsers = users.filter((u) => u.active !== false && String(u.email || '').toLowerCase() !== TARGET_EMAIL);
+    const activeTeam = teamUsers.filter((u) => activeEmails.has(String(u.email || '').trim().toLowerCase()));
+    const inactiveTeam = teamUsers.filter((u) => !activeEmails.has(String(u.email || '').trim().toLowerCase()));
+    const guestCount = logs.filter((r) => r.is_guest).length;
+
+    return `
+      <div class="tm-kpi-grid mb-3">
+        <div class="tm-kpi-card">
+          <div class="tm-kpi-lbl">Total de Sessões (${runtime.auditDays}d)</div>
+          <div class="tm-kpi-val tabular-nums">${logs.length}</div>
+        </div>
+        <div class="tm-kpi-card is-ok">
+          <div class="tm-kpi-lbl">Equipe Que Acessou</div>
+          <div class="tm-kpi-val tabular-nums text-success">${activeTeam.length}</div>
+        </div>
+        <div class="tm-kpi-card is-warn">
+          <div class="tm-kpi-lbl">Sem Acesso no Período</div>
+          <div class="tm-kpi-val tabular-nums text-danger">${inactiveTeam.length}</div>
+        </div>
+        <div class="tm-kpi-card is-guest">
+          <div class="tm-kpi-lbl">Acessos Convidados</div>
+          <div class="tm-kpi-val tabular-nums">${guestCount}</div>
+        </div>
+      </div>
+
+      ${inactiveTeam.length > 0 ? `
+        <div class="alert alert-danger py-2 px-3 small mb-3">
+          <strong><i class="fa-solid fa-user-clock me-1"></i>Usuários que ainda NÃO acessaram nos últimos ${runtime.auditDays} dia(s):</strong>
+          <div class="mt-1">${inactiveTeam.map((u) => `<span class="badge bg-white text-danger border border-danger-subtle me-1 mb-1">${esc(u.name)} (${esc(u.role)})</span>`).join('')}</div>
+        </div>
+      ` : (teamUsers.length > 0 && logs.length > 0 ? `
+        <div class="alert alert-success py-2 px-3 small mb-3">
+          <i class="fa-solid fa-circle-check me-1"></i><strong>Toda a equipe cadastrada utilizou o sistema</strong> nos últimos ${runtime.auditDays} dia(s).
+        </div>
+      ` : '')}
+
+      ${logs.length === 0 ? `
+        <div class="p-3 text-center text-muted border rounded small">
+          Ainda não há sessões registradas neste período. Assim que um Supervisor, Consultor ou Convidado entrar no sistema, os dados (horário, IP, cidade, tipo de acesso e ferramentas exploradas) aparecerão aqui e serão enviados para <strong>${esc(TARGET_EMAIL)}</strong>.
+        </div>
+      ` : `
+        <div class="table-responsive">
+          <table class="table table-xs table-hover align-middle mb-0 tm-table">
+            <thead>
+              <tr>
+                <th>Horário (BRT)</th>
+                <th>Usuário / Perfil</th>
+                <th>Tipo &amp; Dispositivo</th>
+                <th>IP &amp; Localização</th>
+                <th>Tempo</th>
+                <th>Ferramentas Exploradas</th>
+                <th>E-mail</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${logs.map((r) => {
+                const tools = Array.isArray(r.tools_used) ? r.tools_used : [];
+                const loc = [r.geo_city, r.geo_region, r.geo_country].filter(Boolean).join(' / ') || '--';
+                return `
+                  <tr>
+                    <td class="font-monospace text-nowrap small">${esc(fmtBrt(r.login_at))}</td>
+                    <td class="small">
+                      <div class="fw-bold">${esc(r.user_name)}</div>
+                      <div class="text-muted">${esc(r.user_role)} · ${esc(r.user_email)}</div>
+                    </td>
+                    <td class="small">
+                      <span class="badge bg-light text-dark border">${esc(r.access_type)}</span>
+                      <div class="text-muted mt-1">${esc(r.device_label || r.platform)}</div>
+                    </td>
+                    <td class="small font-monospace">
+                      <div><strong>${esc(r.ip_address || '--')}</strong></div>
+                      <div class="text-muted" style="font-family:var(--mol-font-sans);">${esc(loc)}${r.geo_isp ? ' · ' + esc(r.geo_isp) : ''}</div>
+                    </td>
+                    <td class="small text-nowrap">${esc(fmtDuration(r.duration_sec))}</td>
+                    <td class="small" style="min-width:190px;">
+                      ${tools.length > 0
+                        ? tools.map((t) => `<span class="badge bg-primary-subtle text-primary-emphasis border me-1 mb-1">${esc(t.name)} (${t.count}x)</span>`).join('')
+                        : '<span class="text-muted">Painel inicial</span>'}
+                    </td>
+                    <td class="small text-nowrap">
+                      ${r.login_email_sent
+                        ? '<span class="badge bg-success-subtle text-success-emphasis">Enviado</span>'
+                        : `<span class="badge bg-secondary-subtle text-secondary-emphasis" title="${esc(r.email_status || '')}">${r.email_status === 'missing_resend_key' ? 'Sem chave Resend' : esc(r.email_status || '--')}</span>`}
+                    </td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+      `}
+    `;
+  }
+
+  function updateResendStatusBanner() {
+    const el = document.getElementById('tmResendStatusPill');
+    if (!el) return;
+    if (isTelemetryNetworkDisabled()) {
+      el.innerHTML = '<span class="badge bg-secondary-subtle text-secondary-emphasis border">Modo offline/local (?nocloud) — telemetria pausada nos testes</span>';
+      return;
+    }
+    if (runtime.resendConfigured === true) {
+      el.innerHTML = '<span class="badge bg-success-subtle text-success-emphasis border"><i class="fa-solid fa-circle-check me-1"></i>Disparo de e-mail ativo via Resend API</span>';
+    } else if (runtime.resendConfigured === false) {
+      el.innerHTML = `
+        <span class="badge bg-warning-subtle text-warning-emphasis border me-1"><i class="fa-solid fa-key me-1"></i>Aguardando chave RESEND_API_KEY no Supabase</span>
+        <a href="https://supabase.com/dashboard/project/wtyagtccbnkyqzxajdns/functions/secrets" target="_blank" rel="noopener" class="small fw-semibold text-decoration-none">Configurar no Cofre Supabase <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i></a>
+      `;
+    } else {
+      el.innerHTML = '<span class="badge bg-light text-dark border">Status não verificado</span>';
+    }
+  }
+
+  async function refreshAuditPanel() {
+    const bodyEl = document.getElementById('tmAuditBody');
+    if (!bodyEl) return;
+    if (isTelemetryNetworkDisabled()) {
+      runtime.auditLoading = false;
+      runtime.auditLogs = [];
+      runtime.auditError = '';
+      updateResendStatusBanner();
+      bodyEl.innerHTML = renderAuditBodyHtml();
+      return;
+    }
+
+    runtime.auditLoading = true;
+    runtime.auditError = '';
+    bodyEl.innerHTML = renderAuditBodyHtml();
+
+    const sinceIso = new Date(Date.now() - runtime.auditDays * 86400000).toISOString();
+    try {
+      const [logsRes, statusRes] = await Promise.all([
+        fetch(`${REST_URL}?select=*&login_at=gte.${encodeURIComponent(sinceIso)}&order=login_at.desc&limit=200`, {
+          headers: baseHeaders()
+        }),
+        postTelemetry({ action: 'status' })
+      ]);
+      if (logsRes.ok) {
+        runtime.auditLogs = await logsRes.json();
+      } else {
+        runtime.auditError = `Não foi possível carregar os logs (${logsRes.status}).`;
+      }
+      if (statusRes && typeof statusRes.resendConfigured === 'boolean') {
+        runtime.resendConfigured = statusRes.resendConfigured;
+      }
+    } catch (err) {
+      runtime.auditError = `Falha ao consultar auditoria: ${String(err)}`;
+    } finally {
+      runtime.auditLoading = false;
+      updateResendStatusBanner();
+      const target = document.getElementById('tmAuditBody');
+      if (target) target.innerHTML = renderAuditBodyHtml();
+    }
+  }
+
+  function setAuditDays(days) {
+    runtime.auditDays = Math.max(1, Math.min(90, Number(days) || 7));
+    refreshAuditPanel();
+  }
+
+  async function sendDigestReport() {
+    if (isTelemetryNetworkDisabled()) {
+      notifyToast('Modo local', 'Conecte online no portal para disparar o relatório por e-mail.', 'warning');
+      return;
+    }
+    const btn = document.getElementById('tmSendDigestBtn');
+    if (btn) btn.disabled = true;
+    try {
+      const res = await postTelemetry({ action: 'send_digest', days: runtime.auditDays });
+      if (typeof res.resendConfigured === 'boolean') {
+        runtime.resendConfigured = res.resendConfigured;
+        updateResendStatusBanner();
+      }
+      if (res.sent) {
+        notifyToast('Relatório enviado!', `Resumo de ${runtime.auditDays} dia(s) (${res.totalLogs || 0} acessos) enviado para ${TARGET_EMAIL}.`, 'success');
+      } else if (res.status === 'missing_resend_key') {
+        notifyToast('Falta configurar RESEND_API_KEY', 'Adicione a chave RESEND_API_KEY nos Secrets das Edge Functions do Supabase para habilitar o envio.', 'warning');
+      } else {
+        notifyToast('Não enviado', res.status || res.error || 'Erro ao enviar e-mail.', 'danger');
+      }
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  }
+
+  async function sendTestEmail() {
+    if (isTelemetryNetworkDisabled()) {
+      notifyToast('Modo local', 'Conecte online no portal para disparar o e-mail de teste.', 'warning');
+      return;
+    }
+    const btn = document.getElementById('tmTestEmailBtn');
+    if (btn) btn.disabled = true;
+    try {
+      const res = await postTelemetry({ action: 'test_email' });
+      if (typeof res.resendConfigured === 'boolean') {
+        runtime.resendConfigured = res.resendConfigured;
+        updateResendStatusBanner();
+      }
+      if (res.sent) {
+        notifyToast('E-mail de teste enviado!', `Confira a caixa de entrada de ${TARGET_EMAIL}.`, 'success');
+      } else if (res.status === 'missing_resend_key') {
+        notifyToast('Falta configurar RESEND_API_KEY', 'Cadastre RESEND_API_KEY nos Secrets do Supabase e clique novamente.', 'warning');
+      } else {
+        notifyToast('Falha no envio', res.status || res.error || 'Erro desconhecido.', 'danger');
+      }
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  }
+
+  global.SamTelemetry = {
+    TARGET_EMAIL,
+    startSession,
+    trackTool,
+    endSession,
+    flushActivity,
+    getTrackedTools,
+    renderAdminAuditSection,
+    refreshAuditPanel,
+    setAuditDays,
+    sendDigestReport,
+    sendTestEmail,
+    setIncludeMasterFlag
+  };
+})(window);
+
+  </script>
   <script data-inline="app">
 // ==================== DESKTOP STATE & AUTH ====================
 let db = null;
@@ -27778,7 +28346,7 @@ async function handleFirstAccessSubmit(e) {
   pendingFirstAccessUserId = null;
   currentUser = u;
   document.getElementById('firstAccessOverlay').classList.add('d-none');
-  enterAuthenticatedApp();
+  enterAuthenticatedApp('Primeiro Acesso (Nova Senha)');
 }
 
 function openChangePasswordModal() {
@@ -28078,6 +28646,7 @@ window.__handleAndroidBack = function () {
 };
 
 function logout() {
+  window.SamTelemetry?.endSession?.('logout');
   currentUser = null;
   pendingFirstAccessUserId = null;
   cardHubState.msg = null;
@@ -28100,7 +28669,7 @@ function logout() {
   document.getElementById('authOverlay').classList.remove('d-none');
 }
 
-function enterAuthenticatedApp() {
+function enterAuthenticatedApp(accessTypeLabel) {
   currentPage = 'dashnova';
   corbanFilters = { q: '', tipo: '', status: '', tier: '', trxBand: '', ag: '', cons: '', priorityOnly: false };
   syncActiveUserCardContact();
@@ -28110,6 +28679,7 @@ function enterAuthenticatedApp() {
   updateCloudSyncUi();
   window.SamCards?.applyBrandLogos?.();
   document.querySelectorAll('.mol-nav-link').forEach((el) => el.classList.toggle('active', el.dataset.page === 'dashnova'));
+  window.SamTelemetry?.startSession?.(currentUser, accessTypeLabel || (isGuestUser(currentUser) ? 'Acesso Convidado (Somente Leitura)' : 'Login Padrão'));
   render();
   window.scrollTo(0, 0);
   syncCloudNow({ silent: false }).catch(() => {});
@@ -28258,6 +28828,23 @@ function navigate(page, extra) {
   if (page === 'apoio' && extra?.topicId) {
     window.SamTraining?.openTopic?.(extra.topicId, false);
   }
+  const navToolNames = {
+    dashnova: 'Painel Executivo',
+    agencias: 'Agências',
+    pontos: 'Gestão de Corbans',
+    cards: 'Central de Cards (WhatsApp)',
+    relatorios: reportView === 'ativos_retencao' ? 'Relatórios · Ativos & Reativação' : 'Central de Relatórios',
+    upload: 'Upload & Backups',
+    user: 'Usuários e Acessos',
+    checkin: 'Check-in Prioritários',
+    checkin_op: 'Registros & Fotos',
+    sugestoes: 'Sugestões',
+    tratamento: 'Tratamento com Expressos',
+    apoio: extra?.topicId ? `Material de Apoio (${extra.topicId})` : 'Material de Apoio',
+    monthly_report: 'Oportunidades 6M & Corretor',
+    recursos: 'Recursos · Junho/25'
+  };
+  window.SamTelemetry?.trackTool?.(navToolNames[page] || page);
   document.querySelectorAll('.mol-nav-link').forEach((el) => el.classList.toggle('active', el.dataset.page === page));
   render();
   window.scrollTo(0, 0);
@@ -28269,6 +28856,7 @@ function navigate(page, extra) {
 function openAtivosReport(band = 'all') {
   window.SamAtivos?.setBandFilter?.(band);
   reportView = 'ativos_retencao';
+  window.SamTelemetry?.trackTool?.(`Relatórios · Ativos (${band})`);
   navigate('relatorios', { keepReport: true });
 }
 
@@ -28279,6 +28867,7 @@ function openAgency(cod, tab = 'detalhes') {
   agencyCorbansPage = 1;
   agencyCorbansFilter = '';
   currentPage = 'agencia_detail';
+  window.SamTelemetry?.trackTool?.(`Agência ${selectedAgencyCod}`);
   document.querySelectorAll('.mol-nav-link').forEach((el) => el.classList.toggle('active', el.dataset.page === 'agencias'));
   render();
   window.scrollTo(0, 0);
@@ -28292,6 +28881,7 @@ function openCorban(chave, tab = 'detalhes') {
   selectedCorbanChave = nextChave;
   corbanTab = tab;
   currentPage = 'corban_detail';
+  window.SamTelemetry?.trackTool?.(`Corban ${nextChave}`);
   document.querySelectorAll('.mol-nav-link').forEach((el) => el.classList.toggle('active', el.dataset.page === 'pontos'));
   render();
   window.scrollTo(0, 0);
@@ -28346,7 +28936,10 @@ function render() {
     setTimeout(() => drawStudioCanvas('hub'), 0);
   } else if (currentPage === 'relatorios') pageHtml = renderRelatorios();
   else if (currentPage === 'upload') pageHtml = renderUpload();
-  else if (currentPage === 'user') pageHtml = renderUsers();
+  else if (currentPage === 'user') {
+    pageHtml = renderUsers();
+    setTimeout(() => window.SamTelemetry?.refreshAuditPanel?.(), 40);
+  }
   else if (currentPage === 'user_edit') pageHtml = renderUserEdit();
   else if (currentPage === 'checkin') pageHtml = renderCheckin();
   else if (currentPage === 'checkin_op') pageHtml = window.SamOps ? window.SamOps.renderCheckinOp() : '';
@@ -32755,6 +33348,7 @@ function renderUsers() {
         </form>
       </div>
     </div>
+    ${window.SamTelemetry ? window.SamTelemetry.renderAdminAuditSection(db.users) : ''}
   `;
 }
 
@@ -33221,6 +33815,7 @@ function downloadBlob(content, name, mime) {
 
 async function exportScreenPdf() {
   if (guardGuestExport('Exportar Tela em PDF', { allowInCardsOrApoio: true })) return;
+  window.SamTelemetry?.trackTool?.(`Exportar PDF (${currentPage})`);
   if (window.molDesktop?.printToPdf) {
     const res = await window.molDesktop.printToPdf({ landscape: true, defaultName: `SAM-${currentPage}-${new Date().toISOString().slice(0, 10)}.pdf` });
     if (res?.androidPrintDialog) return;
@@ -33233,6 +33828,7 @@ async function exportScreenPdf() {
 
 function printCurrentScreen() {
   if (guardGuestExport('Imprimir Tela', { allowInCardsOrApoio: true })) return;
+  window.SamTelemetry?.trackTool?.(`Imprimir (${currentPage})`);
   if (window.molDesktop?.printWindow) window.molDesktop.printWindow();
   else window.print();
 }
@@ -33360,8 +33956,8 @@ bootstrapApp();
         navigator.serviceWorker.addEventListener('controllerchange', () => {
           if (!hadController) return;
           try {
-            if (!sessionStorage.getItem('sam_sw_reloaded_804')) {
-              sessionStorage.setItem('sam_sw_reloaded_804', '1');
+            if (!sessionStorage.getItem('sam_sw_reloaded_805')) {
+              sessionStorage.setItem('sam_sw_reloaded_805', '1');
               location.reload();
             }
           } catch {}
