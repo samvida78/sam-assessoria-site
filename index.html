@@ -24758,10 +24758,10 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     },
     suporte_desbloqueio: {
       id: 'suporte_desbloqueio',
-      title: '🔓 Regularização & Desbloqueio c/ Agência',
+      title: '🔎 Solicitar Análise de Reativação (Setor Bradesco Expresso)',
       accent: '#1d4ed8',
-      cardTitle: 'SUPORTE PARA DESBLOQUEIO & RETORNO',
-      badge: 'ACOMPANHAMENTO SAM + AGÊNCIA'
+      cardTitle: 'ANÁLISE DE REATIVAÇÃO DO PONTO',
+      badge: 'VERIFICAÇÃO JUNTO AO SETOR BRADESCO EXPRESSO'
     }
   };
 
@@ -25534,7 +25534,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     const cnpjTxt = item.cnpj ? `\nCNPJ: ${item.cnpj}` : '';
     const durTxt = item.daysSince !== null ? `${item.daysSince} dias (${item.durationLabel})` : 'no período atual';
     const bloqObs = item.bloqueado
-      ? `\n\n🔒 *Situação Atual — Terminal Bloqueado:* Para voltar a transacionar imediatamente, acione a ${agTxt} ou me responda agora aqui para agilizarmos o desbloqueio junto à sua agência.`
+      ? `\n\n🔒 *Situação Atual — Ponto Bloqueado:* Vale reforçar que o bloqueio e eventual desbloqueio *não são realizados pela agência*, mas sim de responsabilidade exclusiva do *setor Bradesco Expresso*, conforme análise do histórico operacional. Caso sua prestação de contas esteja em dia, *não exista débito em aberto no Expresso* nem qualquer pendência que desabone — e o ponto tenha parado apenas por opção própria —, podemos acionar a ${agTxt} para encaminhar uma *análise juntamente com o departamento responsável (Bradesco Expresso)* e verificar a *possibilidade de reativação* do seu ponto.`
       : `\n\n✅ *Terminal Liberado:* Basta realizar *1 operação simples hoje* (recebimento de conta/boleto, depósito, saque ou consulta) para retirar o seu ponto da inatividade e manter o credenciamento ativo!`;
 
     if (mode === 'alerta_critico_3m') {
@@ -25564,15 +25564,16 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
 
     if (mode === 'suporte_desbloqueio') {
       return (
-        `🔓 *SUPORTE PARA REGULARIZAÇÃO E RETORNO — SAM ASSESSORIA*\n` +
+        `🔎 *ANÁLISE PARA POSSÍVEL REATIVAÇÃO — SAM ASSESSORIA*\n` +
         `Olá, *${item.nome}* (Chave *${item.chave}*)${cnpjTxt}\n` +
         `${agTxt}\n\n` +
         `Constatamos que o seu Expresso encontra-se sem movimentação desde *${item.dataUltTrx || '--'}* (${durTxt})${item.bloqueado ? ' e com status *BLOQUEADO* no sistema' : ''}.\n\n` +
-        `📌 *Como destravar hoje:*\n` +
-        `1) Confirme se o equipamento/login do Expresso está respondendo;\n` +
-        `2) Em caso de bloqueio cadastral ou de limite, me envie um "OK" que intermediamos junto à ${agTxt};\n` +
-        `3) Assim que liberado, faça uma primeira transação no mesmo dia.\n\n` +
-        `Estou à disposição para ajudar!\n*${sender.contactLine}*`
+        `⚠️ *Esclarecimento importante:* A agência *não realiza nem garante desbloqueio* — a análise de bloqueio e eventual reativação é conduzida exclusivamente pelo *departamento responsável (setor Bradesco Expresso)*, estando condicionada à *ausência de débitos em aberto no Expresso*, prestação de contas em dia e regularidade cadastral.\n\n` +
+        `📌 *Próximos passos caso tenha parado apenas por opção própria e esteja tudo em dia:*\n` +
+        `1) Confirme que não há débitos ou pendências em aberto no Expresso;\n` +
+        `2) Me responda aqui para acionarmos a ${agTxt}, que encaminhará a solicitação de *análise junto ao setor Bradesco Expresso* para verificar a possibilidade de reativação;\n` +
+        `3) Havendo parecer favorável do setor e liberação do ponto, realizar uma primeira transação no mesmo dia.\n\n` +
+        `Estou à disposição para acompanhar essa análise com você!\n*${sender.contactLine}*`
       );
     }
 
@@ -25730,9 +25731,9 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
 
     const steps = item.bloqueado
       ? [
-          `1. Responda este alerta ou contate a Ag. ${item.ag || '--'} para destravamento do ponto.`,
-          '2. Confira se usuário, senha e acesso ao terminal/tablet estão ativos.',
-          '3. Realize 1 operação logo após o desbloqueio para garantir status ATIVO.'
+          `1. Confirme se a prestação de contas está em dia e sem débitos em aberto no Expresso.`,
+          `2. Acione a Ag. ${item.ag || '--'} para encaminhar análise junto ao setor Bradesco Expresso (responsável por avaliar possível reativação).`,
+          '3. Estando tudo regular e aprovado pelo setor, realize 1 operação no mesmo dia para retornar à base ATIVA.'
         ]
       : [
           '1. Ligue o terminal/tablet Bradesco Expresso no balcão da sua loja agora.',
@@ -25741,15 +25742,15 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
         ];
 
     ctx.fillStyle = '#f1f5f9';
-    ctx.font = '600 25px "Plus Jakarta Sans", Arial, sans-serif';
-    let sy = y + 118;
+    ctx.font = '600 23px "Plus Jakarta Sans", Arial, sans-serif';
+    let sy = y + 112;
     steps.forEach((st) => {
       const sLines = wrapCanvasText(ctx, st, W - 196);
       sLines.forEach((ln) => {
         ctx.fillText(ln, 96, sy);
-        sy += 34;
+        sy += 30;
       });
-      sy += 18;
+      sy += 14;
     });
 
     // Footer bar (Consultor + WhatsApp)
@@ -33359,8 +33360,8 @@ bootstrapApp();
         navigator.serviceWorker.addEventListener('controllerchange', () => {
           if (!hadController) return;
           try {
-            if (!sessionStorage.getItem('sam_sw_reloaded_803')) {
-              sessionStorage.setItem('sam_sw_reloaded_803', '1');
+            if (!sessionStorage.getItem('sam_sw_reloaded_804')) {
+              sessionStorage.setItem('sam_sw_reloaded_804', '1');
               location.reload();
             }
           } catch {}
