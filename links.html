@@ -311,6 +311,58 @@
       color: var(--muted);
     }
     .footer strong { color: var(--gold); }
+
+    /* Highlight CTA: Faça Parte Bradesco Expresso */
+    .cta-expresso {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 15px 16px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #cc092f 0%, #990623 100%);
+      border: 1.5px solid var(--gold);
+      box-shadow: 0 14px 32px rgba(204, 9, 47, 0.36);
+      color: #ffffff;
+      text-decoration: none;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .cta-expresso:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 38px rgba(204, 9, 47, 0.48);
+    }
+    .cta-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #060912;
+      background: var(--gold);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 5px;
+    }
+    .cta-expresso strong {
+      display: block;
+      font-size: 15px;
+      line-height: 1.25;
+      color: #ffffff;
+    }
+    .cta-expresso small {
+      display: block;
+      margin-top: 2px;
+      font-size: 12px;
+      color: #fde68a;
+      font-weight: 500;
+    }
+    .cta-arrow {
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--gold-bright);
+      flex-shrink: 0;
+    }
   </style>
 </head>
 <body>
@@ -325,6 +377,15 @@
       <h1>SAM Assessoria e Treinamentos</h1>
       <p>Toque na <strong>foto</strong> ou no botão <strong>WhatsApp</strong> do consultor abaixo para simular seu <strong>Consórcio Sem Juros</strong>, credenciar seu ponto <strong>Bradesco Expresso</strong> ou tirar dúvidas.</p>
     </header>
+
+    <a class="cta-expresso" href="https://www.samassessoria.com.br/faca-parte">
+      <div>
+        <span class="cta-badge">🏦 SEJA UM CORRESPONDENTE</span>
+        <strong>Faça parte você também — Bradesco Expresso</strong>
+        <small>Preencha o formulário oficial de credenciamento em 1 minuto</small>
+      </div>
+      <span class="cta-arrow">→</span>
+    </a>
 
     <div class="section-kicker">
       <span>1. Escolha o assunto (opcional)</span>
@@ -412,6 +473,10 @@
       <span>3. Acesso Rápido SAM Assessoria</span>
     </div>
     <nav class="quick-links">
+      <a class="quick-btn" href="https://www.samassessoria.com.br/faca-parte">
+        <span>📝 Formulário — Seja um Bradesco Expresso<small>Cadastre sua empresa em samassessoria.com.br/faca-parte</small></span>
+        <span class="quick-arrow">→</span>
+      </a>
       <a class="quick-btn" href="https://www.samassessoria.com.br/" target="_blank" rel="noopener noreferrer">
         <span>🌐 Portal &amp; Sistema SAM Assessoria<small>Acesse www.samassessoria.com.br</small></span>
         <span class="quick-arrow">→</span>
@@ -436,7 +501,7 @@
         cards.forEach((card) => {
           const phone = card.getAttribute('data-phone');
           const name = (card.querySelector('.member-name')?.textContent || '').split(' ')[0];
-          const text = 'Olá ' + name + '! ' + msg.replace(/^Olá!s*/i, '');
+          const text = 'Olá ' + name + '! ' + msg.replace(/^Olá!\s*/i, '');
           card.setAttribute('href', 'https://wa.me/' + phone + '?text=' + encodeURIComponent(text));
         });
       }
