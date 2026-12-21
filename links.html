@@ -312,56 +312,84 @@
     }
     .footer strong { color: var(--gold); }
 
-    /* Highlight CTA: Faça Parte Bradesco Expresso */
+    /* Highlight SUPER BANNER: CNPJ -> Bradesco Expresso */
+    @keyframes bannerPulse {
+      0%, 100% { box-shadow: 0 14px 36px rgba(217, 4, 41, 0.45), 0 0 0 0 rgba(246, 220, 147, 0.35); }
+      50% { box-shadow: 0 18px 44px rgba(217, 4, 41, 0.65), 0 0 0 5px rgba(246, 220, 147, 0.08); }
+    }
     .cta-expresso {
       margin-top: 16px;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 15px 16px;
-      border-radius: 18px;
-      background: linear-gradient(135deg, #cc092f 0%, #990623 100%);
-      border: 1.5px solid var(--gold);
-      box-shadow: 0 14px 32px rgba(204, 9, 47, 0.36);
+      flex-direction: column;
+      gap: 10px;
+      padding: 18px 18px 16px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #d90429 0%, #990623 55%, #660215 100%);
+      border: 2px solid #f6dc93;
       color: #ffffff;
       text-decoration: none;
-      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      animation: bannerPulse 2.8s ease-in-out infinite;
+      transition: transform 0.16s ease, filter 0.16s ease;
+    }
+    .cta-expresso::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 85% 15%, rgba(246, 220, 147, 0.25) 0%, transparent 50%);
+      pointer-events: none;
     }
     .cta-expresso:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 18px 38px rgba(204, 9, 47, 0.48);
+      transform: translateY(-2px);
+      filter: brightness(1.06);
     }
     .cta-badge {
       display: inline-block;
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
+      align-self: center;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
       color: #060912;
-      background: var(--gold);
-      padding: 2px 8px;
+      background: linear-gradient(135deg, #f6dc93, #e2c06e);
+      padding: 4px 12px;
       border-radius: 999px;
-      margin-bottom: 5px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
     }
     .cta-expresso strong {
       display: block;
-      font-size: 15px;
-      line-height: 1.25;
+      font-size: 18.5px;
+      font-weight: 900;
+      line-height: 1.18;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
       color: #ffffff;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
     }
     .cta-expresso small {
       display: block;
-      margin-top: 2px;
-      font-size: 12px;
-      color: #fde68a;
-      font-weight: 500;
+      font-size: 12.5px;
+      line-height: 1.38;
+      color: #fef3c7;
+      font-weight: 600;
     }
-    .cta-arrow {
-      font-size: 20px;
+    .cta-btn-inner {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 2px;
+      padding: 12px 16px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #f6dc93 0%, #e2c06e 100%);
+      color: #060912;
+      font-size: 13.5px;
       font-weight: 900;
-      color: var(--gold-bright);
-      flex-shrink: 0;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.32);
     }
   </style>
 </head>
@@ -379,12 +407,10 @@
     </header>
 
     <a class="cta-expresso" href="https://www.samassessoria.com.br/faca-parte">
-      <div>
-        <span class="cta-badge">🏦 SEJA UM CORRESPONDENTE</span>
-        <strong>Faça parte você também — Bradesco Expresso</strong>
-        <small>Preencha o formulário oficial de credenciamento em 1 minuto</small>
-      </div>
-      <span class="cta-arrow">→</span>
+      <span class="cta-badge">🔥 ATENÇÃO EMPRESÁRIO · TEM CNPJ?</span>
+      <strong>TORNE SUA LOJA UM BRADESCO EXPRESSO!</strong>
+      <small>Atraia clientes do banco todos os dias, aumente seu faturamento e ganhe por cada serviço realizado.</small>
+      <span class="cta-btn-inner">🏦 CADASTRAR MEU CNPJ AGORA (1 MIN) →</span>
     </a>
 
     <div class="section-kicker">
