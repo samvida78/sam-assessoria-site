@@ -10910,8 +10910,677 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     ctx.restore();
   }
 
+  function drawBadgeVectorIcon(ctx, type, cx, cy, r) {
+    ctx.save();
+    ctx.fillStyle = '#ffffff';
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
+    if (type === 'bolt') {
+      ctx.beginPath();
+      ctx.moveTo(cx + r * 0.14, cy - r * 0.80);
+      ctx.lineTo(cx - r * 0.56, cy + r * 0.10);
+      ctx.lineTo(cx - r * 0.04, cy + r * 0.10);
+      ctx.lineTo(cx - r * 0.18, cy + r * 0.80);
+      ctx.lineTo(cx + r * 0.58, cy - r * 0.14);
+      ctx.lineTo(cx + r * 0.06, cy - r * 0.14);
+      ctx.closePath();
+      ctx.fill();
+    } else if (type === 'bank') {
+      // Pediment triangle
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - r * 0.70);
+      ctx.lineTo(cx + r * 0.74, cy - r * 0.24);
+      ctx.lineTo(cx - r * 0.74, cy - r * 0.24);
+      ctx.closePath();
+      ctx.fill();
+      // 3 pillars
+      const pw = r * 0.22;
+      const py = cy - r * 0.14;
+      const ph = r * 0.62;
+      roundRectPath(ctx, cx - r * 0.56, py, pw, ph, 3);
+      ctx.fill();
+      roundRectPath(ctx, cx - pw / 2, py, pw, ph, 3);
+      ctx.fill();
+      roundRectPath(ctx, cx + r * 0.56 - pw, py, pw, ph, 3);
+      ctx.fill();
+      // Base steps
+      roundRectPath(ctx, cx - r * 0.74, cy + r * 0.52, r * 1.48, r * 0.20, 4);
+      ctx.fill();
+    } else if (type === 'shield') {
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - r * 0.74);
+      ctx.lineTo(cx + r * 0.64, cy - r * 0.44);
+      ctx.lineTo(cx + r * 0.54, cy + r * 0.14);
+      ctx.quadraticCurveTo(cx + r * 0.36, cy + r * 0.58, cx, cy + r * 0.78);
+      ctx.quadraticCurveTo(cx - r * 0.36, cy + r * 0.58, cx - r * 0.54, cy + r * 0.14);
+      ctx.lineTo(cx - r * 0.64, cy - r * 0.44);
+      ctx.closePath();
+      ctx.fill();
+      // Cutout check mark in subtle dark tint
+      ctx.strokeStyle = 'rgba(0,0,0,0.28)';
+      ctx.lineWidth = Math.max(4, r * 0.18);
+      ctx.beginPath();
+      ctx.moveTo(cx - r * 0.26, cy + r * 0.02);
+      ctx.lineTo(cx - r * 0.04, cy + r * 0.24);
+      ctx.lineTo(cx + r * 0.30, cy - r * 0.18);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function renderVibrantAlertTierCard(canvas, c, agObj, tierMeta, refDateStr, senderContact) {
+    if (!canvas) return null;
+    const W = 1080;
+    const H = 1620;
+    if (canvas.width !== W) canvas.width = W;
+    if (canvas.height !== H) canvas.height = H;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return null;
+
+    const isRed = tierMeta.tier === '6-9';
+    const pts = Math.max(0, Number(c?.pts) || 0);
+    const ptsStr = Number.isInteger(pts) ? String(pts) : pts.toFixed(1).replace('.', ',');
+    const filledBlocks = Math.min(10, Math.max(0, Math.floor(pts)));
+    const faltam = Math.max(0, 10 - filledBlocks);
+    const pctMeta = Math.min(100, Math.round((pts / 10) * 100));
+    const countdown = getMonthCountdown(refDateStr);
+    const nome = String(c?.nome || 'CORRESPONDENTE EXPRESSO').trim().toUpperCase();
+    const chave = String(c?.chave || '--').trim();
+    const agCod = String(c?.ag || '--').trim();
+    const agNome = agObj?.nome ? String(agObj.nome).trim() : '';
+
+    // 1. Vibrant Radiant Illuminated Background
+    const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+    if (isRed) {
+      bgGrad.addColorStop(0, '#6b0520');
+      bgGrad.addColorStop(0.45, '#d90429');
+      bgGrad.addColorStop(0.82, '#ff4d00');
+      bgGrad.addColorStop(1, '#7a061b');
+    } else {
+      bgGrad.addColorStop(0, '#023e8a');
+      bgGrad.addColorStop(0.46, '#0077b6');
+      bgGrad.addColorStop(0.84, '#00b4d8');
+      bgGrad.addColorStop(1, '#02306c');
+    }
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, W, H);
+
+    // Radiant spotlight glow behind hero zone
+    const spot = ctx.createRadialGradient(W * 0.5, 430, 40, W * 0.5, 430, 680);
+    if (isRed) {
+      spot.addColorStop(0, 'rgba(255, 226, 89, 0.42)');
+      spot.addColorStop(0.48, 'rgba(255, 136, 0, 0.18)');
+      spot.addColorStop(1, 'rgba(255, 77, 0, 0)');
+    } else {
+      spot.addColorStop(0, 'rgba(255, 238, 102, 0.36)');
+      spot.addColorStop(0.50, 'rgba(114, 239, 221, 0.22)');
+      spot.addColorStop(1, 'rgba(0, 180, 216, 0)');
+    }
+    ctx.fillStyle = spot;
+    ctx.fillRect(0, 0, W, H);
+
+    // Diagonal light sheen ribbons + luminous bokeh circles
+    ctx.save();
+    ctx.fillStyle = 'rgba(255,255,255,0.07)';
+    ctx.beginPath();
+    ctx.moveTo(W - 440, 0);
+    ctx.lineTo(W - 140, 0);
+    ctx.lineTo(W - 580, H);
+    ctx.lineTo(W - 860, H);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.fillStyle = 'rgba(255,255,255,0.05)';
+    ctx.beginPath();
+    ctx.moveTo(W - 90, 0);
+    ctx.lineTo(W + 40, 0);
+    ctx.lineTo(W - 360, H);
+    ctx.lineTo(W - 490, H);
+    ctx.closePath();
+    ctx.fill();
+
+    const bokehs = [
+      { x: 960, y: 120, r: 120, a: 0.08 },
+      { x: 110, y: 270, r: 95, a: 0.07 },
+      { x: 990, y: 660, r: 150, a: 0.07 },
+      { x: 90, y: 1120, r: 130, a: 0.06 },
+      { x: 950, y: 1360, r: 115, a: 0.08 }
+    ];
+    for (const b of bokehs) {
+      ctx.fillStyle = `rgba(255, 255, 255, ${b.a})`;
+      ctx.beginPath();
+      ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+
+    // Luminous top/bottom accent frame lines
+    const rimGrad = ctx.createLinearGradient(0, 0, W, 0);
+    if (isRed) {
+      rimGrad.addColorStop(0, '#ffd60a');
+      rimGrad.addColorStop(0.5, '#fff3a1');
+      rimGrad.addColorStop(1, '#ff9f1c');
+    } else {
+      rimGrad.addColorStop(0, '#ffe66d');
+      rimGrad.addColorStop(0.5, '#ffffff');
+      rimGrad.addColorStop(1, '#72efdd');
+    }
+    ctx.fillStyle = rimGrad;
+    ctx.fillRect(0, 0, W, 10);
+
+    // Subtle glowing inner border
+    ctx.save();
+    ctx.strokeStyle = isRed ? 'rgba(255, 230, 109, 0.50)' : 'rgba(255, 238, 120, 0.50)';
+    ctx.lineWidth = 4;
+    roundRectPath(ctx, 18, 18, W - 36, H - 36, 30);
+    ctx.stroke();
+    ctx.restore();
+
+    // 2. Top Header Bar (Y=38..112): White SAM Logo Pill + Neon Status Pill
+    const hLogoX = 46;
+    const hLogoY = 38;
+    const hLogoW = 194;
+    const hLogoH = 72;
+    ctx.save();
+    ctx.shadowColor = 'rgba(0,0,0,0.28)';
+    ctx.shadowBlur = 16;
+    ctx.shadowOffsetY = 5;
+    ctx.fillStyle = '#ffffff';
+    roundRectPath(ctx, hLogoX, hLogoY, hLogoW, hLogoH, 18);
+    ctx.fill();
+    ctx.restore();
+    ctx.strokeStyle = isRed ? '#ffd60a' : '#ffe66d';
+    ctx.lineWidth = 3;
+    roundRectPath(ctx, hLogoX, hLogoY, hLogoW, hLogoH, 18);
+    ctx.stroke();
+    if (!drawImageContained(ctx, logoFullImg, hLogoX, hLogoY, hLogoW, hLogoH, 7)) {
+      drawSamEmblem(ctx, hLogoX + 12, hLogoY + 8, 56);
+      ctx.fillStyle = '#0f172a';
+      ctx.font = '900 22px "Segoe UI", Arial, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('SAM', hLogoX + 82, hLogoY + 45);
+    }
+
+    const badgeX = 262;
+    const badgeW = W - 46 - badgeX; // 772px
+    const badgeY = 44;
+    const badgeH = 60;
+    ctx.save();
+    ctx.shadowColor = isRed ? 'rgba(255, 214, 10, 0.55)' : 'rgba(255, 230, 109, 0.55)';
+    ctx.shadowBlur = 20;
+    ctx.fillStyle = isRed ? '#ffd60a' : '#ffe66d';
+    roundRectPath(ctx, badgeX, badgeY, badgeW, badgeH, 30);
+    ctx.fill();
+    ctx.restore();
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = isRed ? '#5c0618' : '#022c5f';
+    ctx.font = '900 25px "Segoe UI", Arial, sans-serif';
+    ctx.fillText(
+      isRed ? '🚨  ALERTA DE META · 6 A 9 PONTOS' : '⚡  ACELERE RUMO AOS 10 PONTOS · 1 A 5 PTS',
+      badgeX + badgeW / 2,
+      badgeY + 39,
+      badgeW - 36
+    );
+
+    // 3. Giant Mobile-First Headline (Y=130..256) + Store Pill (Y=262..312)
+    ctx.save();
+    ctx.shadowColor = 'rgba(0, 0, 0, 0.42)';
+    ctx.shadowBlur = 14;
+    ctx.shadowOffsetY = 5;
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '900 54px "Segoe UI", Arial, sans-serif';
+    const hl1 = isRed ? 'FALTA POUCO PARA OS' : 'VOCÊ JÁ COMEÇOU!';
+    const hl2 = isRed ? '10 PONTOS MÍNIMOS!' : 'VAMOS BATER 10 PONTOS!';
+    ctx.fillText(hl1, W / 2, 182, W - 92);
+    ctx.fillStyle = isRed ? '#fff07c' : '#fff07c';
+    ctx.fillText(hl2, W / 2, 240, W - 92);
+    ctx.restore();
+
+    // Store Identification Pill
+    const storeText = `${nome}  ·  CHAVE ${chave}  ·  AG. ${agCod}${agNome ? ' (' + agNome + ')' : ''}`;
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.30)';
+    roundRectPath(ctx, 46, 262, W - 92, 50, 25);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.42)';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#ffffff';
+    let stFs = 27;
+    while (stFs > 20) {
+      ctx.font = `800 ${stFs}px "Segoe UI", Arial, sans-serif`;
+      if (ctx.measureText(storeText).width <= W - 140) break;
+      stFs -= 1;
+    }
+    ctx.fillText(storeText, W / 2, 297, W - 132);
+
+    // 4. Hero Glass Panel (Y=332..662, H=330px): Neon Ring + Faltam X + 10 LED Blocks
+    const hX = 44;
+    const hY = 332;
+    const hW = W - 88; // 992px
+    const hH = 330;
+    ctx.save();
+    ctx.shadowColor = 'rgba(0,0,0,0.34)';
+    ctx.shadowBlur = 24;
+    ctx.shadowOffsetY = 8;
+    ctx.fillStyle = 'rgba(9, 14, 28, 0.42)';
+    roundRectPath(ctx, hX, hY, hW, hH, 32);
+    ctx.fill();
+    ctx.restore();
+    ctx.strokeStyle = 'rgba(255,255,255,0.35)';
+    ctx.lineWidth = 2.5;
+    roundRectPath(ctx, hX, hY, hW, hH, 32);
+    ctx.stroke();
+
+    // Left Neon Circular Progress Ring (r=110)
+    const rCx = hX + 168;
+    const rCy = hY + hH / 2;
+    const rRad = 110;
+    const startA = -Math.PI / 2;
+    const endA = startA + Math.PI * 2 * Math.max(0.03, Math.min(1, pts / 10));
+
+    // Inner bright disc
+    ctx.fillStyle = 'rgba(0,0,0,0.32)';
+    ctx.beginPath();
+    ctx.arc(rCx, rCy, rRad - 16, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Track ring
+    ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+    ctx.lineWidth = 26;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.arc(rCx, rCy, rRad, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // Glowing progress arc
+    ctx.save();
+    const arcGrad = ctx.createLinearGradient(rCx - rRad, rCy - rRad, rCx + rRad, rCy + rRad);
+    if (isRed) {
+      arcGrad.addColorStop(0, '#ffd60a');
+      arcGrad.addColorStop(1, '#ff9f1c');
+      ctx.shadowColor = '#ffd60a';
+    } else {
+      arcGrad.addColorStop(0, '#72efdd');
+      arcGrad.addColorStop(1, '#ffe66d');
+      ctx.shadowColor = '#72efdd';
+    }
+    ctx.shadowBlur = 22;
+    ctx.strokeStyle = arcGrad;
+    ctx.lineWidth = 26;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.arc(rCx, rCy, rRad, startA, endA);
+    ctx.stroke();
+    ctx.restore();
+
+    // Giant Score inside ring
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '900 84px "Segoe UI", Arial, sans-serif';
+    ctx.fillText(ptsStr, rCx, rCy + 14);
+    ctx.fillStyle = '#ffe66d';
+    ctx.font = '900 26px "Segoe UI", Arial, sans-serif';
+    ctx.fillText('DE 10 PTS', rCx, rCy + 48);
+    ctx.fillStyle = 'rgba(255,255,255,0.92)';
+    ctx.font = '800 24px "Segoe UI", Arial, sans-serif';
+    ctx.fillText(`${pctMeta}%`, rCx, rCy + 78);
+
+    // Right Column inside Hero Panel
+    const rx = hX + 324;
+    const rw = hW - 356; // 636px
+    ctx.textAlign = 'left';
+
+    ctx.fillStyle = '#fff07c';
+    ctx.font = '900 46px "Segoe UI", Arial, sans-serif';
+    const faltamTitle = faltam === 1 ? 'FALTA SÓ 1 PONTO!' : `FALTAM ${faltam} PONTOS!`;
+    ctx.fillText(faltamTitle, rx, hY + 76, rw);
+
+    // Urgency Pill (Month Countdown)
+    const urgText = `⏳  ${String(countdown.phrase || '').toUpperCase()}`;
+    ctx.fillStyle = isRed ? '#ff2a54' : '#ff9f1c';
+    roundRectPath(ctx, rx, hY + 98, rw, 54, 27);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,0.60)';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.textAlign = 'center';
+    ctx.fillStyle = isRed ? '#ffffff' : '#1b1100';
+    let urgFs = 27;
+    while (urgFs > 20) {
+      ctx.font = `900 ${urgFs}px "Segoe UI", Arial, sans-serif`;
+      if (ctx.measureText(urgText).width <= rw - 38) break;
+      urgFs -= 1;
+    }
+    ctx.fillText(urgText, rx + rw / 2, hY + 134, rw - 32);
+
+    // Label above LED progress bar
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '800 25px "Segoe UI", Arial, sans-serif';
+    ctx.fillText('SUA ESCADA ATÉ A META (10 PTS):', rx, hY + 194, rw);
+
+    // 10 Illuminated LED Blocks (1..10) + Star badge
+    const blockCount = 10;
+    const gap = 8;
+    const blockW = Math.floor((rw - gap * (blockCount - 1)) / blockCount); // ~56px
+    const blockH = 74;
+    const bY = hY + 214;
+    for (let i = 1; i <= blockCount; i++) {
+      const bX = rx + (i - 1) * (blockW + gap);
+      const isLit = i <= filledBlocks;
+      const isGoal = i === 10;
+      ctx.save();
+      if (isLit) {
+        const lg = ctx.createLinearGradient(bX, bY, bX, bY + blockH);
+        if (isRed) {
+          lg.addColorStop(0, '#fff380');
+          lg.addColorStop(1, '#ffb703');
+        } else {
+          lg.addColorStop(0, '#9bf6ff');
+          lg.addColorStop(1, '#00f5d4');
+        }
+        ctx.shadowColor = isRed ? 'rgba(255, 214, 10, 0.70)' : 'rgba(0, 245, 212, 0.70)';
+        ctx.shadowBlur = 12;
+        ctx.fillStyle = lg;
+      } else if (isGoal) {
+        ctx.fillStyle = 'rgba(255, 230, 109, 0.24)';
+      } else {
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.16)';
+      }
+      roundRectPath(ctx, bX, bY, blockW, blockH, 12);
+      ctx.fill();
+      ctx.restore();
+
+      ctx.strokeStyle = isGoal ? '#ffe66d' : (isLit ? '#ffffff' : 'rgba(255,255,255,0.38)');
+      ctx.lineWidth = isGoal ? 3 : 2;
+      roundRectPath(ctx, bX, bY, blockW, blockH, 12);
+      ctx.stroke();
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = isLit ? (isRed ? '#520612' : '#022c4a') : (isGoal ? '#ffe66d' : '#ffffff');
+      ctx.font = '900 26px "Segoe UI", Arial, sans-serif';
+      ctx.fillText(isGoal ? '★' : String(i), bX + blockW / 2, bY + 46);
+    }
+
+    // 5. Three Spacious High-Contrast Action Cards (Y=688..1376, H=214px, gap=22px)
+    const cards = isRed
+      ? [
+          {
+            icon: 'bolt',
+            iconBg: '#d90429',
+            iconGlow: 'rgba(217,4,41,0.38)',
+            title: 'CONTA C/ DEPÓSITO + CESTA',
+            line1: '1 única venda já fecha os 10 pts',
+            line2: 'e garante até R$ 145 de receita!',
+            badgeTop: 'BATA',
+            badgeBig: '10!',
+            badgeBg: '#d90429',
+            badgeFg: '#ffffff'
+          },
+          {
+            icon: 'bank',
+            iconBg: '#e85d04',
+            iconGlow: 'rgba(232,93,4,0.38)',
+            title: 'CONSIGNADO (3,5% A 5%)',
+            line1: 'INSS, Público ou Privado:',
+            line2: 'comissão alta + 10 pontos!',
+            badgeTop: 'VALE',
+            badgeBig: '+10',
+            badgeBg: '#e85d04',
+            badgeFg: '#ffffff'
+          },
+          {
+            icon: 'shield',
+            iconBg: '#059669',
+            iconGlow: 'rgba(5,150,105,0.38)',
+            title: 'SEGUROS & CARTÃO',
+            line1: 'Ofereça no balcão hoje mesmo:',
+            line2: 'cada fechamento soma rápido!',
+            badgeTop: 'PONTOS',
+            badgeBig: '+2 A +10',
+            badgeBg: '#059669',
+            badgeFg: '#ffffff'
+          }
+        ]
+      : [
+          {
+            icon: 'bolt',
+            iconBg: '#0077b6',
+            iconGlow: 'rgba(0,119,182,0.38)',
+            title: '1 CONTA COMPLETA + CESTA',
+            line1: 'Dê um salto direto na meta:',
+            line2: '+10 pts e até R$ 145 no caixa!',
+            badgeTop: 'SALTO',
+            badgeBig: '+10',
+            badgeBg: '#0077b6',
+            badgeFg: '#ffffff'
+          },
+          {
+            icon: 'bank',
+            iconBg: '#0096c7',
+            iconGlow: 'rgba(0,150,199,0.38)',
+            title: 'CONSIGNADO NO BALCÃO',
+            line1: 'Simule com quem já está na loja:',
+            line2: 'INSS/Púb. 3,5% · Privado 5%!',
+            badgeTop: 'VALE',
+            badgeBig: '+10',
+            badgeBg: '#023e8a',
+            badgeFg: '#ffe66d'
+          },
+          {
+            icon: 'shield',
+            iconBg: '#059669',
+            iconGlow: 'rgba(5,150,105,0.38)',
+            title: 'CARTÃO & MICROSSEGUROS',
+            line1: 'Soluções fáceis de oferecer:',
+            line2: 'some pontos todos os dias!',
+            badgeTop: 'PONTOS',
+            badgeBig: '+2 A +10',
+            badgeBg: '#059669',
+            badgeFg: '#ffffff'
+          }
+        ];
+
+    let cyCard = 688;
+    const cardH = 212;
+    const cardGap = 22;
+    for (const item of cards) {
+      ctx.save();
+      ctx.shadowColor = 'rgba(0,0,0,0.28)';
+      ctx.shadowBlur = 22;
+      ctx.shadowOffsetY = 7;
+      ctx.fillStyle = '#ffffff';
+      roundRectPath(ctx, hX, cyCard, hW, cardH, 28);
+      ctx.fill();
+      ctx.restore();
+
+      // Colored Left Accent Bar (clipped smoothly to card rounded corners)
+      ctx.save();
+      roundRectPath(ctx, hX, cyCard, hW, cardH, 28);
+      ctx.clip();
+      ctx.fillStyle = item.iconBg;
+      ctx.fillRect(hX, cyCard, 18, cardH);
+      ctx.restore();
+
+      // Circular Icon Medallion (86px)
+      const icCx = hX + 82;
+      const icCy = cyCard + cardH / 2;
+      ctx.save();
+      ctx.shadowColor = item.iconGlow;
+      ctx.shadowBlur = 16;
+      ctx.fillStyle = item.iconBg;
+      ctx.beginPath();
+      ctx.arc(icCx, icCy, 44, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+      drawBadgeVectorIcon(ctx, item.icon, icCx, icCy, 26);
+
+      // Right Giant Action Badge
+      const bdgW = 196;
+      const bdgH = 128;
+      const bdgX = hX + hW - bdgW - 26;
+      const bdgY = cyCard + (cardH - bdgH) / 2;
+      ctx.save();
+      ctx.shadowColor = 'rgba(0,0,0,0.16)';
+      ctx.shadowBlur = 10;
+      ctx.fillStyle = item.badgeBg;
+      roundRectPath(ctx, bdgX, bdgY, bdgW, bdgH, 22);
+      ctx.fill();
+      ctx.restore();
+      ctx.textAlign = 'center';
+      ctx.fillStyle = item.badgeFg;
+      ctx.font = '800 22px "Segoe UI", Arial, sans-serif';
+      ctx.fillText(item.badgeTop, bdgX + bdgW / 2, bdgY + 42, bdgW - 20);
+      const bigFs = item.badgeBig.length > 4 ? 38 : 54;
+      ctx.font = `900 ${bigFs}px "Segoe UI", Arial, sans-serif`;
+      ctx.fillText(item.badgeBig, bdgX + bdgW / 2, bdgY + (bigFs > 45 ? 100 : 94), bdgW - 18);
+
+      // Center Title + Big 2-Line Body (NO tiny text!)
+      const tx = hX + 150;
+      const tw = bdgX - tx - 22;
+      ctx.textAlign = 'left';
+      ctx.fillStyle = item.iconBg;
+      let tFs = 33;
+      while (tFs > 25) {
+        ctx.font = `900 ${tFs}px "Segoe UI", Arial, sans-serif`;
+        if (ctx.measureText(item.title).width <= tw) break;
+        tFs -= 1;
+      }
+      ctx.fillText(item.title, tx, cyCard + 72, tw);
+
+      ctx.fillStyle = '#0f172a';
+      ctx.font = '700 28px "Segoe UI", Arial, sans-serif';
+      ctx.fillText(item.line1, tx, cyCard + 120, tw);
+      ctx.fillText(item.line2, tx, cyCard + 160, tw);
+
+      cyCard += cardH + cardGap;
+    }
+
+    // 6. Quick Motivation Ribbon (Y=1378..1410) -> placed cleanly right above footer
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#fff07c';
+    ctx.font = '900 25px "Segoe UI", Arial, sans-serif';
+    ctx.fillText(
+      isRed
+        ? '★  CADA PONTO FAZ DIFERENÇA — CONTE COM A SAM PARA FECHAR SUA META!'
+        : '★  UM ATENDIMENTO POR DIA MUDA O SEU RESULTADO NO MÊS!',
+      W / 2,
+      1400,
+      W - 88
+    );
+
+    // 7. Illuminated Executive Footer (Y=1420..1620, H=200px)
+    const footY = 1420;
+    const fGrad = ctx.createLinearGradient(0, footY, W, H);
+    if (isRed) {
+      fGrad.addColorStop(0, '#3a0210');
+      fGrad.addColorStop(1, '#5e0419');
+    } else {
+      fGrad.addColorStop(0, '#011c40');
+      fGrad.addColorStop(1, '#02356b');
+    }
+    ctx.fillStyle = fGrad;
+    ctx.fillRect(0, footY, W, H - footY);
+
+    ctx.fillStyle = rimGrad;
+    ctx.fillRect(0, footY, W, 7);
+
+    // Left White SAM Logo Badge (240x140)
+    const fLogoX = 46;
+    const fLogoY = footY + 32;
+    const fLogoW = 240;
+    const fLogoH = 140;
+    ctx.save();
+    ctx.shadowColor = 'rgba(0,0,0,0.34)';
+    ctx.shadowBlur = 16;
+    ctx.shadowOffsetY = 5;
+    ctx.fillStyle = '#ffffff';
+    roundRectPath(ctx, fLogoX, fLogoY, fLogoW, fLogoH, 20);
+    ctx.fill();
+    ctx.restore();
+    ctx.strokeStyle = isRed ? '#ffd60a' : '#ffe66d';
+    ctx.lineWidth = 3;
+    roundRectPath(ctx, fLogoX, fLogoY, fLogoW, fLogoH, 20);
+    ctx.stroke();
+
+    if (!drawImageContained(ctx, logoFullImg, fLogoX, fLogoY, fLogoW, fLogoH, 10)) {
+      drawSamEmblem(ctx, fLogoX + 16, fLogoY + 28, 84);
+      ctx.fillStyle = '#0f172a';
+      ctx.font = '900 24px "Segoe UI", Arial, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('SAM ASSESSORIA', fLogoX + 112, fLogoY + 78, fLogoW - 124);
+    }
+
+    // Right High-Contrast Contact Box (Name 38px + WhatsApp 44px yellow)
+    const pillX = 308;
+    const pillW = W - 46 - pillX; // 726px
+    const pillY = footY + 28;
+    const pillH = 148;
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
+    roundRectPath(ctx, pillX, pillY, pillW, pillH, 22);
+    ctx.fill();
+    ctx.strokeStyle = isRed ? '#ffd60a' : '#ffe66d';
+    ctx.lineWidth = 3;
+    roundRectPath(ctx, pillX, pillY, pillW, pillH, 22);
+    ctx.stroke();
+
+    const rawContact = String(senderContact ?? getSenderContact()).trim();
+    const { nameLine, phoneLine } = parseSenderContactParts(rawContact);
+
+    ctx.textAlign = 'left';
+    ctx.fillStyle = isRed ? '#ffd60a' : '#ffe66d';
+    ctx.font = '800 20px "Segoe UI", Arial, sans-serif';
+    ctx.fillText('FALE CONOSCO · WHATSAPP', pillX + 28, pillY + 32, pillW - 56);
+
+    if (nameLine && phoneLine) {
+      ctx.fillStyle = '#ffffff';
+      let nameFs = 38;
+      while (nameFs > 26) {
+        ctx.font = `900 ${nameFs}px "Segoe UI", Arial, sans-serif`;
+        if (ctx.measureText(nameLine).width <= pillW - 56) break;
+        nameFs -= 1;
+      }
+      ctx.fillText(nameLine, pillX + 28, pillY + 78, pillW - 56);
+
+      drawWhatsAppIcon(ctx, pillX + 48, pillY + 117, 19);
+      ctx.fillStyle = '#fff07c';
+      let phoneFs = 44;
+      while (phoneFs > 30) {
+        ctx.font = `900 ${phoneFs}px "Segoe UI", Arial, sans-serif`;
+        if (ctx.measureText(phoneLine).width <= pillW - 102) break;
+        phoneFs -= 1;
+      }
+      ctx.fillText(phoneLine, pillX + 80, pillY + 131, pillW - 102);
+    } else if (phoneLine) {
+      drawWhatsAppIcon(ctx, pillX + 48, pillY + 94, 20);
+      ctx.fillStyle = '#fff07c';
+      ctx.font = '900 44px "Segoe UI", Arial, sans-serif';
+      ctx.fillText(phoneLine, pillX + 82, pillY + 109, pillW - 106);
+    } else {
+      const displayTxt = nameLine || 'SAM Assessoria e Treinamentos';
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '900 32px "Segoe UI", Arial, sans-serif';
+      drawWrappedText(ctx, displayTxt, pillX + 28, pillY + 84, pillW - 56, 38, 2);
+    }
+
+    return {
+      gradStart: isRed ? '#6b0520' : '#023e8a',
+      gradEnd: isRed ? '#ff4d00' : '#00b4d8',
+      accent: '#fff07c',
+      tag: isRed ? 'ALERTA DE META · 6 A 9 PONTOS' : 'ACELERE RUMO AOS 10 PONTOS · 1 A 5 PTS'
+    };
+  }
+
   function renderCardToCanvas(canvas, c, agObj, templateId, refDateStr, senderContact) {
     if (!canvas) return null;
+    const tierMeta = getScoreTierMeta(Number(c?.pts) || 0);
+    if ((!templateId || templateId === 'pontuacao') && (tierMeta.tier === '6-9' || tierMeta.tier === '1-5')) {
+      return renderVibrantAlertTierCard(canvas, c, agObj, tierMeta, refDateStr, senderContact);
+    }
     const W = 1080;
     const H = 1620;
     if (canvas.width !== W) canvas.width = W;
