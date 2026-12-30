@@ -9349,7 +9349,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   };
 
   const CARD_CATEGORIES = [
-    { id: 'todos', label: 'Todos (26)', icon: 'fa-layer-group' },
+    { id: 'todos', label: 'Todos (27)', icon: 'fa-layer-group' },
     { id: 'meta', label: 'Meta & Mix', icon: 'fa-bullseye' },
     { id: 'contas', label: 'Contas & Fidelização', icon: 'fa-user-plus' },
     { id: 'credito', label: 'Crédito & Consignados', icon: 'fa-hand-holding-dollar' },
@@ -9368,6 +9368,14 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       short: 'Meta do Mês',
       icon: 'fa-bullseye',
       desc: 'Adapta automaticamente cor e incentivo à pontuação atual (0, 1–5, 6–9 alerta ou 10+).'
+    },
+    {
+      id: 'ultimo_dia_g2_g3',
+      cat: 'meta',
+      label: 'ÚLTIMO DIA · Grupos 2 e 3 (Meta 10 pts)',
+      short: 'Último Dia G2/G3',
+      icon: 'fa-fire-flame-curved',
+      desc: 'Card extra de último dia para fechar os 10 pontos nos Grupos 2 (1–5 pts) e 3 (6–9 pts) ainda hoje!'
     },
     {
       id: 'leque_negocios',
@@ -10538,6 +10546,25 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       return entSpec.waLines.join('\n') + contactLine;
     }
 
+    if (templateId === 'ultimo_dia_g2_g3') {
+      const grpLabel = (pts >= 6 && pts <= 9)
+        ? 'GRUPO 3 (6 a 9 pts — falta muito pouco!)'
+        : (pts >= 1 && pts <= 5)
+          ? 'GRUPO 2 (1 a 5 pts — acelere hoje!)'
+          : 'GRUPOS 2 e 3 (Meta mínima: 10 pts)';
+      return [
+        `🔥 *HOJE É O ÚLTIMO DIA! — ${nome}* (Chave ${chave} · Ag. ${agCod}${agNome})`,
+        `Você está no *${grpLabel}* com *${ptsStr} ponto(s)* registrados${faltam > 0 ? ` — faltam apenas *${faltam} ponto(s)* para fechar os *10 pontos mínimos*!` : '!'}`,
+        ``,
+        `⚡ *Atalhos rápidos para fechar hoje no balcão:*`,
+        `• *Conta + Cesta:* 1 abertura c/ depósito + cesta = *+10 pts*;`,
+        `• *Consignado:* INSS, Público ou CLT — *+10 pts* e comissão alta;`,
+        `• *Cartão, LIME & Seguros:* ofertas rápidas de *+2 a +10 pts*.`,
+        ``,
+        `Conte com a equipe SAM para fechar sua meta ainda hoje!` + contactLine
+      ].join('\n');
+    }
+
     if (templateId === 'consorcio_ganhos') {
       return [
         `Olá, equipe *${nome}* (Chave ${chave})!`,
@@ -10671,6 +10698,40 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
 
     const entSpec = getEntrepreneurSpec(templateId, c, agObj, refDateStr);
     if (entSpec) return entSpec;
+
+    if (templateId === 'ultimo_dia_g2_g3') {
+      const tagG = (pts >= 6 && pts <= 9)
+        ? 'ÚLTIMO DIA · GRUPO 3 (6–9 PTS) · FALTA MUITO POUCO!'
+        : (pts >= 1 && pts <= 5)
+          ? 'ÚLTIMO DIA · GRUPO 2 (1–5 PTS) · FECHE 10 PTS HOJE!'
+          : 'ÚLTIMO DIA · GRUPOS 2 E 3 · META 10 PONTOS!';
+      return {
+        gradStart: '#7f1d1d',
+        gradMid: '#dc2626',
+        gradEnd: '#b91c1c',
+        footStart: '#7f1d1d',
+        footEnd: '#dc2626',
+        footAccent: '#ffd43b',
+        accent: '#ffd43b',
+        tag: tagG,
+        headline: 'HOJE É O ÚLTIMO DIA! FECHE SEUS 10 PONTOS!',
+        subline: `${nome} · Chave ${chave} · Ag. ${agCod}${agNome ? ' (' + agNome + ')' : ''}`,
+        kpis: [
+          { lbl: 'PONTOS ATUAIS', val: `${ptsStr} pts`, color: '#e0243d' },
+          { lbl: 'FALTAM HOJE', val: faltam > 0 ? `${faltam} pt(s)` : 'META OK!', color: '#f06400' },
+          { lbl: 'PRAZO FINAL', val: 'HOJE!', color: '#008c64' }
+        ],
+        bannerTitle: 'GRUPOS 2 (1–5) E 3 (6–9): NÃO DEIXE SEUS 10 PONTOS ESCAPAREM HOJE!',
+        bannerBg: '#fff3b0',
+        bannerBorder: '#e0243d',
+        bannerColor: '#0b1f3a',
+        bullets: [
+          { title: 'CONTA + CESTA (+10 PTS HOJE)', text: '1 abertura com depósito + cesta de serviços já fecha os 10 pontos e rende até R$ 145!' },
+          { title: 'CONSIGNADO (+10 PTS NO BALCÃO)', text: 'INSS, Público ou CLT: simule para cada cliente que entrar na loja hoje — comissão alta!' },
+          { title: 'CARTÃO, LIME & MICROSSEGURO', text: 'Combine ofertas rápidas (+2 a +10 pts) e garanta sua pontuação mínima ainda hoje!' }
+        ]
+      };
+    }
 
     if (templateId === 'consorcio_ganhos') {
       return {
